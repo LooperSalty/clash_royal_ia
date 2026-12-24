@@ -335,12 +335,14 @@ def parse_args() -> argparse.Namespace:
                              "be the deck that model plays")
     parser.add_argument("--strategy", choices=("buildabot", "beatdown", "pekka", "pekka2", "pekka2c",
                                                "pekka_hier", "ia", "hybride", "hybride_sorts",
-                                               "hog26", "royalefish"),
+                                               "hog26", "royalefish", "firstlight26"),
                         default="buildabot",
                         help="buildabot = upstream's per-card rules; beatdown = bank to 10, "
                              "Giant behind the King Tower, support troops behind it; "
                              "hog26 = the 2.6 brain (brain/policy.py) with --deck hog26; "
-                             "royalefish = a published RoyaleFish model (--rf-checkpoint)")
+                             "royalefish = a published RoyaleFish model (--rf-checkpoint); "
+                             "firstlight26 = the FirstLight Hog 2.6 specialist with --deck hog26, "
+                             "logging what it sees and thinks")
     parser.add_argument("--record-dataset", type=Path, default=None,
                         help="keep a battle frame a second with what was seen and played "
                              "(scripts/autolabel.py turns them into detector data)")
@@ -772,6 +774,11 @@ def main() -> int:
         strategy = RoyaleFishLiveStrategy(args.rf_checkpoint, [card.name for card in DECK],
                                           [0] * len(DECK), device="cpu")
         log(f"RoyaleFish checkpoint={args.rf_checkpoint.name} deck={args.deck}")
+    elif args.strategy == "firstlight26":
+        from firstlight_live_strategy import FirstLight26Strategy
+        # Evo/hero forms follow the card names (firstlight_live_strategy.FORMS).
+        strategy = FirstLight26Strategy(deck_names=[card.name for card in DECK], log=log)
+        log(f"FirstLight 2.6 specialist2 forms={strategy.forms}")
     elif args.strategy in ("ia", "hybride", "hybride_sorts"):
         from native_rl import RLStrategy
         policy = RLStrategy(args.rl_checkpoint, [card.name for card in DECK])
