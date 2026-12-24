@@ -1144,6 +1144,23 @@
   "threat": 3,
   "win_con": false
  },
+ "minion_giant": {
+  "air": true,
+  "building": false,
+  "cost": 4,
+  "deploy_s": 1.0,
+  "dies_to_fireball": false,
+  "dies_to_log": false,
+  "hits_air": false,
+  "melee_kitable": false,
+  "range": 4.0,
+  "ranged": true,
+  "splash": 0.0,
+  "swarm": false,
+  "tank": false,
+  "threat": 5,
+  "win_con": true
+ },
  "minipekka": {
   "air": false,
   "building": false,

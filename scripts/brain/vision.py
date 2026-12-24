@@ -27,6 +27,7 @@ from upstream. This replaces unit perception only.
 
 from __future__ import annotations
 
+import os
 import re
 import time
 from dataclasses import dataclass
@@ -37,6 +38,7 @@ import numpy as np
 from PIL import Image
 
 from . import arena
+from .sudhish_classes import SUDHISH_TO_OURS, SUDHISH_WEIGHTS
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "tmp" / "yolo" / "runs"
@@ -102,6 +104,7 @@ EXTRA_UNITS = (
     ("skeleton_barrel",      "TROOP",    "BUILDINGS", "AIR"),
     ("barbarian_barrel",     "TROOP",    "GROUND",    "GROUND"),
     ("dagger_duchess_tower", "BUILDING", "ALL",       "GROUND"),
+    ("minion_giant",         "TROOP",    "BUILDINGS", "AIR"),
 )
 
 
@@ -258,6 +261,9 @@ def resolve_weights(explicit: Optional[Path] = None) -> Optional[Path]:
     """
     if explicit:
         return explicit if explicit.exists() else None
+    if os.environ.get("HASTYCR_DETECTOR") == "sudhish":
+        # Asked for by name: missing weights is an error, not a fallback.
+        return SUDHISH_WEIGHTS if SUDHISH_WEIGHTS.exists() else None
     chosen = RUNS / "chosen.txt"
     if chosen.exists():
         pinned = RUNS / chosen.read_text(encoding="utf-8").strip() / "weights" / "best.pt"
@@ -316,6 +322,9 @@ class YoloVision:
         try:
             self._model = YOLO(str(self.weights))
             self._names = dict(self._model.names)
+            if Path(self.weights).resolve() == SUDHISH_WEIGHTS:
+                self._names = {i: SUDHISH_TO_OURS.get(n, n) or ""
+                               for i, n in self._names.items()}
         except Exception as exc:
             self.error = f"load failed: {type(exc).__name__}: {exc}"
             return
@@ -385,7 +394,7 @@ class YoloVision:
                 spells.append((raw.replace("-", "_"), tile_x, tile_y, float(confidence),
                                (int(x1), int(y1), int(x2), int(y2))))
                 continue
-            if raw in NOT_A_UNIT:
+            if not raw or raw in NOT_A_UNIT:  # "" = dropped in translation
                 continue
             key = _key(raw)
             unit = self._units.get(CLASS_ALIASES.get(key, key))
