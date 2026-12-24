@@ -441,3 +441,20 @@ def test_our_card_past_the_river_long_after_any_play_is_still_theirs():
     t.played("minions", 0.0, (3, 13))
     tracks = t.update([det("minion", 4, 22, hint="ally")], 30.0)
     assert [tr.side for tr in tracks] == ["enemy"]
+
+
+# --- user, 2026-11-06: our troops hitting the enemy tower shown as enemies ----
+
+
+def test_our_troop_read_again_at_their_tower_is_ours_when_the_classifier_is_sure():
+    t = UnitTracker(PEKKA_OURS)
+    tracks = t.update([det("minipekka", 4, 24, hint="ally", hint_conf=0.95)], 50.0)
+    assert [tr.side for tr in tracks] == ["ally"]
+
+
+def test_a_unit_the_classifier_called_ours_past_the_river_is_voted_back_to_theirs():
+    t = UnitTracker(PEKKA_OURS)
+    t.update([det("knight", 5, 22, hint="ally", hint_conf=0.95)], 0.0)
+    for step in range(1, 9):
+        tracks = t.update([det("knight", 5, 22 - 0.2 * step, hint="enemy", hint_conf=0.95)], 0.1 * step)
+    assert [tr.side for tr in tracks] == ["enemy"]

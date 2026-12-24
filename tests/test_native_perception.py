@@ -177,6 +177,13 @@ def upstream(name, x, y):
                            position=SimpleNamespace(tile_x=x, tile_y=y, conf=0.8,
                                                     bbox=(x * 20, y * 20, x * 20 + 18, y * 20 + 20)))
 
+def faint(name, x, y):
+    """An upstream detection the detector is unsure of (a ghost's usual 20-30%)."""
+    det = upstream(name, x, y)
+    det.position.conf = 0.3
+    return det
+
+
 
 def test_detections_in_the_scenery_outside_the_arena_are_dropped():
     """BuildABot's model reads the side decorations as a Knight at column -2
@@ -218,7 +225,7 @@ def test_a_one_frame_enemy_is_not_shown_to_the_strategies():
     the Inferno Tower went on it; the real Giant crossed a few seconds later."""
     p = Perception(DECK, vision=None, detector=None, upstream_units=None, log=lambda line: None)
     p.start_match(0.0)
-    state = SimpleNamespace(allies=[], enemies=[upstream("bomber", 14, 16)])
+    state = SimpleNamespace(allies=[], enemies=[faint("bomber", 14, 16)])
     p.perceive(state, None, 1.0)
     assert state.enemies == []
 
@@ -227,11 +234,11 @@ def test_an_enemy_first_seen_deep_in_our_half_needs_longer():
     p = Perception(DECK, vision=None, detector=None, upstream_units=None, log=lambda line: None)
     p.start_match(0.0)
     for frame in range(ENEMY_MIN_HITS):
-        state = SimpleNamespace(allies=[], enemies=[upstream("bomber", 4, 7)])
+        state = SimpleNamespace(allies=[], enemies=[faint("bomber", 4, 7)])
         p.perceive(state, None, 1.0 + 0.1 * frame)
     assert state.enemies == []
     for frame in range(ENEMY_MIN_HITS, 10):
-        state = SimpleNamespace(allies=[], enemies=[upstream("bomber", 4, 7)])
+        state = SimpleNamespace(allies=[], enemies=[faint("bomber", 4, 7)])
         p.perceive(state, None, 1.0 + 0.1 * frame)
     assert [d.unit.name for d in state.enemies] == ["bomber"]
 
@@ -241,5 +248,15 @@ def test_the_enemy_frame_threshold_can_be_lowered_for_an_a_b():
                    enemy_min_hits=1, deep_born_min_hits=1)
     p.start_match(0.0)
     state = SimpleNamespace(allies=[], enemies=[upstream("bomber", 4, 7)])
+    p.perceive(state, None, 1.0)
+    assert [d.unit.name for d in state.enemies] == ["bomber"]
+
+
+def test_a_sure_enemy_is_shown_at_once_and_a_faint_one_must_last():
+    p = Perception(DECK, vision=None, detector=None, upstream_units=None, log=lambda line: None)
+    p.start_match(0.0)
+    from types import SimpleNamespace as NS
+    sure = NS(unit=NS(name="bomber"), position=NS(tile_x=14, tile_y=16, conf=0.9, bbox=(1, 1, 30, 30)))
+    state = SimpleNamespace(allies=[], enemies=[sure])
     p.perceive(state, None, 1.0)
     assert [d.unit.name for d in state.enemies] == ["bomber"]

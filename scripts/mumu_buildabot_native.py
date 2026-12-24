@@ -52,6 +52,7 @@ from clashroyalebuildabot.constants import (  # noqa: E402
 from clashroyalebuildabot.detectors.detector import Detector  # noqa: E402
 from clashroyalebuildabot.actions.generic.bridge_action import BridgeAction  # noqa: E402
 from clashroyalebuildabot.actions.generic.defense_action import DefenseAction  # noqa: E402
+from clashroyalebuildabot.actions.generic.spell_action import SpellAction  # noqa: E402
 from clashroyalebuildabot.namespaces.cards import Cards  # noqa: E402
 
 
@@ -64,6 +65,30 @@ class PekkaAction(BridgeAction):
 
 class InfernoTowerAction(DefenseAction):
     CARD = Cards.INFERNO_TOWER
+
+
+# The Hog 2.6 cards upstream has no action for. With --strategy hog26 the 2.6
+# brain chooses every play, so these only teach the card reader the deck (and
+# give BuildABot's own rules something sensible if run on this deck).
+class HogRiderAction(BridgeAction):
+    CARD = Cards.HOG_RIDER
+
+
+class IceGolemAction(DefenseAction):
+    CARD = Cards.ICE_GOLEM
+
+
+class IceSpiritAction(DefenseAction):
+    CARD = Cards.ICE_SPIRIT
+
+
+class SkeletonsAction(DefenseAction):
+    CARD = Cards.SKELETONS
+
+
+class BarbarianBarrelAction(SpellAction):
+    CARD = Cards.BARBARIAN_BARREL
+    RADIUS = 2
 
 
 # The card reader only recognises the cards it is given, so the preset has to
@@ -102,6 +127,18 @@ DECK_PRESETS = {
         ArchersAction,
         MusketeerAction,
         MinipekkaAction,
+    ),
+    # The user's second account (2026-11-08): Hog 2.6 with the Barbarian
+    # Barrel in place of The Log.
+    "hog26": (
+        HogRiderAction,
+        MusketeerAction,
+        CannonAction,
+        FireballAction,
+        BarbarianBarrelAction,
+        IceGolemAction,
+        IceSpiritAction,
+        SkeletonsAction,
     ),
 }
 ACTIONS = DECK_PRESETS["default"]
@@ -292,10 +329,12 @@ def parse_args() -> argparse.Namespace:
                         help="with --strategy ia: a checkpoint trained on this deck "
                              "(sim.train_ppo --deck)")
     parser.add_argument("--strategy", choices=("buildabot", "beatdown", "pekka", "pekka2", "pekka2c",
-                                               "pekka_hier", "ia", "hybride", "hybride_sorts"),
+                                               "pekka_hier", "ia", "hybride", "hybride_sorts",
+                                               "hog26"),
                         default="buildabot",
                         help="buildabot = upstream's per-card rules; beatdown = bank to 10, "
-                             "Giant behind the King Tower, support troops behind it")
+                             "Giant behind the King Tower, support troops behind it; "
+                             "hog26 = the 2.6 brain (brain/policy.py) with --deck hog26")
     parser.add_argument("--record-dataset", type=Path, default=None,
                         help="keep a battle frame a second with what was seen and played "
                              "(scripts/autolabel.py turns them into detector data)")
@@ -627,6 +666,11 @@ class Runner:
             time.sleep(0.03)
             return
         if now - self.last_action < PLAY_GAP_SECONDS:
+            # A strategy that keeps its own memory of the board (the 2.6
+            # brain's tracker and enemy-elixir count) still sees these frames.
+            watch = getattr(self.strategy, "watch", None)
+            if watch is not None:
+                watch(state, now)
             time.sleep(0.02)
             return
         action, score, reason = self.choose(state, now)
@@ -711,6 +755,10 @@ def main() -> int:
         # pekka2 with the 2026-11-05 defence additions off, for an A/B.
         from pekka_strategy import PekkaClassicStrategy
         strategy = PekkaClassicStrategy()
+    elif args.strategy == "hog26":
+        # The upstream 2.6 brain on our perception (scripts/hog26_strategy.py).
+        from hog26_strategy import Hog26Strategy
+        strategy = Hog26Strategy()
     elif args.strategy in ("ia", "hybride", "hybride_sorts"):
         from native_rl import RLStrategy
         policy = RLStrategy(args.rl_checkpoint, [card.name for card in DECK])

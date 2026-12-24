@@ -167,5 +167,6 @@ class PekkaYesterdayStrategy(PekkaStrategy):
     alert_row = 19
     early_threats = HEAVY_UNITS
     threat_order = False
-    enemy_min_hits = 1
+    # Faint one-frame enemies are kept out here too (unlike on 2026-11-04):
+    # with the YOLO detector at 0.2 they cost elixir live (user, 2026-11-06).
     own_structures = False

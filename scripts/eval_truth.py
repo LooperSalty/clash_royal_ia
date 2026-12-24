@@ -101,11 +101,11 @@ def _recorded(folder: Path, source: str, conf: float) -> list[tuple[list, list]]
     return frames
 
 
-def _fresh(folder: Path, weights: Path, conf: float, side_model=None) -> list[tuple[list, list]]:
+def _fresh(folder: Path, weights: Path, conf: float, side_model=None, iou: float = 0.7) -> list[tuple[list, list]]:
     from PIL import Image
     from brain.vision import YoloVision
 
-    vision = YoloVision(weights=weights, confidence=conf, side_model=side_model)
+    vision = YoloVision(weights=weights, confidence=conf, side_model=side_model, nms_iou=iou)
     if not vision.ready:
         raise SystemExit(f"YOLO not ready: {vision.error}")
     frames = []
@@ -125,11 +125,12 @@ def main() -> int:
     parser.add_argument("--weights", type=Path, help="score this YOLO checkpoint, run fresh")
     parser.add_argument("--conf", type=float, default=0.40)
     parser.add_argument("--side-model", type=Path, help="side classifier checkpoint for --weights")
+    parser.add_argument("--iou", type=float, default=0.7, help="NMS overlap for --weights")
     args = parser.parse_args()
     if args.weights:
         side = f" side {args.side_model.stem}" if args.side_model else ""
-        results = {f"yolo {args.weights.parent.parent.name} @{args.conf}{side}":
-                   score(_fresh(args.folder, args.weights, args.conf, args.side_model))}
+        results = {f"yolo {args.weights.parent.parent.name} @{args.conf} iou {args.iou}{side}":
+                   score(_fresh(args.folder, args.weights, args.conf, args.side_model, args.iou))}
     else:
         results = {"buildabot (tracker, live)": score(_recorded(args.folder, "buildabot", 0.0)),
                    f"yolo y26 @{args.conf}": score(_recorded(args.folder, "yolo", args.conf))}

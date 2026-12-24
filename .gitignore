@@ -87,3 +87,6 @@ data/rs_rows/
 .venvs/
 data/rs_rows_live60/
 runs/tokens/
+
+# Bench round-robin results (regenerable)
+research/bench/out/

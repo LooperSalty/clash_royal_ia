@@ -92,7 +92,20 @@ def surface_rect() -> Optional[tuple[int, int, int, int]]:
 
 
 def to_logical(rect: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
-    """Win32 rects are physical pixels; Qt places windows in logical ones."""
+    """Win32 rects are physical pixels; Qt places windows in logical ones.
+
+    With screens of different scaling Qt keeps each screen's top-left where it
+    is and scales from there, so the screen holding the rect decides: the
+    user's MuMu sits on a 150% 4K screen beside a 100% primary, and scaling by
+    the primary's ratio put the HUD off the game (2026-11-06).
+    """
+    x, y, w, h = rect
+    for screen in QGuiApplication.screens():
+        area, ratio = screen.geometry(), screen.devicePixelRatio()
+        if (area.x() <= x < area.x() + area.width() * ratio
+                and area.y() <= y < area.y() + area.height() * ratio):
+            return (round(area.x() + (x - area.x()) / ratio), round(area.y() + (y - area.y()) / ratio),
+                    round(w / ratio), round(h / ratio))
     screen = QGuiApplication.primaryScreen()
     ratio = screen.devicePixelRatio() if screen else 1.0
     return tuple(round(value / ratio) for value in rect)

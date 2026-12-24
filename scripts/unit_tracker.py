@@ -91,6 +91,7 @@ VOTE_FLIP_SHARE = 0.7
 # this was there already, lost and found again.
 DEEP_Y = 12.0
 DUPLICATE_IOU = 0.8          # two names on boxes this alike are one unit read twice
+HINT_TRUST = 0.85            # a side hint this sure is believed past the river
 # Buildings stay where they were put, and the opponent cannot build deep in
 # our half: one of our deck's there is ours (live 2026-11-04: our Inferno
 # Tower read as the enemy's drew two Knights onto it).
@@ -202,8 +203,15 @@ class UnitTracker:
         return self._ours_by_play(d, now) or ("far" if self._reacquired_ours(d, now) else None)
 
     def _side(self, d: Detection, now: float) -> str:
-        if d.name not in self.our_units or d.y >= THEIR_HALF_MIN_Y:
+        if d.name not in self.our_units:
             return "enemy"
+        if d.y >= THEIR_HALF_MIN_Y:
+            # Our troops hitting their tower get lost and read again there
+            # (user, 2026-11-06: shown as enemies). The side classifier trained
+            # on our matches is trusted when it is sure; BuildABot's 0.6 hints
+            # never are, and an unsure call stays the opponent's copy.
+            trusted = d.side_hint == "ally" and d.side_conf >= HINT_TRUST
+            return "ally" if trusted else "enemy"
         return "ally" if self._claim(d, now) else d.side_hint
 
     def _reacquired_ours(self, d: Detection, now: float) -> bool:
@@ -240,7 +248,10 @@ class UnitTracker:
         # Our troops walk down to defend, so walking down proves nothing for
         # the others: what the classifier says frame after frame decides.
         near_claim = track.claimed and not track.far_claim
-        if (near_claim or track.name not in self.our_units or track.first_y >= THEIR_HALF_MIN_Y
+        # Born past the river: an enemy stays one; one the classifier called
+        # ours can still be voted back to the enemy.
+        born_theirs = track.first_y >= THEIR_HALF_MIN_Y and track.side != "ally"
+        if (near_claim or track.name not in self.our_units or born_theirs
                 or track.side not in ("ally", "enemy")):
             return
         frames = track.ally_votes + track.enemy_votes

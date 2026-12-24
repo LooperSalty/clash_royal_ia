@@ -34,6 +34,10 @@ ENEMY_MIN_HITS = 3
 # lands: a real one walked in from the bridge on a track of its own.
 DEEP_BORN_MIN_HITS = 8
 DEEP_BORN_Y = 12.0
+# ...unless the detector is sure of it: a real unit is answered at once, and
+# only the faint boxes (20-30%, where the user saw cards played at nothing)
+# have to last.
+SURE_CONF = 0.5
 # A troop first seen deeper in our half than this was re-acquired after a
 # missed detection, not deployed - deploys land in their half or at the bridge.
 ENEMY_SPAWN_MIN_Y = 12.0
@@ -126,7 +130,7 @@ class Perception:
             if track.name in TOWER_TROOPS or track.side == "shadow":
                 continue
             ours = track.side == "ally"
-            if not ours and track.hits < self._min_hits(track):
+            if not ours and track.hits < self._min_hits(track) and track.conf < SURE_CONF:
                 continue
             detection = self._unit_detection(track, state,
                                              hp_left=1.0 if ours else self.hp.left(track))

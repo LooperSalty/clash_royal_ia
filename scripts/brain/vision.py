@@ -272,7 +272,8 @@ class YoloVision:
 
     def __init__(self, weights: Optional[Path] = None, confidence: float = 0.40,
                  imgsz: int = 640, device: str = "0", max_units: int = 40,
-                 side_floor: float = 0.55, side_model: Optional[Path] = None):
+                 side_floor: float = 0.55, side_model: Optional[Path] = None,
+                 nms_iou: float = 0.7):
         self.weights = resolve_weights(weights)
         self.confidence = confidence
         self.framing = load_framing(self.weights)
@@ -280,6 +281,11 @@ class YoloVision:
         self.device = device
         self.max_units = max_units
         self.side_floor = side_floor
+        # Boxes overlapping more than this are one unit to the NMS. Raising it
+        # for packs (the user saw 2-3 Barbarians of 5) found no more of them on
+        # the checked frames - 0.85 and 0.95 only added duplicates - so the
+        # misses are the detector's, not the NMS's.
+        self.nms_iou = nms_iou
 
         self.ready = False
         self.error = ""
@@ -351,7 +357,8 @@ class YoloVision:
         try:
             result = self._model.predict(
                 source[:, :, ::-1], imgsz=self.imgsz, conf=self.confidence,
-                device=self.device, verbose=False, max_det=self.max_units)[0]
+                device=self.device, verbose=False, max_det=self.max_units,
+                iou=self.nms_iou)[0]
         except Exception as exc:
             self.error = f"predict failed: {type(exc).__name__}: {exc}"
             return [], []

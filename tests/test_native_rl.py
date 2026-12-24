@@ -280,3 +280,11 @@ def test_a_checkpoint_for_another_deck_is_refused():
                               "musketeer", "minipekka"])
     native_rl.check_deck(STARTER, ["knight", "archers", "minions", "arrows", "fireball",
                                    "giant", "musketeer", "minipekka"])
+
+
+def test_the_barbarian_barrel_is_the_simulators_barb_log():
+    native_rl.check_deck(["hog_rider", "musketeer", "cannon", "fireball", "barb_log",
+                          "ice_golem", "ice_spirit", "skeletons"],
+                         ["hog_rider", "musketeer", "cannon", "fireball", "barbarian_barrel",
+                          "ice_golem", "ice_spirit", "skeletons"])
+    assert native_rl.buildabot_name("barb_log") == "barbarian_barrel"

@@ -47,7 +47,7 @@ from sim.env import ACTIONS, CARD_ACTIONS, GRID_H, GRID_W, NUM_PLANES, NUM_SCALA
 from sim.match import DOUBLE_AT_MS, TRIPLE_AT_MS
 
 # Card names the simulator spells differently from BuildABot.
-BUILDABOT_TO_SIM = {"archers": "archer"}
+BUILDABOT_TO_SIM = {"archers": "archer", "barbarian_barrel": "barb_log"}
 SIM_TO_BUILDABOT = {sim: buildabot for buildabot, sim in BUILDABOT_TO_SIM.items()}
 TOWER_BARS = {"ally_left": "left_ally_princess_hp", "ally_right": "right_ally_princess_hp",
               "enemy_left": "left_enemy_princess_hp", "enemy_right": "right_enemy_princess_hp"}
@@ -57,7 +57,7 @@ RIVER_ROW, LAST_ALLY_ROW = 15, 14          # BuildABot tile rows
 # when choosing whether a river-row tile needs moving back.
 SPELL_NAMES = frozenset({"arrows", "fireball", "zap", "the_log", "rocket", "lightning",
                          "poison", "earthquake", "freeze", "tornado", "giant_snowball",
-                         "barbarian_barrel", "goblin_barrel", "graveyard", "rage", "clone",
+                         "barbarian_barrel", "barb_log", "goblin_barrel", "graveyard", "rage", "clone",
                          "mirror", "royal_delivery"})
 
 

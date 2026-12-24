@@ -25,6 +25,8 @@ DECKS = {
                "Canon, Chevalier, Mini P.E.K.K.A, Mousquetaire, Sorcière)",
     "pekka": "Deck P.E.K.K.A (Chevalier, P.E.K.K.A, Gargouilles, Flèches, "
              "Tour de l'enfer, Archères, Mousquetaire, Mini P.E.K.K.A)",
+    "hog26": "Cochon 2.6 (Chevaucheur de cochon, Mousquetaire, Canon, Boule de feu, "
+             "Fût à barbare, Golem de glace, Esprit de glace, Squelettes)",
 }
 
 
