@@ -1,0 +1,20 @@
+[package]
+name = "clash_sim"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "clash_sim"
+# cdylib: the Python extension. rlib: so integration tests can link it.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py312"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# A silent integer wrap is a silently wrong battle.
+overflow-checks = true
