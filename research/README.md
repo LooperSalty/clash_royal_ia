@@ -28,6 +28,7 @@ This directory is the clean-room output for overnight fidelity sprint task #2. I
 - [Historical data gems](historical_data_gems.md)
 - [StatsRoyale snapshot](statsroyale_snapshot.md)
 - [External bot and AI projects survey, 2026-12-24 (French)](projets_externes_2026-12-24.md)
+- [Improvements from external projects, 2026-12-24 (French)](ameliorations_externes_2026-12-24.md)
 
 ## Scope and blockers
 
