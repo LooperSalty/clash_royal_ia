@@ -328,13 +328,19 @@ def parse_args() -> argparse.Namespace:
                         default=ROOT / "tmp" / "rl" / "starter_long_best.pt",
                         help="with --strategy ia: a checkpoint trained on this deck "
                              "(sim.train_ppo --deck)")
+    parser.add_argument("--rf-checkpoint", type=Path,
+                        default=ROOT / "vendor" / "RoyaleFish" / "models"
+                        / "H-minion-giant-28-lightning-v3634.pt",
+                        help="with --strategy royalefish: a RoyaleFish model; --deck must "
+                             "be the deck that model plays")
     parser.add_argument("--strategy", choices=("buildabot", "beatdown", "pekka", "pekka2", "pekka2c",
                                                "pekka_hier", "ia", "hybride", "hybride_sorts",
-                                               "hog26"),
+                                               "hog26", "royalefish"),
                         default="buildabot",
                         help="buildabot = upstream's per-card rules; beatdown = bank to 10, "
                              "Giant behind the King Tower, support troops behind it; "
-                             "hog26 = the 2.6 brain (brain/policy.py) with --deck hog26")
+                             "hog26 = the 2.6 brain (brain/policy.py) with --deck hog26; "
+                             "royalefish = a published RoyaleFish model (--rf-checkpoint)")
     parser.add_argument("--record-dataset", type=Path, default=None,
                         help="keep a battle frame a second with what was seen and played "
                              "(scripts/autolabel.py turns them into detector data)")
@@ -759,6 +765,13 @@ def main() -> int:
         # The upstream 2.6 brain on our perception (scripts/hog26_strategy.py).
         from hog26_strategy import Hog26Strategy
         strategy = Hog26Strategy()
+    elif args.strategy == "royalefish":
+        from royalefish_live_strategy import RoyaleFishLiveStrategy
+        # shortcut: every card in its base form, the presets carry no evo/hero
+        # flag; add one when an equipped deck has them.
+        strategy = RoyaleFishLiveStrategy(args.rf_checkpoint, [card.name for card in DECK],
+                                          [0] * len(DECK), device="cpu")
+        log(f"RoyaleFish checkpoint={args.rf_checkpoint.name} deck={args.deck}")
     elif args.strategy in ("ia", "hybride", "hybride_sorts"):
         from native_rl import RLStrategy
         policy = RLStrategy(args.rl_checkpoint, [card.name for card in DECK])

@@ -51,6 +51,7 @@ IDLE_REPORT_SECONDS = 8
 UNKNOWN_POPUP_SECONDS = 15
 UNKNOWN_RECOVER_SECONDS = 75
 UNKNOWN_RECOVER_COOLDOWN = 150
+UNKNOWN_BACK_PRESSES = 3
 
 
 def _threat_names(obs) -> str:
@@ -194,7 +195,7 @@ def main() -> int:
     finished = queued = ticks = 0
     last_screen = None
     unknown_since = last_popup = last_recover = last_reward_tap = time.monotonic()
-    reward_taps = 0
+    reward_taps = back_presses = 0
     match_log: list[str] = []
     hp_trace: list[tuple[int, str]] = []
     last_towers = "?"
@@ -220,6 +221,8 @@ def main() -> int:
             if screen != last_screen:
                 log(f"SCREEN {last_screen}->{screen}")
                 last_screen = screen
+            if screen != "unknown":
+                back_presses = 0
             if screen != "in_game":
                 # The guard is *supposed* to reject the lobby, the end-of-game
                 # screen and the reward flow, so time spent there is not time
@@ -331,11 +334,19 @@ def main() -> int:
                 if now - unknown_since > UNKNOWN_POPUP_SECONDS and now - last_popup > 25:
                     spot = popup_guard.find_close_button(full)
                     last_popup = now
-                    if spot is not None and not args.dry_run:
-                        guarded.tap(args.adb, args.serial, spot)
+                    if spot is not None:
+                        if not args.dry_run:
+                            guarded.tap(args.adb, args.serial, spot)
                         log(f"POPUP dismiss at={spot}")
-                    else:
-                        log("POPUP no_close_button")
+                    elif back_presses < UNKNOWN_BACK_PRESSES:
+                        # Some popups have no cross at all; Android BACK closes
+                        # them, and waiting for the relaunch just looped on them.
+                        if back_presses == 0:
+                            log("POPUP no_close_button back_key")
+                        back_presses += 1
+                        if not args.dry_run:
+                            guarded.adb(args.adb, args.serial,
+                                        "shell", "input", "keyevent", "4")
                 if (now - unknown_since > UNKNOWN_RECOVER_SECONDS
                         and now - last_recover > UNKNOWN_RECOVER_COOLDOWN):
                     last_recover = now
