@@ -222,6 +222,30 @@ def _resize(pixels: np.ndarray, size: Tuple[int, int]) -> np.ndarray:
                       interpolation=cv2.INTER_AREA if shrinking else cv2.INTER_LINEAR)
 
 
+# An enemy unit wears its level on a red plate above its head; ours has a blue one,
+# or none until it is hurt. Sizes in a 1080-wide frame.
+BADGE_UP, BADGE_DOWN, BADGE_REACH = 40, 10, 22
+BADGE_SIDE, BADGE_AREA = (16, 40), 130
+NO_BADGE_SURE = 0.80            # an "enemy" without a plate needs the classifier this sure
+
+
+def red_badge(pixels: np.ndarray, box) -> bool:
+    """A red level plate stands over the middle of this unit (RGB frame)."""
+    import cv2
+    scale = pixels.shape[1] / 1080
+    x1, y1, x2, y2 = box
+    left, top = max(0, int(x1 - BADGE_REACH * scale)), max(0, int(y1 - BADGE_UP * scale))
+    area = pixels[top:int(y1 + BADGE_DOWN * scale), left:int(x2 + BADGE_REACH * scale)].astype(np.int16)
+    if area.size == 0:
+        return False
+    red, green, blue = area[..., 0], area[..., 1], area[..., 2]
+    plate = (red > 150) & (green < 75) & (blue < 115) & (red - green > 95) & (red - blue > 65)
+    _, _, found, centres = cv2.connectedComponentsWithStats(plate.astype(np.uint8), connectivity=8)
+    low, high = (size * scale for size in BADGE_SIDE)
+    return any(low <= w <= high and low <= h <= high and count >= BADGE_AREA * scale ** 2 and x1 <= left + cx <= x2
+               for (_x, _y, w, h, count), (cx, _cy) in zip(found[1:], centres[1:]))
+
+
 def load_framing(weights: Optional[Path]) -> Optional[dict]:
     """The crop a checkpoint was trained on, from `framing.json` in its run folder.
 
@@ -436,6 +460,12 @@ class YoloVision:
             # wrong only in the contested middle.
             if side_confidence < self.side_floor:
                 side = 1 if tile_y > (31 - arena.RIVER_Y) else 0
+            # The game says it outright: on 347 checked units the plate took the
+            # right side from 88% to 94% (2026-12-25).
+            if red_badge(pixels, box):
+                side, side_confidence = 1, max(side_confidence, 0.95)
+            elif side == 1 and side_confidence < NO_BADGE_SURE:
+                side = 0
             seen = Seen(name, tile_x, tile_y, confidence, int(side), side_confidence, box)
             (theirs if side == 1 else ours).append(seen)
 

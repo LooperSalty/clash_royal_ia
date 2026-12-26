@@ -58,6 +58,15 @@ PLAY_SECONDS = 10.0             # a unit of ours is still near its drop this lon
 PLAY_TILES = 3.0                # ...within this of the tile, plus a walk
 WALK_TILES_PER_SECOND = 1.2
 SKIP_START, SKIP_END = 6.0, 5.0
+# Scenery the detector names as a unit, always at the same spot: enemy King Tower
+# skins, tower level badges, the top edge. (x0, y0, x1, y1) of box centres, 568x896.
+DECOR_GHOSTS = {
+    "lava-pup": (0, 0, 568, 135),
+    "royal-giant-evolution": (220, 0, 340, 130),
+    "phoenix-egg": (220, 0, 380, 30),
+    "bat-evolution": (400, 0, 568, 100),
+    "barbarian-evolution": (220, 0, 340, 30),
+}
 
 
 def class_ids() -> tuple[dict, dict]:
@@ -66,6 +75,14 @@ def class_ids() -> tuple[dict, dict]:
     names = names if isinstance(names, dict) else dict(enumerate(names))
     from brain.vision import _key
     return {int(i): n for i, n in names.items()}, {_key(n): int(i) for i, n in names.items()}
+
+
+def is_decor(name: str, box) -> bool:
+    zone = DECOR_GHOSTS.get(name)
+    if zone is None:
+        return False
+    x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    return zone[0] <= x <= zone[2] and zone[1] <= y <= zone[3]
 
 
 def _iou(a, b) -> float:
@@ -132,7 +149,7 @@ def _played_here(cls: int, box, plays: list, by_key: dict) -> bool:
 
 
 def labels_for(model, pixels: np.ndarray, tracks: list, plays: list, by_key: dict,
-               keep_class) -> tuple[str, dict]:
+               keep_class, names: dict) -> tuple[str, dict]:
     from brain.vision import _key
     result = model.predict(pixels[:, :, ::-1], imgsz=896, conf=YOLO_FAINT, device="0", verbose=False)[0]
     boxes = result.boxes.xyxy.cpu().numpy().tolist()
@@ -141,7 +158,7 @@ def labels_for(model, pixels: np.ndarray, tracks: list, plays: list, by_key: dic
     lines, counts = [], {"yolo": 0, "confirmed": 0, "buildabot": 0, "played": 0}
     faint = []
     for box, cls, conf in zip(boxes, classes, confs):
-        if not keep_class(cls):
+        if not keep_class(cls) or is_decor(names[cls], box):
             continue
         if conf >= YOLO_SURE:
             lines.append(yolo_line(cls, box))
@@ -158,6 +175,8 @@ def labels_for(model, pixels: np.ndarray, tracks: list, plays: list, by_key: dic
         if cls is None or not keep_class(cls):
             continue
         box = to_crop(track["box"])
+        if is_decor(names[cls], box):
+            continue
         sure_overlap = any(_iou(box, b) >= OVERLAP_IOU for b, c, s in zip(boxes, classes, confs)
                            if s >= YOLO_SURE)
         if sure_overlap:
@@ -178,9 +197,9 @@ def held_matches() -> set:
             for p in TRUTH.glob("f*_pre.json")}
 
 
-def write_val(by_key: dict) -> int:
+def write_val(by_key: dict, out: Path) -> int:
     from brain.vision import _key
-    images, labels = OUT / "images" / "val", OUT / "labels" / "val"
+    images, labels = out / "images" / "val", out / "labels" / "val"
     images.mkdir(parents=True, exist_ok=True)
     labels.mkdir(parents=True, exist_ok=True)
     written = 0
@@ -202,17 +221,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--per-match", type=int, default=15)
     parser.add_argument("--seed", type=int, default=11)
+    parser.add_argument("--weights", type=Path, default=WEIGHTS, help="detector that labels the frames")
+    parser.add_argument("--out", type=Path, default=OUT, help="dataset folder to write")
     args = parser.parse_args()
+    out = args.out.resolve()
     names, by_key = class_ids()
     skip = (set(NOT_A_UNIT) | set(NOT_A_UNIT_EITHER)) - set(SPELL_CLASSES)
 
     def keep_class(cls: int) -> bool:
         return names.get(cls, "") not in skip
 
-    model = YOLO(str(WEIGHTS))
+    model = YOLO(str(args.weights))
     rng = random.Random(args.seed)
     held = held_matches()
-    images, labels = OUT / "images" / "train", OUT / "labels" / "train"
+    images, labels = out / "images" / "train", out / "labels" / "train"
     images.mkdir(parents=True, exist_ok=True)
     labels.mkdir(parents=True, exist_ok=True)
     totals = {"frames": 0, "yolo": 0, "confirmed": 0, "buildabot": 0, "played": 0}
@@ -231,7 +253,7 @@ def main() -> int:
                     busy.append((sidecar, data.get("tracks", []), data.get("plays", [])))
         for sidecar, tracks, plays in rng.sample(busy, min(args.per_match, len(busy))):
             pixels = frame_crop(sidecar.with_suffix(".jpg"))
-            text, counts = labels_for(model, pixels, tracks, plays, by_key, keep_class)
+            text, counts = labels_for(model, pixels, tracks, plays, by_key, keep_class, names)
             stem = f"{folder.name}_{sidecar.stem}"
             Image.fromarray(pixels).save(images / f"{stem}.jpg", quality=92)
             (labels / f"{stem}.txt").write_text(text, encoding="utf-8")
@@ -240,15 +262,15 @@ def main() -> int:
                 totals[key] += value
         if index % 40 == 0:
             print(f"{index}/{len(folders)} matches {totals}", flush=True)
-    val = write_val(by_key)
+    val = write_val(by_key, out)
     synth = ROOT / "tmp" / "yolo_synth" / "images" / "train"
-    (OUT / "data.yaml").write_text(
+    (out / "data.yaml").write_text(
         f"path: {ROOT.as_posix()}\n"
         f"train:\n  - {images.as_posix()}\n  - {synth.as_posix()}\n"
-        f"val:\n  - {(OUT / 'images' / 'val').as_posix()}\n"
+        f"val:\n  - {(out / 'images' / 'val').as_posix()}\n"
         f"nc: {len(names)}\nnames:\n" + "".join(f"  {i}: {n}\n" for i, n in sorted(names.items())),
         encoding="utf-8")
-    print(f"done {totals}, {val} checked val frames -> {OUT / 'data.yaml'}")
+    print(f"done {totals}, {val} checked val frames -> {out / 'data.yaml'}")
     return 0
 
 
