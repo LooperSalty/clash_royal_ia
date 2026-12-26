@@ -335,14 +335,15 @@ def parse_args() -> argparse.Namespace:
                              "be the deck that model plays")
     parser.add_argument("--strategy", choices=("buildabot", "beatdown", "pekka", "pekka2", "pekka2c",
                                                "pekka_hier", "ia", "hybride", "hybride_sorts",
-                                               "hog26", "royalefish", "firstlight26"),
+                                               "hog26", "royalefish", "firstlight26", "everlight"),
                         default="buildabot",
                         help="buildabot = upstream's per-card rules; beatdown = bank to 10, "
                              "Giant behind the King Tower, support troops behind it; "
                              "hog26 = the 2.6 brain (brain/policy.py) with --deck hog26; "
                              "royalefish = a published RoyaleFish model (--rf-checkpoint); "
                              "firstlight26 = the FirstLight Hog 2.6 specialist with --deck hog26, "
-                             "logging what it sees and thinks")
+                             "logging what it sees and thinks; everlight = the same with FirstLight's "
+                             "delay-aware general model")
     parser.add_argument("--record-dataset", type=Path, default=None,
                         help="keep a battle frame a second with what was seen and played "
                              "(scripts/autolabel.py turns them into detector data)")
@@ -662,6 +663,10 @@ class Runner:
             time.sleep(0.1)
             return
         self.perception.perceive(state, full, now)
+        enemy_played = getattr(self.strategy, "enemy_played", None)
+        if enemy_played is not None and self.in_battle:
+            for name, tile in self.perception.enemy_plays:
+                enemy_played(name, tile, now)
         self.last_state = state
         self.record_frame(full, now)
         # Publish before acting: a play (validation + two taps) takes ~0.5 s,
@@ -673,7 +678,7 @@ class Runner:
             # to the last match.
             time.sleep(0.03)
             return
-        if now - self.last_action < PLAY_GAP_SECONDS:
+        if now - self.last_action < getattr(self.strategy, "play_gap", PLAY_GAP_SECONDS):
             # A strategy that keeps its own memory of the board (the 2.6
             # brain's tracker and enemy-elixir count) still sees these frames.
             watch = getattr(self.strategy, "watch", None)
@@ -774,11 +779,12 @@ def main() -> int:
         strategy = RoyaleFishLiveStrategy(args.rf_checkpoint, [card.name for card in DECK],
                                           [0] * len(DECK), device="cpu")
         log(f"RoyaleFish checkpoint={args.rf_checkpoint.name} deck={args.deck}")
-    elif args.strategy == "firstlight26":
-        from firstlight_live_strategy import FirstLight26Strategy
+    elif args.strategy in ("firstlight26", "everlight"):
+        from firstlight_live_strategy import EverlightStrategy, FirstLight26Strategy
+        chosen = EverlightStrategy if args.strategy == "everlight" else FirstLight26Strategy
         # Evo/hero forms follow the card names (firstlight_live_strategy.FORMS).
-        strategy = FirstLight26Strategy(deck_names=[card.name for card in DECK], log=log)
-        log(f"FirstLight 2.6 specialist2 forms={strategy.forms}")
+        strategy = chosen(deck_names=[card.name for card in DECK], log=log)
+        log(f"FirstLight {strategy.checkpoint} forms={strategy.forms}")
     elif args.strategy in ("ia", "hybride", "hybride_sorts"):
         from native_rl import RLStrategy
         policy = RLStrategy(args.rl_checkpoint, [card.name for card in DECK])

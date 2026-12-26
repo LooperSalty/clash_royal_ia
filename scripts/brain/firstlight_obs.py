@@ -20,6 +20,7 @@ MinionGiant is not in FirstLight's catalogue: such units are not shown.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 from functools import lru_cache
@@ -28,13 +29,15 @@ from pathlib import Path
 from .royalefish_adapter import NAME_MAP, UNIT_MAP
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "vendor" / "FirstLight_CR"))
+# FirstLight_CR_delay is the `yes-delay` branch (Everlight). One of the two per process.
+sys.path.insert(0, str(ROOT / "vendor" / os.environ.get("FIRSTLIGHT_DIR", "FirstLight_CR")))
 
 from native_runner import arena  # noqa: E402
 from native_runner.battle_env import TOWER_LAYOUT  # noqa: E402
 from native_runner.card_names import CARD_NAMES  # noqa: E402
 from native_runner.contracts import (  # noqa: E402
-    ActionMaskV1, EntityStateV1, ObservationV1, PlayerStateV1, TimeStateV1, TowerStateV1, content_hash,
+    ActionKind, ActionMaskV1, ActionV1, EntityStateV1, ObservationV1, PendingActionV1, PlayerStateV1, TargetKind,
+    TimeStateV1, TowerStateV1, content_hash,
 )
 from native_runner.training.v4 import factory  # noqa: E402
 
@@ -136,11 +139,23 @@ def _entity(entity_id: int, owner: int, detection, hero_ids: set) -> EntityState
     )
 
 
+def _in_flight(history, tick: int, delay: int) -> tuple:
+    """Our cards played less than `delay` ticks ago: touched, not on the board yet."""
+    return tuple(
+        PendingActionV1(
+            action=ActionV1(owner=0, kind=ActionKind.PLAY_CARD, hand_slot=0, card_id=model_card_id(name),
+                            target_kind=TargetKind.GRID, target_grid=(int(x), int(y))),
+            requested_tick=played, expected_execution_tick=played + delay)
+        for played, team, name, _form, x, y in history if team == 0 and tick < played + delay)
+
+
 def build_observation_v1(*, allies, enemies, our_elixir, elapsed_s, overtime, tower_hp, hand, next_card,
-                         history, deck_names, forms, enemy_elixir=None, episode_id="live") -> ObservationV1:
+                         history, deck_names, forms, enemy_elixir=None, episode_id="live",
+                         play_delay=0) -> ObservationV1:
     """Names are BuildABot's; `history` is (tick, team, name, form, tile_x, tile_y), oldest first.
     `forms` aligns on `deck_names` (0 base, 1 evo, 2 hero). Pass a new `episode_id` per match, or
-    call `V4Policy.initial_state()` per match."""
+    call `V4Policy.initial_state()` per match. `play_delay`: ticks a card takes to land, for models
+    trained to know their own cards on the way (Everlight: 20)."""
     deck = tuple(model_card_id(n) for n in deck_names)
     if None in deck or len(set(deck)) != 8 or len(forms) != 8:
         raise ValueError(f"deck not understood: {list(deck_names)} -> {deck}, {len(forms)} forms")
@@ -216,6 +231,7 @@ def build_observation_v1(*, allies, enemies, our_elixir, elapsed_s, overtime, to
         players=(me, PlayerStateV1(owner=1, crowns=crowns[1], revealed_cards=tuple(revealed[:8]))),
         towers=towers,
         entities=tuple(entities),
+        pending_actions=_in_flight(history, tick, play_delay),
         action_mask=ActionMaskV1(
             kinds={"wait": True, "play_card": any(legal)}, hand_slots=tuple(legal), placement_masks=masks,
             reasons={"effective_elixir": elixir, "reserved_elixir": 0.0},

@@ -1,5 +1,6 @@
 """Smoke test of the V4 adapter on a hand-built observation (needs torch + checkpoint)."""
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -83,3 +84,15 @@ def test_wait_when_nothing_is_affordable():
     policy = V4.load_specialist()
     action, _, info = policy.act(observation(90, elixir=0.0), policy.initial_state())
     assert action is None and info["p_act"] == 0.0
+
+
+def test_low_pact_threshold_forces_a_play(monkeypatch):
+    monkeypatch.setenv("HASTYCR_FL_PACT", "0.0")
+    policy = V4.load_specialist()
+    obs = replace(observation(90), entities=())  # quiet board: the gate alone waits
+    action, _, info = policy.act(obs, policy.initial_state())
+    assert info["forced"] and info["p_act"] < 0.5
+    slot, x, y = action
+    assert 0 <= slot < 4 and 0 <= x < 18 and 0 <= y < 15
+    action, _, info = policy.act(observation(90, elixir=0.0), policy.initial_state())
+    assert action is None and not info["forced"]

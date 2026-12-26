@@ -104,6 +104,7 @@ class Perception:
         self.hp = HpEstimator(flies=self._flies, hits_air=self._hits_air)
         self.own_spells: dict[str, float] = {}
         self.enemy_spells: dict[str, float] = {}   # spawned unit -> when its spell landed
+        self.enemy_plays: list[tuple] = []         # (name, tile) seen deployed in the last frame
         self.vision_failures = 0
         self._units: Optional[dict] = None
 
@@ -137,15 +138,18 @@ class Perception:
             if detection is not None:
                 (allies if ours else enemies).append(detection)
         state.allies, state.enemies = allies, enemies
-        for name, *_ in (getattr(self.vision, "last_spells", None) or []):
+        self.enemy_plays = []
+        for name, x, y, *_ in (getattr(self.vision, "last_spells", None) or []):
             if now - self.own_spells.get(name, -1e9) > OWN_SPELL_SECONDS:
-                self.enemy.charge(name, now)
+                if self.enemy.charge(name, now):
+                    self.enemy_plays.append((name, (x, y)))
                 if name in SPELL_SPAWNS:
                     self.enemy_spells[SPELL_SPAWNS[name]] = now
         for track in self.tracker.spawned:
             if (track.first_y >= ENEMY_SPAWN_MIN_Y and track.name not in TOWER_TROOPS
                     and not self._spawned_by_another(track, tracks, now)):
-                self.enemy.charge(track.name, now)
+                if self.enemy.charge(track.name, now):
+                    self.enemy_plays.append((track.name, (track.x, track.y)))
         self.enemy.value_at(now)
 
     def _spawned_by_another(self, track, tracks, now: float) -> bool:

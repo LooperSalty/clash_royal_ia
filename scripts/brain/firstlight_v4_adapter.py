@@ -10,7 +10,12 @@
 ``info``: ``p_act`` (gate probability of playing), ``value`` (critic),
   ``card_id``, ``inference_ms``, and ``actions``: up to TWO plays of this turn,
   each ``{kind, slot, card_id, tile_x, tile_y, delay_ms}`` (``action`` is the
-  first card play).
+  first card play), and ``forced``.
+
+Env ``HASTYCR_FL_PACT`` (float, unset = off): when the gate says wait but
+``p_act`` >= this value, the model's best card and tile are played anyway.
+Env ``HASTYCR_FL_SAMPLE=1``: draw gate, card and tile from the model's own
+probabilities (FirstLight's ``--sample``) instead of taking the most likely.
 
 ObservationV1 required from the caller (native_runner.contracts). We are always
 owner 0; positions are world units = tiles * 1000 (18000 x 32000), y=0 our side.
@@ -48,20 +53,23 @@ events and every other field may stay empty.
 from __future__ import annotations
 
 import math
+import os
 import sys
+from dataclasses import replace
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "vendor" / "FirstLight_CR"))
+sys.path.insert(0, str(ROOT / "vendor" / os.environ.get("FIRSTLIGHT_DIR", "FirstLight_CR")))
 
 import torch  # noqa: E402
 
 from native_runner.contracts import ActionKind  # noqa: E402
 from native_runner.training.v4 import factory  # noqa: E402
-from native_runner.training.v4.decoding import decode_action_sequence_v4  # noqa: E402
+from native_runner.training.v4.decoding import ShadowCandidateLegality, decode_action_sequence_v4  # noqa: E402
 from native_runner.training.v4.policy_session import load_policy_v4  # noqa: E402
 from native_runner.training.v4.tensorizer import UniversalObservationTensorizerV4  # noqa: E402
+from native_runner.training.v4.tensors import CANDIDATE_DEPLOY  # noqa: E402
 
 CHECKPOINT = "vendor/FirstLight_CR/checkpoints/2_6hog_expert/hog26-specialist2.pt"
 OWNER = 0
@@ -99,6 +107,9 @@ class V4Policy:
         self.device = torch.device(device)
         self._tensorizer: UniversalObservationTensorizerV4 | None = None
         self._episode_id: str | None = None
+        threshold = os.environ.get("HASTYCR_FL_PACT")
+        self.force_p_act = float(threshold) if threshold else None
+        self.sample = os.environ.get("HASTYCR_FL_SAMPLE") == "1"
 
     def initial_state(self):
         self._tensorizer = None
@@ -117,12 +128,24 @@ class V4Policy:
             self._tensorizer, self._episode_id = tensorizer, obs_v1.episode_id
         tensorizer = self._tensorizer
         batch = tensorizer.tensorize(obs_v1, validate=False)
-        output = self.model.act(
-            batch.to_model_input(self.device),
-            state,
-            episode_start=torch.tensor([first], device=self.device),
-            validate=False,
+        model_batch = batch.to_model_input(self.device)
+        context = self.model.forward(
+            model_batch, state, episode_start=torch.tensor([first], device=self.device), validate=False
         )
+        output = self.model._select_action(model_batch, context, sample=self.sample, validate=False)
+        acted = bool(output.actions.gate[0])
+        gate_probability = math.exp(float(output.action_components.gate_log_prob[0]))
+        p_act = gate_probability if acted else 1.0 - gate_probability
+        forced = False
+        if not acted and self.force_p_act is not None and p_act >= self.force_p_act:
+            deploy = batch.candidates.variant == CANDIDATE_DEPLOY  # cards only, never abilities
+            legal = ShadowCandidateLegality(batch.candidates, tensorizer.config).candidate_mask()
+            if (legal & deploy).any():
+                batch = replace(batch, candidates=replace(batch.candidates, mask=batch.candidates.mask & deploy))
+                output = self.model.act_after_preselected_act(
+                    batch.to_model_input(self.device), context, validate=False  # heads only, no re-encoding
+                )
+                forced = True
         decoded = decode_action_sequence_v4(
             output.actions,
             batch.candidates,
@@ -151,9 +174,9 @@ class V4Policy:
             if a.kind != ActionKind.WAIT
         ]
         card = next((p for p in plays if p["kind"] == ActionKind.PLAY_CARD.value), None)
-        gate_probability = math.exp(float(output.action_components.gate_log_prob[0]))
         info = {
-            "p_act": gate_probability if int(output.actions.gate[0]) else 1.0 - gate_probability,
+            "p_act": p_act,
+            "forced": forced,
             "value": float(output.value[0]),
             "card_id": card and card["card_id"],
             "actions": plays,
