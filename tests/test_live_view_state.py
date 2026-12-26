@@ -87,3 +87,12 @@ def test_a_file_held_by_the_hud_is_retried_not_dropped(tmp_path, monkeypatch):
     writer = live_view_state.ViewWriter(tmp_path, every=0.0)
     assert writer.write({"elixir": 4}, now=1.0) is True
     assert len(calls) == 2 and (tmp_path / "native_view.json").is_file()
+
+
+def test_target_tile_and_estimated_life_are_published():
+    data = make(target=(80, 100))
+    assert data["target_tile"] == [8.0, 10.0] and data["enemies"][0]["hp"] is None
+    state = battle_state()
+    state.enemies[0].hp_left = 0.355
+    assert snapshot(state, phase="", reason="", recent=[], target=None, strategy="", finished=0, actions=0,
+                    enemy_elixir=None, tile_to_px=lambda x, y: (x, y))["enemies"][0]["hp"] == 0.35

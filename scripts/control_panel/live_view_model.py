@@ -65,6 +65,7 @@ class Box:
     conf: float
     rect: tuple                        # x0, y0, x1, y1 in the bot's 1080x1920 frame
     velocity: tuple = (0.0, 0.0)       # px/s, from the last two detections
+    hp: Optional[float] = None         # share of its hit points left, if estimated
 
 
 def _centre(rect: tuple) -> tuple[float, float]:
@@ -110,7 +111,7 @@ class BoxFollower:
         stamp = data.get("time")
         if stamp is not None and stamp == self.data_time:
             return                      # the same frame read again: nothing moved
-        units = [Box(side, u["name"], float(u.get("conf", 0)), self._rect(u))
+        units = [Box(side, u["name"], float(u.get("conf", 0)), self._rect(u), hp=u.get("hp"))
                  for side, key in (("ally", "allies"), ("enemy", "enemies"))
                  for u in data.get(key, [])]
         gap = (stamp - self.data_time) if stamp is not None and self.data_time is not None else 0
@@ -131,7 +132,7 @@ class BoxFollower:
                 continue
             old = self.targets[oi]
             targets.append(Box(new.side, new.name, new.conf, new.rect,
-                               self._velocity(old, new, gap)))
+                               self._velocity(old, new, gap), new.hp))
             drawn.append(self.drawn[oi])
         self.targets, self.drawn = targets, drawn
         self.data_time, self.received = stamp, received
@@ -156,7 +157,7 @@ class BoxFollower:
             goal = _shift(target.rect, target.velocity[0] * ahead, target.velocity[1] * ahead)
             rect = tuple(c + (g - c) * alpha for c, g in zip(current, goal))
             drawn.append(rect)
-            out.append(Box(target.side, target.name, target.conf, rect, target.velocity))
+            out.append(Box(target.side, target.name, target.conf, rect, target.velocity, target.hp))
         self.drawn = drawn
         return out
 

@@ -35,10 +35,19 @@ def _units(group, tile_to_px, box_scale: float) -> list[dict]:
         bbox = tuple(getattr(det.position, "bbox", ()) or ())
         box = ([round(value * box_scale) for value in bbox]
                if len(bbox) == 4 and any(bbox) else None)
+        left = getattr(det, "hp_left", None)
         out.append({"name": det.unit.name, "x": round(x, 1), "y": round(y, 1),
                     "conf": round(float(det.position.conf), 2),
-                    "px": int(px), "py": int(py), "box": box})
+                    "px": int(px), "py": int(py), "box": box,
+                    # share of its hit points left, where the bot estimates it
+                    "hp": None if left is None else round(float(left), 2)})
     return out
+
+
+def _tile_of(target: tuple, tile_to_px) -> list[float]:
+    """The tile a frame point falls on: tile_to_px is linear, so read it backwards."""
+    (x0, y0), (x1, y1) = tile_to_px(0, 0), tile_to_px(17, 31)
+    return [round((target[0] - x0) / (x1 - x0) * 17, 1), round((target[1] - y0) / (y1 - y0) * 31, 1)]
 
 
 def snapshot(state, *, phase: str, reason: str, recent: Sequence[str],
@@ -65,6 +74,7 @@ def snapshot(state, *, phase: str, reason: str, recent: Sequence[str],
                    for key, attr in TOWERS.items()},
         "phase": phase, "reason": reason, "recent": list(recent),
         "target": list(target) if target else None,
+        "target_tile": _tile_of(target, tile_to_px) if target else None,
         "strategy": strategy, "finished": finished, "actions": actions,
         "record": dict(record or {}),
     }
