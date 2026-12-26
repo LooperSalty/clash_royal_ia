@@ -1,0 +1,1385 @@
+{
+ "matches": 207850,
+ "decks": [
+  {
+   "cards": [
+    "BarbLog",
+    "BattleRam",
+    "AngryBarbarians",
+    "GiantSkeleton",
+    "WitchMother",
+    "Vines",
+    "Wizard",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "battle-ram",
+    "elite-barbarians",
+    "giant-skeleton",
+    "mother-witch",
+    "vines",
+    "wizard",
+    "zappies"
+   ],
+   "played": 12726
+  },
+  {
+   "cards": [
+    "Cannon",
+    "Fireball",
+    "HogRider",
+    "IceGolemite",
+    "IceSpirits",
+    "Musketeer",
+    "Skeletons",
+    "Log"
+   ],
+   "slugs": [
+    "cannon",
+    "fireball",
+    "hog-rider",
+    "ice-golem",
+    "ice-spirit",
+    "musketeer",
+    "skeletons",
+    "the-log"
+   ],
+   "played": 12679
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "Berserker",
+    "ElectroDragon",
+    "AngryBarbarians",
+    "Elixir Collector",
+    "Golem",
+    "SkeletonDragons",
+    "Tornado"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "berserker",
+    "electro-dragon",
+    "elite-barbarians",
+    "elixir-collector",
+    "golem",
+    "skeleton-dragons",
+    "tornado"
+   ],
+   "played": 6990
+  },
+  {
+   "cards": [
+    "Balloon",
+    "BarbLog",
+    "BombTower",
+    "Snowball",
+    "IceGolemite",
+    "Miner",
+    "Musketeer",
+    "Skeletons"
+   ],
+   "slugs": [
+    "balloon",
+    "barbarian-barrel",
+    "bomb-tower",
+    "giant-snowball",
+    "ice-golem",
+    "miner",
+    "musketeer",
+    "skeletons"
+   ],
+   "played": 6940
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "Berserker",
+    "ElectroSpirit",
+    "Fireball",
+    "FirespiritHut",
+    "GoblinHut",
+    "Ghost",
+    "RoyalHogs"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "berserker",
+    "electro-spirit",
+    "fireball",
+    "furnace",
+    "goblin-hut",
+    "royal-ghost",
+    "royal-hogs"
+   ],
+   "played": 6528
+  },
+  {
+   "cards": [
+    "BabyDragon",
+    "Balloon",
+    "BarbLog",
+    "Bowler",
+    "Freeze",
+    "InfernoDragon",
+    "Knight",
+    "Tornado"
+   ],
+   "slugs": [
+    "baby-dragon",
+    "balloon",
+    "barbarian-barrel",
+    "bowler",
+    "freeze",
+    "inferno-dragon",
+    "knight",
+    "tornado"
+   ],
+   "played": 5347
+  },
+  {
+   "cards": [
+    "Cannon",
+    "Earthquake",
+    "ElectroSpirit",
+    "Firecracker",
+    "HogRider",
+    "MightyMiner",
+    "Skeletons",
+    "Log"
+   ],
+   "slugs": [
+    "cannon",
+    "earthquake",
+    "electro-spirit",
+    "firecracker",
+    "hog-rider",
+    "mighty-miner",
+    "skeletons",
+    "the-log"
+   ],
+   "played": 4857
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "ElectroSpirit",
+    "Fireball",
+    "Fisherman",
+    "Hunter",
+    "Ghost",
+    "RoyalGiant",
+    "Skeletons"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "electro-spirit",
+    "fireball",
+    "fisherman",
+    "hunter",
+    "royal-ghost",
+    "royal-giant",
+    "skeletons"
+   ],
+   "played": 4784
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "Berserker",
+    "MovingCannon",
+    "Fireball",
+    "Minions",
+    "Mortar",
+    "Rascals",
+    "SkeletonBalloon"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "berserker",
+    "cannon-cart",
+    "fireball",
+    "minions",
+    "mortar",
+    "rascals",
+    "skeleton-barrel"
+   ],
+   "played": 4575
+  },
+  {
+   "cards": [
+    "Giant",
+    "Heal",
+    "MiniPekka",
+    "ZapMachine",
+    "Tornado",
+    "Vines",
+    "Wizard",
+    "Zap"
+   ],
+   "slugs": [
+    "giant",
+    "heal-spirit",
+    "mini-pekka",
+    "sparky",
+    "tornado",
+    "vines",
+    "wizard",
+    "zap"
+   ],
+   "played": 3833
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "Cannon",
+    "Earthquake",
+    "ElectroSpirit",
+    "Firecracker",
+    "HogRider",
+    "MightyMiner",
+    "Skeletons"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "cannon",
+    "earthquake",
+    "electro-spirit",
+    "firecracker",
+    "hog-rider",
+    "mighty-miner",
+    "skeletons"
+   ],
+   "played": 3476
+  },
+  {
+   "cards": [
+    "Cannon",
+    "BlowdartGoblin",
+    "GoblinBarrel",
+    "IceSpirits",
+    "Princess",
+    "SkeletonArmy",
+    "Valkyrie",
+    "Wallbreakers"
+   ],
+   "slugs": [
+    "cannon",
+    "dart-goblin",
+    "goblin-barrel",
+    "ice-spirit",
+    "princess",
+    "skeleton-army",
+    "valkyrie",
+    "wall-breakers"
+   ],
+   "played": 3086
+  },
+  {
+   "cards": [
+    "DarkPrince",
+    "ElectroWizard",
+    "AngryBarbarians",
+    "GoblinGiant",
+    "Heal",
+    "Rage",
+    "ZapMachine",
+    "Zap"
+   ],
+   "slugs": [
+    "dark-prince",
+    "electro-wizard",
+    "elite-barbarians",
+    "goblin-giant",
+    "heal-spirit",
+    "rage",
+    "sparky",
+    "zap"
+   ],
+   "played": 2975
+  },
+  {
+   "cards": [
+    "BabyDragon",
+    "BarbLog",
+    "Graveyard",
+    "IceWizard",
+    "Knight",
+    "Poison",
+    "Tombstone",
+    "Tornado"
+   ],
+   "slugs": [
+    "baby-dragon",
+    "barbarian-barrel",
+    "graveyard",
+    "ice-wizard",
+    "knight",
+    "poison",
+    "tombstone",
+    "tornado"
+   ],
+   "played": 2858
+  },
+  {
+   "cards": [
+    "Assassin",
+    "BattleRam",
+    "ElectroWizard",
+    "Fireball",
+    "EliteArcher",
+    "Pekka",
+    "Ghost",
+    "Zap"
+   ],
+   "slugs": [
+    "bandit",
+    "battle-ram",
+    "electro-wizard",
+    "fireball",
+    "magic-archer",
+    "pekka",
+    "royal-ghost",
+    "zap"
+   ],
+   "played": 2809
+  },
+  {
+   "cards": [
+    "DarkPrince",
+    "ElectroWizard",
+    "AngryBarbarians",
+    "Giant",
+    "Heal",
+    "Rage",
+    "ZapMachine",
+    "Zap"
+   ],
+   "slugs": [
+    "dark-prince",
+    "electro-wizard",
+    "elite-barbarians",
+    "giant",
+    "heal-spirit",
+    "rage",
+    "sparky",
+    "zap"
+   ],
+   "played": 2687
+  },
+  {
+   "cards": [
+    "AxeMan",
+    "Goblins",
+    "HogRider",
+    "IceSpirits",
+    "Rocket",
+    "Log",
+    "Tornado",
+    "Valkyrie"
+   ],
+   "slugs": [
+    "executioner",
+    "goblins",
+    "hog-rider",
+    "ice-spirit",
+    "rocket",
+    "the-log",
+    "tornado",
+    "valkyrie"
+   ],
+   "played": 2563
+  },
+  {
+   "cards": [
+    "Archer",
+    "ElectroSpirit",
+    "Fireball",
+    "Knight",
+    "Skeletons",
+    "Tesla",
+    "Log",
+    "Xbow"
+   ],
+   "slugs": [
+    "archers",
+    "electro-spirit",
+    "fireball",
+    "knight",
+    "skeletons",
+    "tesla",
+    "the-log",
+    "x-bow"
+   ],
+   "played": 2510
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Bomber",
+    "AngryBarbarians",
+    "Golem",
+    "RageBarbarian",
+    "MegaMinion",
+    "DarkWitch",
+    "Zap"
+   ],
+   "slugs": [
+    "arrows",
+    "bomber",
+    "elite-barbarians",
+    "golem",
+    "lumberjack",
+    "mega-minion",
+    "night-witch",
+    "zap"
+   ],
+   "played": 2420
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Bats",
+    "Giant",
+    "MiniPekka",
+    "MinionHorde",
+    "SkeletonArmy",
+    "ZapMachine",
+    "Zap"
+   ],
+   "slugs": [
+    "arrows",
+    "bats",
+    "giant",
+    "mini-pekka",
+    "minion-horde",
+    "skeleton-army",
+    "sparky",
+    "zap"
+   ],
+   "played": 2388
+  },
+  {
+   "cards": [
+    "Balloon",
+    "Barbarians",
+    "Fireball",
+    "LavaHound",
+    "MegaMinion",
+    "SkeletonDragons",
+    "Tombstone",
+    "Zap"
+   ],
+   "slugs": [
+    "balloon",
+    "barbarians",
+    "fireball",
+    "lava-hound",
+    "mega-minion",
+    "skeleton-dragons",
+    "tombstone",
+    "zap"
+   ],
+   "played": 2218
+  },
+  {
+   "cards": [
+    "Archer",
+    "BarbLog",
+    "BombTower",
+    "ElectroSpirit",
+    "Goblinstein",
+    "Lightning",
+    "RoyalHogs",
+    "Skeletons"
+   ],
+   "slugs": [
+    "archers",
+    "barbarian-barrel",
+    "bomb-tower",
+    "electro-spirit",
+    "goblinstein",
+    "lightning",
+    "royal-hogs",
+    "skeletons"
+   ],
+   "played": 2065
+  },
+  {
+   "cards": [
+    "Cannon",
+    "ElectroSpirit",
+    "Fireball",
+    "HogRider",
+    "IceGolemite",
+    "Musketeer",
+    "Skeletons",
+    "Log"
+   ],
+   "slugs": [
+    "cannon",
+    "electro-spirit",
+    "fireball",
+    "hog-rider",
+    "ice-golem",
+    "musketeer",
+    "skeletons",
+    "the-log"
+   ],
+   "played": 2041
+  },
+  {
+   "cards": [
+    "BabyDragon",
+    "Balloon",
+    "BarbLog",
+    "Bowler",
+    "Freeze",
+    "InfernoDragon",
+    "RageBarbarian",
+    "Tornado"
+   ],
+   "slugs": [
+    "baby-dragon",
+    "balloon",
+    "barbarian-barrel",
+    "bowler",
+    "freeze",
+    "inferno-dragon",
+    "lumberjack",
+    "tornado"
+   ],
+   "played": 2038
+  },
+  {
+   "cards": [
+    "Berserker",
+    "Bomber",
+    "Cannon",
+    "FireSpirits",
+    "Snowball",
+    "GoblinDrill",
+    "Rocket",
+    "Skeletons"
+   ],
+   "slugs": [
+    "berserker",
+    "bomber",
+    "cannon",
+    "fire-spirit",
+    "giant-snowball",
+    "goblin-drill",
+    "rocket",
+    "skeletons"
+   ],
+   "played": 2034
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "BattleRam",
+    "GiantSkeleton",
+    "WitchMother",
+    "Ghost",
+    "Vines",
+    "Wizard",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "battle-ram",
+    "giant-skeleton",
+    "mother-witch",
+    "royal-ghost",
+    "vines",
+    "wizard",
+    "zappies"
+   ],
+   "played": 1940
+  },
+  {
+   "cards": [
+    "ArcherQueen",
+    "Cannon",
+    "Earthquake",
+    "IceSpirits",
+    "RoyalDelivery",
+    "RoyalHogs",
+    "Skeletons",
+    "Log"
+   ],
+   "slugs": [
+    "archer-queen",
+    "cannon",
+    "earthquake",
+    "ice-spirit",
+    "royal-delivery",
+    "royal-hogs",
+    "skeletons",
+    "the-log"
+   ],
+   "played": 1930
+  },
+  {
+   "cards": [
+    "Bowler",
+    "AxeMan",
+    "Freeze",
+    "GoldenKnight",
+    "Graveyard",
+    "InfernoDragon",
+    "Tornado",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "bowler",
+    "executioner",
+    "freeze",
+    "golden-knight",
+    "graveyard",
+    "inferno-dragon",
+    "tornado",
+    "zappies"
+   ],
+   "played": 1848
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Bomber",
+    "AngryBarbarians",
+    "Golem",
+    "RageBarbarian",
+    "DarkWitch",
+    "Phoenix",
+    "Zap"
+   ],
+   "slugs": [
+    "arrows",
+    "bomber",
+    "elite-barbarians",
+    "golem",
+    "lumberjack",
+    "night-witch",
+    "phoenix",
+    "zap"
+   ],
+   "played": 1650
+  },
+  {
+   "cards": [
+    "Berserker",
+    "Bomber",
+    "Cannon",
+    "FireSpirits",
+    "Snowball",
+    "GoblinDrill",
+    "Poison",
+    "Skeletons"
+   ],
+   "slugs": [
+    "berserker",
+    "bomber",
+    "cannon",
+    "fire-spirit",
+    "giant-snowball",
+    "goblin-drill",
+    "poison",
+    "skeletons"
+   ],
+   "played": 1567
+  },
+  {
+   "cards": [
+    "Balloon",
+    "BarbLog",
+    "Bowler",
+    "ElectroDragon",
+    "Freeze",
+    "InfernoDragon",
+    "RageBarbarian",
+    "Tornado"
+   ],
+   "slugs": [
+    "balloon",
+    "barbarian-barrel",
+    "bowler",
+    "electro-dragon",
+    "freeze",
+    "inferno-dragon",
+    "lumberjack",
+    "tornado"
+   ],
+   "played": 1503
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Bomber",
+    "AngryBarbarians",
+    "Golem",
+    "MiniPekka",
+    "DarkWitch",
+    "Phoenix",
+    "Zap"
+   ],
+   "slugs": [
+    "arrows",
+    "bomber",
+    "elite-barbarians",
+    "golem",
+    "mini-pekka",
+    "night-witch",
+    "phoenix",
+    "zap"
+   ],
+   "played": 1448
+  },
+  {
+   "cards": [
+    "Cannon",
+    "GoblinBarrel",
+    "Goblins",
+    "IceSpirits",
+    "MightyMiner",
+    "Princess",
+    "Rocket",
+    "Log"
+   ],
+   "slugs": [
+    "cannon",
+    "goblin-barrel",
+    "goblins",
+    "ice-spirit",
+    "mighty-miner",
+    "princess",
+    "rocket",
+    "the-log"
+   ],
+   "played": 1437
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Berserker",
+    "Bowler",
+    "Giant",
+    "Snowball",
+    "Graveyard",
+    "Witch",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "arrows",
+    "berserker",
+    "bowler",
+    "giant",
+    "giant-snowball",
+    "graveyard",
+    "witch",
+    "zappies"
+   ],
+   "played": 1432
+  },
+  {
+   "cards": [
+    "BlowdartGoblin",
+    "GoblinBarrel",
+    "IceSpirits",
+    "InfernoTower",
+    "Knight",
+    "Princess",
+    "SkeletonArmy",
+    "Log"
+   ],
+   "slugs": [
+    "dart-goblin",
+    "goblin-barrel",
+    "ice-spirit",
+    "inferno-tower",
+    "knight",
+    "princess",
+    "skeleton-army",
+    "the-log"
+   ],
+   "played": 1404
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "MovingCannon",
+    "Fireball",
+    "GoblinGang",
+    "Goblinstein",
+    "IceWizard",
+    "MinionHorde",
+    "Mortar"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "cannon-cart",
+    "fireball",
+    "goblin-gang",
+    "goblinstein",
+    "ice-wizard",
+    "minion-horde",
+    "mortar"
+   ],
+   "played": 1401
+  },
+  {
+   "cards": [
+    "Balloon",
+    "Bomber",
+    "Fireball",
+    "Snowball",
+    "InfernoDragon",
+    "LavaHound",
+    "Minions",
+    "SkeletonArmy"
+   ],
+   "slugs": [
+    "balloon",
+    "bomber",
+    "fireball",
+    "giant-snowball",
+    "inferno-dragon",
+    "lava-hound",
+    "minions",
+    "skeleton-army"
+   ],
+   "played": 1383
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "MovingCannon",
+    "Fireball",
+    "GoblinGang",
+    "Goblinstein",
+    "MinionHorde",
+    "Mortar",
+    "WitchMother"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "cannon-cart",
+    "fireball",
+    "goblin-gang",
+    "goblinstein",
+    "minion-horde",
+    "mortar",
+    "mother-witch"
+   ],
+   "played": 1336
+  },
+  {
+   "cards": [
+    "Balloon",
+    "Fireball",
+    "LavaHound",
+    "MegaMinion",
+    "SkeletonDragons",
+    "Tombstone",
+    "Valkyrie",
+    "Zap"
+   ],
+   "slugs": [
+    "balloon",
+    "fireball",
+    "lava-hound",
+    "mega-minion",
+    "skeleton-dragons",
+    "tombstone",
+    "valkyrie",
+    "zap"
+   ],
+   "played": 1272
+  },
+  {
+   "cards": [
+    "Balloon",
+    "Fireball",
+    "GoblinCage",
+    "IceGolemite",
+    "InfernoDragon",
+    "MegaMinion",
+    "Miner",
+    "Zap"
+   ],
+   "slugs": [
+    "balloon",
+    "fireball",
+    "goblin-cage",
+    "ice-golem",
+    "inferno-dragon",
+    "mega-minion",
+    "miner",
+    "zap"
+   ],
+   "played": 1258
+  },
+  {
+   "cards": [
+    "ElectroSpirit",
+    "GoblinBarrel",
+    "Knight",
+    "Princess",
+    "Rocket",
+    "Skeletons",
+    "Tesla",
+    "Log"
+   ],
+   "slugs": [
+    "electro-spirit",
+    "goblin-barrel",
+    "knight",
+    "princess",
+    "rocket",
+    "skeletons",
+    "tesla",
+    "the-log"
+   ],
+   "played": 1126
+  },
+  {
+   "cards": [
+    "ElixirGolem",
+    "AxeMan",
+    "Freeze",
+    "GoblinMachine",
+    "MiniPekka",
+    "DarkWitch",
+    "SkeletonArmy",
+    "Vines"
+   ],
+   "slugs": [
+    "elixir-golem",
+    "executioner",
+    "freeze",
+    "goblin-machine",
+    "mini-pekka",
+    "night-witch",
+    "skeleton-army",
+    "vines"
+   ],
+   "played": 1120
+  },
+  {
+   "cards": [
+    "Archer",
+    "Berserker",
+    "ElectroSpirit",
+    "Fireball",
+    "Skeletons",
+    "Tesla",
+    "Log",
+    "Xbow"
+   ],
+   "slugs": [
+    "archers",
+    "berserker",
+    "electro-spirit",
+    "fireball",
+    "skeletons",
+    "tesla",
+    "the-log",
+    "x-bow"
+   ],
+   "played": 1108
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "MovingCannon",
+    "Goblinstein",
+    "Lightning",
+    "Minions",
+    "Mortar",
+    "Ghost",
+    "Skeletons"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "cannon-cart",
+    "goblinstein",
+    "lightning",
+    "minions",
+    "mortar",
+    "royal-ghost",
+    "skeletons"
+   ],
+   "played": 1097
+  },
+  {
+   "cards": [
+    "Earthquake",
+    "ElectroSpirit",
+    "Firecracker",
+    "HogRider",
+    "MightyMiner",
+    "Skeletons",
+    "Tesla",
+    "Log"
+   ],
+   "slugs": [
+    "earthquake",
+    "electro-spirit",
+    "firecracker",
+    "hog-rider",
+    "mighty-miner",
+    "skeletons",
+    "tesla",
+    "the-log"
+   ],
+   "played": 1080
+  },
+  {
+   "cards": [
+    "BattleRam",
+    "Bomber",
+    "Freeze",
+    "InfernoDragon",
+    "MegaKnight",
+    "MiniPekka",
+    "WitchMother",
+    "Zap"
+   ],
+   "slugs": [
+    "battle-ram",
+    "bomber",
+    "freeze",
+    "inferno-dragon",
+    "mega-knight",
+    "mini-pekka",
+    "mother-witch",
+    "zap"
+   ],
+   "played": 1048
+  },
+  {
+   "cards": [
+    "Barbarians",
+    "Firecracker",
+    "GiantSkeleton",
+    "SkeletonWarriors",
+    "HogRider",
+    "Lightning",
+    "MinionHorde",
+    "Log"
+   ],
+   "slugs": [
+    "barbarians",
+    "firecracker",
+    "giant-skeleton",
+    "guards",
+    "hog-rider",
+    "lightning",
+    "minion-horde",
+    "the-log"
+   ],
+   "played": 1038
+  },
+  {
+   "cards": [
+    "Assassin",
+    "BattleRam",
+    "ElectroSpirit",
+    "AngryBarbarians",
+    "GoldenKnight",
+    "WitchMother",
+    "Zap",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "bandit",
+    "battle-ram",
+    "electro-spirit",
+    "elite-barbarians",
+    "golden-knight",
+    "mother-witch",
+    "zap",
+    "zappies"
+   ],
+   "played": 1033
+  },
+  {
+   "cards": [
+    "Arrows",
+    "BarbLog",
+    "ElectroSpirit",
+    "DartBarrell",
+    "GoblinCage",
+    "RoyalHogs",
+    "RoyalRecruits",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "arrows",
+    "barbarian-barrel",
+    "electro-spirit",
+    "flying-machine",
+    "goblin-cage",
+    "royal-hogs",
+    "royal-recruits",
+    "zappies"
+   ],
+   "played": 1021
+  },
+  {
+   "cards": [
+    "Bomber",
+    "DarkPrince",
+    "Fireball",
+    "Giant",
+    "MegaMinion",
+    "Prince",
+    "Rage",
+    "Zap"
+   ],
+   "slugs": [
+    "bomber",
+    "dark-prince",
+    "fireball",
+    "giant",
+    "mega-minion",
+    "prince",
+    "rage",
+    "zap"
+   ],
+   "played": 1003
+  },
+  {
+   "cards": [
+    "BabyDragon",
+    "BarbLog",
+    "FirespiritHut",
+    "Golem",
+    "Lightning",
+    "Tombstone",
+    "Tornado",
+    "Valkyrie"
+   ],
+   "slugs": [
+    "baby-dragon",
+    "barbarian-barrel",
+    "furnace",
+    "golem",
+    "lightning",
+    "tombstone",
+    "tornado",
+    "valkyrie"
+   ],
+   "played": 995
+  },
+  {
+   "cards": [
+    "BossBandit",
+    "AngryBarbarians",
+    "AxeMan",
+    "Freeze",
+    "SkeletonWarriors",
+    "HogRider",
+    "MinionHorde",
+    "Zap"
+   ],
+   "slugs": [
+    "boss-bandit",
+    "elite-barbarians",
+    "executioner",
+    "freeze",
+    "guards",
+    "hog-rider",
+    "minion-horde",
+    "zap"
+   ],
+   "played": 992
+  },
+  {
+   "cards": [
+    "Berserker",
+    "BombTower",
+    "GoblinDemolisher",
+    "GoblinDrill",
+    "EliteArcher",
+    "Skeletons",
+    "Log",
+    "Tornado"
+   ],
+   "slugs": [
+    "berserker",
+    "bomb-tower",
+    "goblin-demolisher",
+    "goblin-drill",
+    "magic-archer",
+    "skeletons",
+    "the-log",
+    "tornado"
+   ],
+   "played": 990
+  },
+  {
+   "cards": [
+    "Arrows",
+    "BarbLog",
+    "Fireball",
+    "DartBarrell",
+    "GoblinCage",
+    "RoyalHogs",
+    "RoyalRecruits",
+    "MiniSparkys"
+   ],
+   "slugs": [
+    "arrows",
+    "barbarian-barrel",
+    "fireball",
+    "flying-machine",
+    "goblin-cage",
+    "royal-hogs",
+    "royal-recruits",
+    "zappies"
+   ],
+   "played": 961
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "Berserker",
+    "BlowdartGoblin",
+    "Fireball",
+    "Minions",
+    "Mortar",
+    "SkeletonBalloon",
+    "Skeletons"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "berserker",
+    "dart-goblin",
+    "fireball",
+    "minions",
+    "mortar",
+    "skeleton-barrel",
+    "skeletons"
+   ],
+   "played": 945
+  },
+  {
+   "cards": [
+    "Assassin",
+    "BattleRam",
+    "DarkPrince",
+    "ElectroWizard",
+    "Fireball",
+    "Minions",
+    "Pekka",
+    "Zap"
+   ],
+   "slugs": [
+    "bandit",
+    "battle-ram",
+    "dark-prince",
+    "electro-wizard",
+    "fireball",
+    "minions",
+    "pekka",
+    "zap"
+   ],
+   "played": 941
+  },
+  {
+   "cards": [
+    "Arrows",
+    "Bowler",
+    "Giant",
+    "Snowball",
+    "Graveyard",
+    "MiniPekka",
+    "Minions",
+    "Witch"
+   ],
+   "slugs": [
+    "arrows",
+    "bowler",
+    "giant",
+    "giant-snowball",
+    "graveyard",
+    "mini-pekka",
+    "minions",
+    "witch"
+   ],
+   "played": 937
+  },
+  {
+   "cards": [
+    "Balloon",
+    "BarbLog",
+    "Bowler",
+    "ElectroDragon",
+    "Freeze",
+    "InfernoDragon",
+    "Knight",
+    "Tornado"
+   ],
+   "slugs": [
+    "balloon",
+    "barbarian-barrel",
+    "bowler",
+    "electro-dragon",
+    "freeze",
+    "inferno-dragon",
+    "knight",
+    "tornado"
+   ],
+   "played": 925
+  },
+  {
+   "cards": [
+    "ArcherQueen",
+    "Arrows",
+    "Assassin",
+    "MegaKnight",
+    "Minions",
+    "Prince",
+    "Wallbreakers",
+    "Zap"
+   ],
+   "slugs": [
+    "archer-queen",
+    "arrows",
+    "bandit",
+    "mega-knight",
+    "minions",
+    "prince",
+    "wall-breakers",
+    "zap"
+   ],
+   "played": 921
+  },
+  {
+   "cards": [
+    "BarbLog",
+    "MovingCannon",
+    "AngryBarbarians",
+    "Fireball",
+    "Goblinstein",
+    "Minions",
+    "Mortar",
+    "Skeletons"
+   ],
+   "slugs": [
+    "barbarian-barrel",
+    "cannon-cart",
+    "elite-barbarians",
+    "fireball",
+    "goblinstein",
+    "minions",
+    "mortar",
+    "skeletons"
+   ],
+   "played": 915
+  }
+ ]
+}
