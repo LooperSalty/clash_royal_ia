@@ -330,6 +330,11 @@ def main() -> int:
                              "meta deck pool. Never 0: a league that only "
                              "plays itself gets good at its own metagame and "
                              "loses to an ordinary ladder deck")
+    parser.add_argument("--engine", choices=("python", "rust"), default="python",
+                        help="rust: the battles of rust/sim (sim/fastenv.py), much faster, with "
+                             "real card levels; --opponent and --eval-opponent are then live or meta")
+    parser.add_argument("--opponent-levels", default="",
+                        help="--engine rust: lowest-highest level of the opponent's cards, e.g. 8-10")
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--init", type=Path,
                         help="start from these weights without their optimiser "
@@ -347,6 +352,16 @@ def main() -> int:
 
     deck = parse_deck(args.deck) or list(DECK_26)
 
+    rust = args.engine == "rust"
+    if rust and args.league:
+        raise SystemExit("--league needs --engine python")
+    if rust and args.opponent_boost:
+        raise SystemExit("--opponent-boost needs --engine python; --engine rust has --opponent-levels")
+    if rust and not {args.opponent, *filter(None, (args.eval_opponent or "").replace(" ", "").split(","))} <= {"live", "meta"}:
+        raise SystemExit("--engine rust plays against live or meta only")
+    # How the hand's slots are numbered: native_rl reads it off the checkpoint.
+    hand = "slots" if rust else "oldest_first"
+
     def check_deck(blob, source) -> None:
         # Every 8-card deck has the same tensor shapes, so a checkpoint for
         # another deck loads silently with every hand slot meaning a
@@ -354,6 +369,8 @@ def main() -> int:
         trained_on = list(blob.get("deck") or DECK_26)
         if trained_on != deck:
             raise SystemExit(f"{source} was trained on {trained_on}, this run is {deck}")
+        if blob.get("hand", "oldest_first") != hand:
+            log(f"note: {source} numbers its hand another way, it has to relearn its slots")
 
     hyper = Hyper(envs=args.envs, rollout=args.rollout, lr=args.lr,
                   entropy_coef=args.entropy)
@@ -404,14 +421,23 @@ def main() -> int:
         crown_for=args.crown, crown_against=-args.crown,
         win=args.win, loss=-args.win, elixir_traded=args.elixir)
     log(f"rewards: chip {args.chip}  crown {args.crown}  win {args.win}  elixir {args.elixir}  lr {args.lr}")
-    vec = VecClashEnv(num_envs=hyper.envs, base_seed=1234,
-                      opponent=args.opponent, rewards=reward_weights,
-                      scripted_share=(args.scripted_share if args.league else 1.0),
-                      brain_share=args.brain_share,
-                      alt_kind=args.scripted_alt,
-                      deck=deck,
-                      opponent_boost=(parse_opponent(f"x@{args.opponent_boost}")[1]
-                                      if args.opponent_boost else None))
+    evaluate_on, eval_options = evaluate, {}
+    if rust:
+        from sim.fastenv import RustVecEnv, evaluate as evaluate_on
+        if args.opponent_levels:
+            low, _, high = args.opponent_levels.partition("-")
+            eval_options = {"opponent_levels": (int(low), int(high or low))}
+        vec = RustVecEnv(num_envs=hyper.envs, base_seed=1234, opponent=args.opponent,
+                         rewards=reward_weights, deck=deck, **eval_options)
+    else:
+        vec = VecClashEnv(num_envs=hyper.envs, base_seed=1234,
+                          opponent=args.opponent, rewards=reward_weights,
+                          scripted_share=(args.scripted_share if args.league else 1.0),
+                          brain_share=args.brain_share,
+                          alt_kind=args.scripted_alt,
+                          deck=deck,
+                          opponent_boost=(parse_opponent(f"x@{args.opponent_boost}")[1]
+                                          if args.opponent_boost else None))
     eval_opponent = args.eval_opponent or args.opponent
     # Comma-separated selects on the worst of several; see the score below.
     eval_opponents = [name.strip() for name in eval_opponent.split(",")
@@ -651,9 +677,9 @@ def main() -> int:
 
                 per = {}
                 for name in eval_opponents:
-                    per[name] = evaluate(network, device, args.eval_episodes,
-                                         opponent=name, rewards=reward_weights,
-                                         deck=deck)
+                    per[name] = evaluate_on(network, device, args.eval_episodes,
+                                            opponent=name, rewards=reward_weights,
+                                            deck=deck, **eval_options)
                 network.train()
 
                 # The selection score is the WORST opponent, not the mean and
@@ -686,7 +712,7 @@ def main() -> int:
                 blob = {"state_dict": network.state_dict(),
                         "optimiser": optimiser.state_dict(),
                         "step": step, "eval": result, "hyper": asdict(hyper),
-                        "deck": deck}
+                        "deck": deck, "hand": hand}
                 torch.save(blob, OUT / f"{args.name}_last.pt")
                 if args.league:
                     # Written whole, then moved into place: a worker that
@@ -714,7 +740,7 @@ def main() -> int:
     finally:
         vec.close()
         torch.save({"state_dict": network.state_dict(),
-                    "optimiser": optimiser.state_dict(), "step": step, "deck": deck},
+                    "optimiser": optimiser.state_dict(), "step": step, "deck": deck, "hand": hand},
                    OUT / f"{args.name}_last.pt")
         log(f"stopped at {step:,} steps")
     return 0

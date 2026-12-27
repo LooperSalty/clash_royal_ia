@@ -288,3 +288,13 @@ def test_the_barbarian_barrel_is_the_simulators_barb_log():
                          ["hog_rider", "musketeer", "cannon", "fireball", "barbarian_barrel",
                           "ice_golem", "ice_spirit", "skeletons"])
     assert native_rl.buildabot_name("barb_log") == "barbarian_barrel"
+
+
+def test_a_policy_of_the_rust_simulator_reads_the_hand_by_the_games_slots():
+    from native_rl import HandOrder, SlotOrder
+    slots, oldest_first = SlotOrder(), HandOrder()
+    for hand in (["cannon", "log", "archer", "giant"], ["cannon", "knight", "archer", "giant"]):
+        in_slots, in_order = slots.update(hand), oldest_first.update(hand)
+    assert in_slots == ["cannon", "knight", "archer", "giant"]
+    assert in_order == ["cannon", "archer", "giant", "knight"]
+    assert slots.update(["cannon", "", "archer", "giant"]) == ["cannon", "", "archer", "giant"]

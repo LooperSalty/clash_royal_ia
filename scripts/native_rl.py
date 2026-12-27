@@ -157,6 +157,14 @@ class HandOrder:
         return list(self.cards)
 
 
+class SlotOrder(HandOrder):
+    """The hand by the game's own slots, for a policy trained in rust/sim."""
+
+    def update(self, live_cards) -> list:
+        self.cards = tuple(live_cards)
+        return list(self.cards)
+
+
 def live_observation(state, elapsed: float, multiplier: float, towers: TowerMemory,
                      hand_order: Optional[HandOrder] = None):
     """(obs, allies) in the shape `brain.rl_policy` reads, from BuildABot state.
@@ -165,10 +173,10 @@ def live_observation(state, elapsed: float, multiplier: float, towers: TowerMemo
     than by the game's slots; `plan_from_action` then needs that order back.
     """
     cards = state.cards
-    in_slots = [sim_name(cards[slot + 1].name) for slot in range(4)
-                if cards[slot + 1].name != "blank"]
+    in_slots = ["" if cards[slot + 1].name == "blank" else sim_name(cards[slot + 1].name)
+                for slot in range(4)]
     ordered = hand_order.update(in_slots) if hand_order is not None else in_slots
-    hand = {card: slot for slot, card in enumerate(ordered)}
+    hand = {card: slot for slot, card in enumerate(ordered) if card}
     readings = {key: float(getattr(state.numbers, bar).number) for key, bar in TOWER_BARS.items()}
     seen = towers.update(readings)
     allies = [(_centre(d), d.unit.name) for d in state.allies]
@@ -246,7 +254,7 @@ class RLStrategy:
         self.min_confidence = min_confidence
         self.started: Optional[float] = None
         self.towers = TowerMemory()
-        self.hand_order = HandOrder()
+        self.hand_order = SlotOrder() if blob.get("hand") == "slots" else HandOrder()
         # Resolve the card table now: built lazily it took ~4 s inside the
         # first decision of the first match.
         card_cost(self.deck[0], self.deck)
