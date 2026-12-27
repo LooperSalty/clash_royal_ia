@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b8fa3"/>
+    </marker>
+  </defs>
+  <rect width="960" height="230" rx="14" fill="#0f1117"/>
+  <g font-size="15" font-weight="600" fill="#e8e9ef" text-anchor="middle">
+    <rect x="20" y="60" width="160" height="80" rx="10" fill="#1b1e2a" stroke="#7c5cff"/>
+    <text x="100" y="95">Public replays</text>
+    <text x="100" y="117" font-size="12" font-weight="400" fill="#a3a7b8">battle logs, decks</text>
+
+    <rect x="210" y="60" width="160" height="80" rx="10" fill="#1b1e2a" stroke="#22c55e"/>
+    <text x="290" y="95">Headless engine</text>
+    <text x="290" y="117" font-size="12" font-weight="400" fill="#a3a7b8">replays re-driven</text>
+
+    <rect x="400" y="60" width="160" height="80" rx="10" fill="#1b1e2a" stroke="#e8a316"/>
+    <text x="480" y="95">Imitation</text>
+    <text x="480" y="117" font-size="12" font-weight="400" fill="#a3a7b8">behaviour cloning</text>
+
+    <rect x="590" y="60" width="160" height="80" rx="10" fill="#1b1e2a" stroke="#e8a316"/>
+    <text x="670" y="95">Reinforcement</text>
+    <text x="670" y="117" font-size="12" font-weight="400" fill="#a3a7b8">self-play, PPO, league</text>
+
+    <rect x="780" y="60" width="160" height="80" rx="10" fill="#1b1e2a" stroke="#a855f7"/>
+    <text x="860" y="95">Engine gates</text>
+    <text x="860" y="117" font-size="12" font-weight="400" fill="#a3a7b8">paired-seed evals</text>
+  </g>
+  <g stroke="#8b8fa3" stroke-width="2" marker-end="url(#a)">
+    <line x1="180" y1="100" x2="208" y2="100"/>
+    <line x1="370" y1="100" x2="398" y2="100"/>
+    <line x1="560" y1="100" x2="588" y2="100"/>
+    <line x1="750" y1="100" x2="778" y2="100"/>
+    <path d="M860,140 C860,200 670,200 670,142" fill="none"/>
+  </g>
+  <text x="765" y="196" font-size="12" fill="#a3a7b8" text-anchor="middle">best model becomes the next opponent</text>
+  <text x="480" y="34" font-size="13" fill="#a3a7b8" text-anchor="middle">Everything runs offline, in the headless engine</text>
+</svg>
