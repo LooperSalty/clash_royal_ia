@@ -28,7 +28,10 @@ SLUG = {"HogRider": "hog_rider", "Musketeer": "musketeer", "Cannon": "cannon", "
 UNIT = {**SLUG, "Skeletons": "skeleton"}
 IDEAL = dict(sample=False, ids=True, hp=True, history=True, delay=0, miss=0.0, flip=0.0, gap=0, base_forms=False)
 LIVE = dict(ids=False, hp=False, history=False, delay=20, miss=0.24, flip=0.07, gap=40, base_forms=True)
+# the live bot of 2026-12-26: enemy cards seen, 1 s between plays, the vision measured on set1-3
+NOW = dict(sample=True, ids=False, hp=False, history=True, delay=20, miss=0.10, flip=0.05, gap=20, base_forms=True)
 CONDITIONS = {
+    "now": NOW, "now+ids": dict(NOW, ids=True), "now+hp": dict(NOW, hp=True), "now+ids+hp": dict(NOW, ids=True, hp=True),
     "ideal": {}, "ideal+sample": dict(sample=True),
     "live": LIVE, "live+sample": dict(LIVE, sample=True), "live+nogap": dict(LIVE, gap=0),
     # what could be repaired in the live bot, one by one, on the sampled mode Everlight plays best

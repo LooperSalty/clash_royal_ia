@@ -1,6 +1,6 @@
 """An Apex on the user's Hog 2.6 against the general Apex piloting the most played ranked decks.
 
-    .venvs/buildabot/Scripts/python.exe -m arena.matchups [--actor tmp/rl/apex26/best.npz] --games 1024
+    .venvs/buildabot/Scripts/python.exe -m arena.matchups [--actor tmp/rl/html/best.npz] --games 1024
 
 The deck is the account's: Barbarian Barrel for The Log, no evolution or hero, and the
 opponents get none either, all at level 11. Games run together on the GPU.

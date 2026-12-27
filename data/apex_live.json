@@ -1,0 +1,1614 @@
+{
+ "AngryBarbarians": {
+  "id": 1,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "409": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "Archer": {
+  "id": 2,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "417": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "Assassin": {
+  "id": 3,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "410": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "AxeMan": {
+  "id": 4,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "439": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BabyDragon": {
+  "id": 5,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "423": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Balloon": {
+  "id": 6,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "419": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Barbarians": {
+  "id": 7,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "301": {
+    "building": false,
+    "air": false,
+    "most": 5,
+    "first": 1.25
+   }
+  }
+ },
+ "Bats": {
+  "id": 8,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "440": {
+    "building": false,
+    "air": true,
+    "most": 5,
+    "first": 1.25
+   }
+  }
+ },
+ "BattleHealer": {
+  "id": 9,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "297": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BattleRam": {
+  "id": 10,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "433": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "301": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 8.0
+   }
+  }
+ },
+ "Berserker": {
+  "id": 11,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "283": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BlowdartGoblin": {
+  "id": 12,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "437": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Bomber": {
+  "id": 13,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "421": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Bowler": {
+  "id": 14,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "432": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "DarkPrince": {
+  "id": 15,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "357": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "DarkWitch": {
+  "id": 16,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "460": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "440": {
+    "building": false,
+    "air": true,
+    "most": 5,
+    "first": 3.0
+   }
+  }
+ },
+ "DartBarrell": {
+  "id": 17,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "447": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ElectroDragon": {
+  "id": 18,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "454": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ElectroGiant": {
+  "id": 19,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "414": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ElectroSpirit": {
+  "id": 20,
+  "cost": 1,
+  "spell": false,
+  "entities": {
+   "458": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ElectroWizard": {
+  "id": 21,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "340": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "EliteArcher": {
+  "id": 22,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "453": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ElixirGolem": {
+  "id": 23,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "411": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "FireSpirits": {
+  "id": 24,
+  "cost": 1,
+  "spell": false,
+  "entities": {
+   "299": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Firecracker": {
+  "id": 25,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "356": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Fisherman": {
+  "id": 26,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "452": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Ghost": {
+  "id": 27,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "291": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Giant": {
+  "id": 28,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "401": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "GiantBuffer": {
+  "id": 29,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "282": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "GiantSkeleton": {
+  "id": 30,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "406": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "GoblinDemolisher": {
+  "id": 31,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "276": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "277": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 11.0
+   }
+  }
+ },
+ "GoblinGang": {
+  "id": 32,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "400": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   },
+   "426": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "GoblinGiant": {
+  "id": 33,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "450": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "451": {
+    "building": false,
+    "air": true,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "GoblinMachine": {
+  "id": 34,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "278": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Goblins": {
+  "id": 35,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "400": {
+    "building": false,
+    "air": false,
+    "most": 4,
+    "first": 1.25
+   }
+  }
+ },
+ "Golem": {
+  "id": 36,
+  "cost": 8,
+  "spell": false,
+  "entities": {
+   "403": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "HogRider": {
+  "id": 37,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "407": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Hunter": {
+  "id": 38,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "438": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "IceGolemite": {
+  "id": 39,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "435": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "IceSpirits": {
+  "id": 40,
+  "cost": 1,
+  "spell": false,
+  "entities": {
+   "430": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "IceWizard": {
+  "id": 41,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "300": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "InfernoDragon": {
+  "id": 42,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "434": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Knight": {
+  "id": 43,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "296": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "LavaHound": {
+  "id": 44,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "428": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MegaKnight": {
+  "id": 45,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "446": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MegaMinion": {
+  "id": 46,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "436": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Miner": {
+  "id": 47,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "408": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MiniPekka": {
+  "id": 48,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "425": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MiniSparkys": {
+  "id": 49,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "443": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "MinionGiant": {
+  "id": 50,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "478": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MinionHorde": {
+  "id": 51,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "418": {
+    "building": false,
+    "air": true,
+    "most": 6,
+    "first": 1.25
+   }
+  }
+ },
+ "Minions": {
+  "id": 52,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "418": {
+    "building": false,
+    "air": true,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "MovingCannon": {
+  "id": 53,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "333": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "334": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 13.5
+   }
+  }
+ },
+ "Musketeer": {
+  "id": 54,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "422": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Pekka": {
+  "id": 55,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "402": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Phoenix": {
+  "id": 56,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "470": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Prince": {
+  "id": 57,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "405": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Princess": {
+  "id": 58,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "399": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "RageBarbarian": {
+  "id": 59,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "290": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "915": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 13.75
+   }
+  }
+ },
+ "RamRider": {
+  "id": 60,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "441": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "442": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Rascals": {
+  "id": 61,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "444": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "445": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "Ronin": {
+  "id": 62,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "302": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "RoyalGiant": {
+  "id": 63,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "427": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "RoyalHogs": {
+  "id": 64,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "449": {
+    "building": false,
+    "air": false,
+    "most": 4,
+    "first": 1.25
+   }
+  }
+ },
+ "RoyalRecruits": {
+  "id": 65,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "358": {
+    "building": false,
+    "air": false,
+    "most": 6,
+    "first": 1.25
+   }
+  }
+ },
+ "SkeletonArmy": {
+  "id": 66,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "298": {
+    "building": false,
+    "air": false,
+    "most": 15,
+    "first": 1.25
+   }
+  }
+ },
+ "SkeletonBalloon": {
+  "id": 67,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "336": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   },
+   "932": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 8.5
+   },
+   "298": {
+    "building": false,
+    "air": false,
+    "most": 7,
+    "first": 9.25
+   }
+  }
+ },
+ "SkeletonDragons": {
+  "id": 68,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "455": {
+    "building": false,
+    "air": true,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "SkeletonWarriors": {
+  "id": 69,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "359": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "Skeletons": {
+  "id": 70,
+  "cost": 1,
+  "spell": false,
+  "entities": {
+   "298": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "SpearGoblins": {
+  "id": 71,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "426": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 1.25
+   }
+  }
+ },
+ "SuspiciousBush": {
+  "id": 72,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "274": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "275": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 11.25
+   }
+  }
+ },
+ "ThreeMusketeers": {
+  "id": 73,
+  "cost": 9,
+  "spell": false,
+  "entities": {
+   "355": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "354": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "353": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Valkyrie": {
+  "id": 74,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "420": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Wallbreakers": {
+  "id": 75,
+  "cost": 2,
+  "spell": false,
+  "entities": {
+   "448": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 1.25
+   }
+  }
+ },
+ "Witch": {
+  "id": 76,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "459": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "298": {
+    "building": false,
+    "air": false,
+    "most": 6,
+    "first": 3.0
+   }
+  }
+ },
+ "WitchMother": {
+  "id": 77,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "456": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Wizard": {
+  "id": 78,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "424": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "ZapMachine": {
+  "id": 79,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "431": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BarbarianHut": {
+  "id": 80,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "945": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "301": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 2.0
+   }
+  }
+ },
+ "BombTower": {
+  "id": 81,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "943": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Cannon": {
+  "id": 82,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "941": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Elixir Collector": {
+  "id": 83,
+  "cost": 6,
+  "spell": false,
+  "entities": {}
+ },
+ "FirespiritHut": {
+  "id": 84,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "337": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "299": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 3.0
+   }
+  }
+ },
+ "GoblinCage": {
+  "id": 85,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "951": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "GoblinDrill": {
+  "id": 86,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "463": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "952": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 3.0
+   },
+   "468": {
+    "building": false,
+    "air": false,
+    "most": 4,
+    "first": 4.75
+   }
+  }
+ },
+ "GoblinHut": {
+  "id": 87,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "914": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "InfernoTower": {
+  "id": 88,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "942": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Mortar": {
+  "id": 89,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "954": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Tesla": {
+  "id": 90,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "946": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Tombstone": {
+  "id": 91,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "949": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "298": {
+    "building": false,
+    "air": false,
+    "most": 2,
+    "first": 2.0
+   }
+  }
+ },
+ "Xbow": {
+  "id": 92,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "948": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Arrows": {
+  "id": 93,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "BarbLog": {
+  "id": 94,
+  "cost": 2,
+  "spell": true,
+  "entities": {
+   "301": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 2.75
+   }
+  }
+ },
+ "Clone": {
+  "id": 95,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "DarkMagic": {
+  "id": 96,
+  "cost": 5,
+  "spell": true,
+  "entities": {}
+ },
+ "Earthquake": {
+  "id": 97,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "Fireball": {
+  "id": 98,
+  "cost": 4,
+  "spell": true,
+  "entities": {}
+ },
+ "Freeze": {
+  "id": 99,
+  "cost": 4,
+  "spell": true,
+  "entities": {}
+ },
+ "GoblinBarrel": {
+  "id": 100,
+  "cost": 3,
+  "spell": true,
+  "entities": {
+   "464": {
+    "building": false,
+    "air": false,
+    "most": 3,
+    "first": 2.5
+   }
+  }
+ },
+ "GoblinCurse": {
+  "id": 101,
+  "cost": 2,
+  "spell": true,
+  "entities": {}
+ },
+ "Graveyard": {
+  "id": 102,
+  "cost": 5,
+  "spell": true,
+  "entities": {
+   "367": {
+    "building": false,
+    "air": false,
+    "most": 10,
+    "first": 3.25
+   }
+  }
+ },
+ "Heal": {
+  "id": 103,
+  "cost": 1,
+  "spell": false,
+  "entities": {
+   "465": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Lightning": {
+  "id": 104,
+  "cost": 6,
+  "spell": true,
+  "entities": {}
+ },
+ "Log": {
+  "id": 105,
+  "cost": 2,
+  "spell": true,
+  "entities": {}
+ },
+ "Poison": {
+  "id": 106,
+  "cost": 4,
+  "spell": true,
+  "entities": {}
+ },
+ "Rage": {
+  "id": 107,
+  "cost": 2,
+  "spell": true,
+  "entities": {
+   "957": {
+    "building": true,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Rocket": {
+  "id": 108,
+  "cost": 6,
+  "spell": true,
+  "entities": {}
+ },
+ "RoyalDelivery": {
+  "id": 109,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "Snowball": {
+  "id": 110,
+  "cost": 2,
+  "spell": true,
+  "entities": {}
+ },
+ "Tornado": {
+  "id": 111,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "Vines": {
+  "id": 112,
+  "cost": 3,
+  "spell": true,
+  "entities": {}
+ },
+ "Zap": {
+  "id": 113,
+  "cost": 2,
+  "spell": true,
+  "entities": {}
+ },
+ "ArcherQueen": {
+  "id": 114,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "303": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BarbarianKing": {
+  "id": 115,
+  "cost": 7,
+  "spell": false,
+  "entities": {
+   "289": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "BossBandit": {
+  "id": 116,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "284": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Goblinstein": {
+  "id": 117,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "280": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   },
+   "281": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "GoldenKnight": {
+  "id": 118,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "293": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "LittlePrince": {
+  "id": 119,
+  "cost": 3,
+  "spell": false,
+  "entities": {
+   "272": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "MightyMiner": {
+  "id": 120,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "271": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Monk": {
+  "id": 121,
+  "cost": 5,
+  "spell": false,
+  "entities": {
+   "304": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "SkeletonKing": {
+  "id": 122,
+  "cost": 4,
+  "spell": false,
+  "entities": {
+   "294": {
+    "building": false,
+    "air": false,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ },
+ "Mirror": {
+  "id": 123,
+  "cost": 1,
+  "spell": false,
+  "entities": {}
+ },
+ "MergeMaiden": {
+  "id": 124,
+  "cost": 6,
+  "spell": false,
+  "entities": {
+   "288": {
+    "building": false,
+    "air": true,
+    "most": 1,
+    "first": 1.25
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 """Specialises a copy of Apex-18M on Hog 2.6, against the general Apex on the most played decks.
 
-    .venvs/buildabot/Scripts/python.exe -m arena.specialise.train --name apex26 --hours 10
+    .venvs/buildabot/Scripts/python.exe -m arena.specialise.train --name html --hours 10
 
 PPO from the published weights, in a few large steps per update and held near the
 general model by a KL penalty: a night here is a hundredth of Apex's own training,
@@ -163,7 +163,7 @@ def evaluate(net, rival, count: int, threads: int, seed: int, own=OWN_DECKS) -> 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--name", default="apex26")
+    parser.add_argument("--name", default="html")
     parser.add_argument("--hours", type=float, default=10)
     parser.add_argument("--games", type=int, default=192)
     parser.add_argument("--steps", type=int, default=96)

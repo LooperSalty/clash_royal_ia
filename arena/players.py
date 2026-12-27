@@ -10,21 +10,24 @@ import sys
 from dataclasses import replace
 from types import SimpleNamespace as NS
 
+import numpy as np
+
 from arena.engine import ACTOR, HOG, KIT, ROOT, WAIT
 
 COMMAND_DELAY = 20          # an enemy card is public once it lands
 HOG_SPECIALIST = "FirstLight_CR/checkpoints/2_6hog_expert/hog26-specialist2.pt"
+SCREEN_COPY = ROOT / "tmp" / "rl" / "apex_live" / "best.npz"      # arena/live/train.py
 EVERLIGHT = "FirstLight_CR_delay/checkpoints/Everlight/v15-general-il100-kl5e-2-v80.pt"
 
 
 class Apex:
     """CR-Kata-v2's Apex-18M with its `gate_sharp` decision rule."""
 
-    def __init__(self, device: str = "cpu"):
+    def __init__(self, device: str = "cpu", weights=ACTOR):
         from apex18m_decision import Settings
         from apex18m_torch import Apex18MActor
         meta = json.loads((KIT / "weights" / "decision.json").read_text(encoding="utf-8"))
-        self.actor = Apex18MActor(ACTOR, device=device)
+        self.actor = Apex18MActor(weights, device=device)
         self.settings = Settings(**meta["settings"])
 
     def reset(self, seat, deck, seed):
@@ -35,6 +38,22 @@ class Apex:
         from apex18m_decision import sample_action
         slot, tile, self.rng = sample_action(self.actor, words, effects, self.rng, self.settings)
         return slot, tile
+
+
+class ApexLive(Apex):
+    """Apex fed only what the live bot sees (arena/live/mask.py)."""
+
+    def __init__(self, noisy: bool = True, effects: bool = False, device: str = "cpu", weights=ACTOR):
+        super().__init__(device, weights)
+        self.noisy, self.effects = noisy, effects
+
+    def reset(self, seat, deck, seed):
+        super().reset(seat, deck, seed)
+        self.errors = np.random.default_rng(seed * 2 + seat) if self.noisy else None
+
+    def act(self, match, words, effects, view):
+        from arena.live.mask import live_view
+        return super().act(match, live_view(words, self.errors), effects if self.effects else np.zeros_like(effects), view)
 
 
 class FirstLight:
@@ -116,8 +135,20 @@ class FirstLight:
         return (slot + 1, y * 18 + x) if view.playable[slot] and view.tiles[slot, y, x] else WAIT
 
 
+def _rebuilt(**options):
+    from arena.live.players import ApexRebuilt
+    return ApexRebuilt(**options)
+
+
 PLAYERS = {
+    "apex-rebuilt": _rebuilt,                                              # our vision, the position set up in the engine
+    "apex-rebuilt-calm": lambda: _rebuilt(enemy_floor=7.0),
+    "apex-rebuilt-perfect": lambda: _rebuilt(noisy=False),
     "apex": Apex,
+    "apex-blind-future": lambda: ApexLive(noisy=False, effects=True),      # the masked packet, simulation kept
+    "apex-screen": lambda: ApexLive(noisy=False),                          # a perfect eye
+    "apex-untaught": ApexLive,                                             # our vision, the published weights
+    "apex-live": lambda: ApexLive(weights=SCREEN_COPY),                    # our vision, taught to play from it
     "firstlight-hog": lambda: FirstLight(HOG_SPECIALIST),
     "firstlight-hog-sample": lambda: FirstLight(HOG_SPECIALIST, sample=True),
     "everlight": lambda: FirstLight(EVERLIGHT, play_delay=COMMAND_DELAY),
