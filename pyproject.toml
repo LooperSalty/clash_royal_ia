@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hastycr"
 version = "0.1.0"
-description = "A deterministic Clash Royale simulator and reinforcement-learning agent"
+description = "A Clash Royale AI: vision, live play and training in Rust battles"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.12,<3.13"
 
-# Enough to run the simulator, the trainer and the whole test suite. Declaring
+# Enough to run the trainer (with rust/sim) and most of the test suite. Declaring
 # nothing meant `pip install -e .` installed no dependencies at all, so a fresh
 # clone followed the README and then died on `import numpy`.
 dependencies = [
@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Playing the real game: perception, the emulator bridge and the studio UI.
-# Kept separate because none of it is needed to run the simulator or the tests.
+# Kept separate because none of it is needed to train.
 live = [
     "opencv-python>=4.8",
     "pillow>=10.0",
@@ -36,4 +36,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 

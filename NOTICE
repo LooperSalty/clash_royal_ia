@@ -1,0 +1,16 @@
+clash_royal_ia
+Copyright 2026 LooperSalty
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project started from Hasty-CR (https://github.com/hastylmao/Hasty-CR),
+Copyright (c) 2026 HastyCR contributors, MIT License. The parts that come from
+it stay under that license: LICENSES/Hasty-CR-MIT.txt.
+
+The projects it works with are credited in README.md. None of their code is
+copied here except as said above; each is installed from its own source, under
+its own license.
+
+Clash Royale is a trademark of Supercell. This project is not affiliated with,
+endorsed or sponsored by Supercell. The few game pictures in tests/fixtures and
+scripts/assets belong to Supercell and are not covered by the license above.
