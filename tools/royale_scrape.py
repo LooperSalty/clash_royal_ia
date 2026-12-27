@@ -96,6 +96,12 @@ TURNSTILE_WAIT_S = 600
 # Consecutive 403s on the replay endpoint before concluding the Cloudflare pass
 # is gone rather than that one request was unlucky.
 CLEARANCE_STREAK = 25
+_budget = {"streak": 0}          # 403s in a row while fetching replays
+
+
+def budget_reset() -> None:
+    _budget["streak"] = 0
+
 
 
 def _norm(card: str) -> str:
@@ -457,24 +463,18 @@ def patch_crawl_isolation() -> None:
     # after it, and burning through 1,400 of those at four a second serves
     # nobody. Consecutive failures are what separates the two, so a run of them
     # re-raises and stops the wave, while an isolated one does not.
-    budget = {"streak": 0}
-
-    def _reset():
-        budget["streak"] = 0
-
-    globals()["budget_reset"] = _reset
     original_fetch = pipeline.fetch_replay
 
     def fetch_replay(curl, battle):
         try:
             got = original_fetch(curl, battle)
         except ClearanceExpired:
-            budget["streak"] += 1
-            if budget["streak"] >= CLEARANCE_STREAK:
+            _budget["streak"] += 1
+            if _budget["streak"] >= CLEARANCE_STREAK:
                 raise            # the pass really is gone; stop the wave
             raise RuntimeError(f"403 on one replay "
-                               f"({budget['streak']} in a row)") from None
-        budget["streak"] = 0
+                               f"({_budget['streak']} in a row)") from None
+        budget_reset()
         return got
 
     pipeline.fetch_replay = fetch_replay

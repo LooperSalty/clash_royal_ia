@@ -162,6 +162,7 @@ def main():
     with out.open("w") as f:
         for card in cards:
             for form in [int(x) for x in a.forms.split(",")]:
+                rec = {}             # the unpressed run, which says if there is a button
                 for press in (0, 1):
                     if press and not (rec.get("ability_button") and "error" not in rec):
                         continue

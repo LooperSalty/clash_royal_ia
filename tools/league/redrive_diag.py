@@ -1,4 +1,4 @@
-"""Why does the engine re-drive of a scraped replay leave the recording? (2026-11-14)
+r"""Why does the engine re-drive of a scraped replay leave the recording? (2026-11-14)
 
 engine_bc._decisions stops a game at the first recorded play whose card is not in
 the re-drive's hand; on the 2,000-game UC pilot that kept 19 of about 33 plays per

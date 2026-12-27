@@ -1,4 +1,4 @@
-"""Control: an unblocked Hog Rider (level 11) against a level 11 princess tower lands
+r"""Control: an unblocked Hog Rider (level 11) against a level 11 princess tower lands
 seven hits (CLAUDE.md, "Measure before concluding"). Run with and without
 HASTY_ASSET_ROOT to check that a changed asset tree leaves this untouched.
     .venvs\buildabot\Scripts\python.exe tools/league/controls/hog_hits.py"""
