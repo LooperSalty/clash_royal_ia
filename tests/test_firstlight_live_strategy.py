@@ -59,11 +59,20 @@ def test_cadence_history_and_reset(built):
     count = len(lines)
     assert strategy.decide(state(), 201.1).card is None and len(lines) == count
     strategy.played("musketeer", (4, 10), 202.0)
-    assert strategy._history == [(40, 0, "musketeer", 2, 4, 10)]
+    assert strategy._history == [(40, 0, "musketeer", 0, 4, 10)]
     strategy.decide(state(), 203.0)
     assert len(lines) == count + 1
     strategy.start_match(300.0)
     assert strategy._history == []
+
+
+def test_elixir_read_as_zero_while_a_card_is_paid(built):
+    strategy, _lines = built
+    strategy.start_match(400.0)
+    assert strategy._own_elixir(7.0) == 7.0
+    strategy.played("musketeer", (4, 10), 401.0)
+    assert strategy._own_elixir(0.0) == 3.0
+    assert strategy._own_elixir(0.0) == 0.0          # nothing was played: believed
 
 
 def test_wrong_deck_is_loud():

@@ -458,3 +458,89 @@ def test_a_unit_the_classifier_called_ours_past_the_river_is_voted_back_to_their
     for step in range(1, 9):
         tracks = t.update([det("knight", 5, 22 - 0.2 * step, hint="enemy", hint_conf=0.95)], 0.1 * step)
     assert [tr.side for tr in tracks] == ["enemy"]
+
+
+def test_life_follows_the_bar_and_survives_a_frame_without_it():
+    from dataclasses import replace
+    tracker = UnitTracker({"knight"})
+    seen = Detection(name="giant", x=9, y=20, box=None, conf=0.9, side_hint="enemy", side_conf=0.9)
+    for i, life in enumerate((1.0, 0.6, None, 1.0)):              # hit, then its bar hidden twice
+        track = tracker.update([replace(seen, life=life)], 0.1 * i)[0]
+    assert track.life == 0.6
+
+
+# --- one unit, another name on the next frame (live 2026-12-27: a Valkyrie read
+# archer under her deploy clock, then valkyrie: two enemies) --------------------
+
+def renamed(t, names, x=3.0, y=17.0, start=0.0, **options):
+    """The same box read under each of `names`, 0.1 s apart."""
+    for step, (name, conf) in enumerate(names):
+        tracks = t.update([det(name, x, y, conf=conf, **options)], start + step * 0.1)
+    return tracks
+
+
+def test_a_unit_that_changes_name_stays_one_unit():
+    t = tracker()
+    tracks = renamed(t, [("bomber", 0.4)] * 5 + [("valkyrie", 0.8)] * 2)
+    assert [(tr.name, tr.hits, tr.first_seen) for tr in tracks] == [("valkyrie", 7, 0.0)]
+
+
+def test_one_faint_misread_does_not_rename_a_unit():
+    t = tracker()
+    tracks = renamed(t, [("valkyrie", 0.8)] * 4 + [("bomber", 0.4)])
+    assert [tr.name for tr in tracks] == ["valkyrie"]
+
+
+def test_a_unit_beside_a_known_one_is_not_its_new_name():
+    t = tracker()
+    t.update([det("valkyrie", 3, 17)], 0.0)
+    tracks = t.update([det("valkyrie", 3, 17), det("bomber", 3.3, 17)], 0.1)
+    assert sorted(tr.name for tr in tracks) == ["bomber", "valkyrie"]
+
+
+def test_a_small_unit_where_a_big_one_died_is_another_unit():
+    t = tracker()
+    t.update([det("golem", 3, 20, box=(100, 900, 260, 1100))], 0.0)
+    tracks = t.update([det("golemite", 3, 20, box=(150, 1030, 210, 1100))], 0.1)
+    assert sorted(tr.name for tr in tracks) == ["golem", "golemite"]
+
+
+def test_our_troop_read_as_a_card_we_do_not_own_keeps_its_name():
+    t = tracker()
+    t.played("musketeer", 0.0, (3, 10))
+    renamed(t, [("musketeer", 0.8)] * 3, y=10.0, start=0.1, hint="ally")
+    tracks = t.update([det("princess", 3, 10, hint="ally")], 0.4)
+    assert [(tr.name, tr.side) for tr in tracks] == [("musketeer", "ally")]
+
+
+def test_an_enemy_plate_never_joins_a_troop_of_ours():
+    t = tracker()
+    t.played("musketeer", 0.0, (3, 13))
+    renamed(t, [("musketeer", 0.8)] * 3, y=13.0, start=0.1, hint="ally")
+    tracks = t.update([det("princess", 3, 13, hint="enemy", hint_conf=0.95)], 0.4)
+    assert ("princess", "enemy") in [(tr.name, tr.side) for tr in tracks]
+
+
+def test_an_enemy_whose_plate_is_hidden_does_not_join_one_either():
+    t = tracker()
+    t.played("musketeer", 0.0, (3, 13))
+    renamed(t, [("musketeer", 0.8)] * 3, y=13.0, start=0.1, hint="ally")
+    tracks = t.update([det("princess", 3, 13, hint="enemy", hint_conf=0.85)], 0.4)
+    assert ("princess", "enemy") in [(tr.name, tr.side) for tr in tracks]
+
+
+def test_a_lost_unit_coming_back_is_not_another_ones_new_name():
+    t = tracker()
+    t.update([det("princess", 5, 20)], 0.0)
+    t.update([], 0.6)                                    # lost
+    t.update([det("valkyrie", 5, 20)], 0.7)
+    tracks = t.update([det("princess", 5, 20)], 0.8)
+    assert sorted(tr.name for tr in tracks) == ["princess", "valkyrie"]
+
+
+def test_our_card_dropped_on_an_enemy_is_not_its_new_name():
+    t = tracker()
+    t.update([det("valkyrie", 3, 10)], 0.0)
+    t.played("knight", 0.05, (3, 10))
+    tracks = t.update([det("knight", 3, 10, hint="ally")], 0.1)
+    assert ("knight", "ally") in [(tr.name, tr.side) for tr in tracks]

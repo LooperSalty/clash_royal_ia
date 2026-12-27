@@ -287,16 +287,22 @@ def choose_native(state, exclude=frozenset(), only=None):
     return best_action, best_score
 
 
+CHECK_GAP_SECONDS = 0.05         # three frames of the game between two looks at the hand
+
+
 def validate_battle(detector, adb_path, serial, slot=None, card_name=None, count=2):
+    # The bot sees nothing while a card is being played: 1.3 s on 2026-12-27, half of
+    # it spent sleeping 0.22 s after every check, the last one included.
     latest = None
-    for _ in range(count):
+    for check in range(count):
+        if check:
+            time.sleep(CHECK_GAP_SECONDS)
         full, state = guarded.detect(detector, adb_path, serial)
         if state is None or not guarded.battle_guard(state):
             return None
         if slot is not None and state.cards[slot + 1].name != card_name:
             return None
         latest = (full, state)
-        time.sleep(0.22)
     return latest
 
 
@@ -335,7 +341,7 @@ def parse_args() -> argparse.Namespace:
                              "be the deck that model plays")
     parser.add_argument("--strategy", choices=("buildabot", "beatdown", "pekka", "pekka2", "pekka2c",
                                                "pekka_hier", "ia", "hybride", "hybride_sorts",
-                                               "hog26", "royalefish", "firstlight26", "everlight"),
+                                               "hog26", "royalefish", "firstlight26", "everlight", "apex"),
                         default="buildabot",
                         help="buildabot = upstream's per-card rules; beatdown = bank to 10, "
                              "Giant behind the King Tower, support troops behind it; "
@@ -343,7 +349,8 @@ def parse_args() -> argparse.Namespace:
                              "royalefish = a published RoyaleFish model (--rf-checkpoint); "
                              "firstlight26 = the FirstLight Hog 2.6 specialist with --deck hog26, "
                              "logging what it sees and thinks; everlight = the same with FirstLight's "
-                             "delay-aware general model")
+                             "delay-aware general model; apex = Apex-18M, what the screen shows "
+                             "rebuilt in its engine (arena/live), with --deck hog26")
     parser.add_argument("--record-dataset", type=Path, default=None,
                         help="keep a battle frame a second with what was seen and played "
                              "(scripts/autolabel.py turns them into detector data)")
@@ -358,6 +365,15 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def helper_weights() -> Path | None:
+    """The run named in tmp/yolo/runs/helper.txt, for a detector that forgot cards; usually none."""
+    runs = ROOT / "tmp" / "yolo" / "runs"
+    note = runs / "helper.txt"
+    name = note.read_text(encoding="utf-8").strip() if note.exists() else ""
+    weights = runs / name / "weights" / "best.pt"
+    return weights if name and weights.exists() else None
+
+
 def build_vision(choice: str, log):
     """YoloVision when asked for (or available under auto), else None."""
     if choice == "buildabot":
@@ -366,10 +382,12 @@ def build_vision(choice: str, log):
     from brain.vision import YoloVision
     # 0.2: on the checked frames (scripts/eval_truth.py) it finds 83% of the
     # units with 2% ghosts, against 74% and none at the old 0.40.
-    vision = YoloVision(confidence=YOLO_CONFIDENCE)
+    helper = helper_weights()
+    vision = YoloVision(confidence=YOLO_CONFIDENCE, helper=helper)
     if vision.ready:
         sides = vision.sides.path.name if vision.sides.ready else "NO"
         log(f"VISION yolo weights={vision.weights.parent.parent.name} conf={YOLO_CONFIDENCE} "
+            f"helper={helper.parent.parent.name if helper else 'NO'} "
             f"side_classifier={sides} ({vision.sides.crop}px)")
         return vision
     log(f"VISION yolo unavailable ({vision.error}); staying on buildabot")
@@ -667,6 +685,8 @@ class Runner:
         if enemy_played is not None and self.in_battle:
             for name, tile in self.perception.enemy_plays:
                 enemy_played(name, tile, now)
+        if hasattr(self.strategy, "enemy_elixir"):
+            self.strategy.enemy_elixir = self.perception.enemy.value
         self.last_state = state
         self.record_frame(full, now)
         # Publish before acting: a play (validation + two taps) takes ~0.5 s,
@@ -712,7 +732,8 @@ class Runner:
         if self.recorder is not None:
             self.recorder.played(card_name, (tile_x, tile_y), now)
         if self.strategy is not None:
-            self.strategy.played(card_name, (tile_x, tile_y), now)
+            # the tap comes half a second after the frame: that is when the card was played
+            self.strategy.played(card_name, (tile_x, tile_y), self.last_action)
         self.last_target = target
         self.recent_plays = ([f"{datetime.now():%H:%M:%S} {card_name} ({tile_x},{tile_y}) - {reason}"]
                              + self.recent_plays)[:8]
@@ -745,6 +766,9 @@ def main() -> int:
     import lean_onnx
     lean_onnx.install()
     detector = Detector(DECK)
+    # Knows the cards' other illustrations and evolutions (scripts/hand_reader.py).
+    from hand_reader import HandReader
+    detector.card_detector = HandReader(list(DECK))
     upstream_units = detector.unit_detector
     vision = build_vision(args.vision, log)
     configure_unit_detection(detector, vision)
@@ -779,6 +803,10 @@ def main() -> int:
         strategy = RoyaleFishLiveStrategy(args.rf_checkpoint, [card.name for card in DECK],
                                           [0] * len(DECK), device="cpu")
         log(f"RoyaleFish checkpoint={args.rf_checkpoint.name} deck={args.deck}")
+    elif args.strategy == "apex":
+        from apex_live_strategy import ApexLiveStrategy
+        strategy = ApexLiveStrategy([card.name for card in DECK], log=log, seed=int(datetime.now().timestamp()))
+        log("Apex, position rebuilt in its engine (arena/live/rebuild.py)")
     elif args.strategy in ("firstlight26", "everlight"):
         from firstlight_live_strategy import EverlightStrategy, FirstLight26Strategy
         chosen = EverlightStrategy if args.strategy == "everlight" else FirstLight26Strategy

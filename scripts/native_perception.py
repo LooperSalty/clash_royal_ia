@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 from typing import Optional
 
+from enemy_deploys import EnemyDeploys
 from enemy_elixir import EnemyElixir
 from hp_estimate import HpEstimator
 from unit_tracker import DEPLOY_ANYWHERE, Detection, UnitTracker
@@ -38,6 +39,11 @@ DEEP_BORN_Y = 12.0
 # only the faint boxes (20-30%, where the user saw cards played at nothing)
 # have to last.
 SURE_CONF = 0.5
+# Every enemy wears a red level plate (brain/plates.py). One never seen with it
+# nor read this surely is a splash, a shadow or a unit read twice: on 147 checked
+# enemies of our old arena, none of the 5 below it was right (2026-12-27: purple
+# splashes read archer).
+NO_PLATE_CONF = 0.5
 # A troop first seen deeper in our half than this was re-acquired after a
 # missed detection, not deployed - deploys land in their half or at the bridge.
 ENEMY_SPAWN_MIN_Y = 12.0
@@ -101,6 +107,7 @@ class Perception:
         self.tracker = UnitTracker({unit.name for card in deck for unit in card.units},
                                    own_structures=self.own_structures)
         self.enemy = EnemyElixir()
+        self.deploys = EnemyDeploys()
         self.hp = HpEstimator(flies=self._flies, hits_air=self._hits_air)
         self.own_spells: dict[str, float] = {}
         self.enemy_spells: dict[str, float] = {}   # spawned unit -> when its spell landed
@@ -112,6 +119,7 @@ class Perception:
         self.tracker.reset()
         self.hp.reset()
         self.enemy.start(now)
+        self.deploys.reset()
         self.own_spells.clear()
         self.enemy_spells.clear()
 
@@ -133,24 +141,30 @@ class Perception:
             ours = track.side == "ally"
             if not ours and track.hits < self._min_hits(track) and track.conf < SURE_CONF:
                 continue
+            if not ours and track.plated is False and track.best < NO_PLATE_CONF:
+                continue
             detection = self._unit_detection(track, state,
-                                             hp_left=1.0 if ours else self.hp.left(track))
+                                             hp_left=track.life if track.life is not None
+                                             else 1.0 if ours else self.hp.left(track))
             if detection is not None:
                 (allies if ours else enemies).append(detection)
         state.allies, state.enemies = allies, enemies
         self.enemy_plays = []
-        for name, x, y, *_ in (getattr(self.vision, "last_spells", None) or []):
-            if now - self.own_spells.get(name, -1e9) > OWN_SPELL_SECONDS:
-                if self.enemy.charge(name, now):
-                    self.enemy_plays.append((name, (x, y)))
-                if name in SPELL_SPAWNS:
-                    self.enemy_spells[SPELL_SPAWNS[name]] = now
-        for track in self.tracker.spawned:
-            if (track.first_y >= ENEMY_SPAWN_MIN_Y and track.name not in TOWER_TROOPS
-                    and not self._spawned_by_another(track, tracks, now)):
-                if self.enemy.charge(track.name, now):
-                    self.enemy_plays.append((track.name, (track.x, track.y)))
+        theirs = [spell for spell in (getattr(self.vision, "last_spells", None) or [])
+                  if now - self.own_spells.get(spell[0], -1e9) > OWN_SPELL_SECONDS]
+        for name, *_ in theirs:
+            if name in SPELL_SPAWNS:
+                self.enemy_spells[SPELL_SPAWNS[name]] = now
+        for deploy in (self.deploys.spells(theirs, now)
+                       + self.deploys.units(tracks, self.tracker.lost, now,
+                                            lambda t: self._deployable(t, tracks, now))):
+            if self.enemy.charge(deploy.card, now):
+                self.enemy_plays.append((deploy.card, deploy.tile))
         self.enemy.value_at(now)
+
+    def _deployable(self, track, tracks, now: float) -> bool:
+        return (track.first_y >= ENEMY_SPAWN_MIN_Y and track.name not in TOWER_TROOPS
+                and not self._spawned_by_another(track, tracks, now))
 
     def _spawned_by_another(self, track, tracks, now: float) -> bool:
         if now - self.enemy_spells.get(track.name, -1e9) <= SPELL_SPAWN_SECONDS:
@@ -195,7 +209,8 @@ class Perception:
     def _from_seen(seen, hint: str) -> Detection:
         return Detection(name=seen.name, x=float(seen.tile_x), y=float(seen.tile_y),
                          box=tuple(seen.box) or None, conf=float(seen.confidence),
-                         side_hint=hint, side_conf=float(seen.side_confidence))
+                         side_hint=hint, side_conf=float(seen.side_confidence),
+                         life=getattr(seen, "life", None), plate=getattr(seen, "plate", None))
 
     @staticmethod
     def _from_upstream(det, hint: str) -> Detection:

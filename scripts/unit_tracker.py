@@ -35,6 +35,11 @@ BuildABot also gives one box several names in the same frame (live
 pekka/minipekka): each name started its own track, and the wrong one was an
 enemy. One box keeps one name - the one that continues a track, else the most
 confident.
+
+The name can also change from one frame to the next (live 2026-12-27: a
+Valkyrie read archer while her deploy clock hid her, then valkyrie, which made
+two enemies). A box under a new name where a unit of the same size just went
+unread is that unit, and its track wears the name its frames voted for.
 """
 
 from __future__ import annotations
@@ -90,6 +95,8 @@ VOTE_FLIP_SHARE = 0.7
 # Deploys land in their half or at the bridge: a unit first read deeper than
 # this was there already, lost and found again.
 DEEP_Y = 12.0
+RENAME_IOU = 0.4             # a new name on a box this alike a unit just gone is that unit
+NAME_MEMORY = 0.8            # share of its name votes a track keeps from frame to frame
 DUPLICATE_IOU = 0.8          # two names on boxes this alike are one unit read twice
 HINT_TRUST = 0.85            # a side hint this sure is believed past the river
 # Buildings stay where they were put, and the opponent cannot build deep in
@@ -126,6 +133,8 @@ class Detection:
     conf: float
     side_hint: str                 # "ally" / "enemy", the classifier's verdict
     side_conf: float
+    life: Optional[float] = None   # share of its life left, when its health bar was read
+    plate: Optional[bool] = None   # it wears a level plate; None when nobody looked
 
 
 @dataclass
@@ -146,6 +155,36 @@ class Track:
     claimed: bool = False          # ours because we played that card (not the classifier)
     ally_votes: int = 0            # frames the classifier called it ours...
     enemy_votes: int = 0           # ...and theirs
+    life: Optional[float] = None   # last health bar read
+    # Its surest frame, and whether one of them showed a level plate.
+    best: float = 0.0
+    plated: Optional[bool] = None
+    names: dict = field(default_factory=dict)     # name -> votes of the last frames
+
+    def see(self, d: Detection, now: float, our_units) -> None:
+        """`d` is this unit on the frame of `now`."""
+        self.x, self.y, self.box, self.conf = d.x, d.y, d.box, d.conf
+        self.last_seen, self.hits, self.missing = now, self.hits + 1, False
+        self.read_life(d.life)
+        self.vote(d.side_hint)
+        self.weigh(d, our_units)
+
+    def weigh(self, d: Detection, our_units) -> None:
+        """Count this frame's evidence: how sure, what name, a plate or not."""
+        self.best = max(self.best, d.conf)
+        if d.plate is not None:
+            self.plated = bool(self.plated) or d.plate
+        self.names = {name: votes * NAME_MEMORY for name, votes in self.names.items()}
+        if self.side == "ally" and d.name not in our_units:
+            return                         # a card we do not own: a misread of ours
+        self.names[d.name] = self.names.get(d.name, 0.0) + d.conf ** 2
+        if self.names[d.name] > self.names.get(self.name, 0.0):
+            self.name = d.name
+
+    def read_life(self, life: Optional[float]) -> None:
+        """A health bar stays once it is there: "no bar" after one is a bar hidden."""
+        if life is not None and not (life == 1.0 and self.life is not None):
+            self.life = life
 
     def vote(self, hint: str) -> None:
         if hint == "ally":
@@ -263,6 +302,13 @@ class UnitTracker:
             track.side = "ally"
 
     def _revive(self, d: Detection, now: float, side: Optional[str] = None) -> Optional[Track]:
+        """The lost track `d` is the return of, if any, no longer lost."""
+        track = self._lost_here(d, now, side)
+        if track is not None:
+            self.lost.remove(track)
+        return track
+
+    def _lost_here(self, d: Detection, now: float, side: Optional[str] = None) -> Optional[Track]:
         """The recently lost track `d` is most likely the return of, if any.
 
         `side` restricts it to tracks of that side: a unit appearing where we
@@ -277,11 +323,7 @@ class UnitTracker:
             distance = math.hypot(track.x - d.x, track.y - d.y)
             if distance <= reach and (best is None or distance < best[0]):
                 best = (distance, track)
-        if best is None:
-            return None
-        track = best[1]
-        self.lost.remove(track)
-        return track
+        return best[1] if best else None
 
     def _continues(self, d: Detection, now: float) -> bool:
         """`d` is where a live track of its name could have moved to."""
@@ -299,6 +341,31 @@ class UnitTracker:
             elif self._continues(d, now) and not self._continues(kept[twin], now):
                 kept[twin] = d
         return kept
+
+    def _renamed(self, detections, used_d, used_t, now: float) -> list[tuple[int, int]]:
+        """(detection, track) pairs of units read under another name on this frame."""
+        pairs = []
+        for di, d in enumerate(detections):
+            if (di in used_d or self._ours_by_play(d, now) == "near"
+                    or self._lost_here(d, now) is not None):
+                continue                       # ours, just dropped there, or one lost there come back
+            for ti, track in enumerate(self.tracks):
+                if ti in used_t or track.side == "shadow" or track.name == d.name:
+                    continue
+                # An enemy never joins a troop of ours: it would not be defended. The
+                # other way a faint "ally" is let in: a hidden plate reads so.
+                if d.side_hint != track.side and (track.side == "ally" or d.side_conf >= HINT_TRUST):
+                    continue
+                overlap = _iou(track.box, d.box)
+                if overlap >= RENAME_IOU:
+                    pairs.append((overlap, di, ti))
+        taken_d, taken_t, found = set(), set(), []
+        for _, di, ti in sorted(pairs, reverse=True):
+            if di not in taken_d and ti not in taken_t:
+                taken_d.add(di)
+                taken_t.add(ti)
+                found.append((di, ti))
+        return found
 
     def update(self, detections: list[Detection], now: float) -> list[Track]:
         """Match this frame's detections to tracks; returns the live tracks."""
@@ -319,10 +386,14 @@ class UnitTracker:
                 continue
             used_d.add(di)
             used_t.add(ti)
-            d, track = detections[di], self.tracks[ti]
-            track.x, track.y, track.box, track.conf = d.x, d.y, d.box, d.conf
-            track.last_seen, track.hits, track.missing = now, track.hits + 1, False
-            track.vote(d.side_hint)
+            track = self.tracks[ti]
+            track.see(detections[di], now, self.our_units)
+            self._recheck(track)
+        for di, ti in self._renamed(detections, used_d, used_t, now):
+            used_d.add(di)
+            used_t.add(ti)
+            track = self.tracks[ti]
+            track.see(detections[di], now, self.our_units)
             self._recheck(track)
         self.spawned, born = [], []
         for di, d in enumerate(detections):
@@ -333,9 +404,7 @@ class UnitTracker:
                 self.lost.append(track)            # not that enemy: ours, just dropped
                 track = self._revive(d, now, side="ally")
             if track is not None:
-                track.x, track.y, track.box, track.conf = d.x, d.y, d.box, d.conf
-                track.last_seen, track.hits, track.missing = now, track.hits + 1, False
-                track.vote(d.side_hint)
+                track.see(d, now, self.our_units)
                 self.tracks.append(track)
                 continue
             side = self._side(d, now)
@@ -343,8 +412,9 @@ class UnitTracker:
             track = Track(id=next(self._ids), name=d.name, x=d.x, y=d.y, box=d.box,
                           conf=d.conf, side=side, first_y=d.y,
                           first_seen=now, last_seen=now, far_claim=claim == "far",
-                          claimed=claim is not None)
+                          claimed=claim is not None, life=d.life)
             track.vote(d.side_hint)
+            track.weigh(d, self.our_units)
             self.tracks.append(track)
             born.append(track)
             if track.side == "enemy":

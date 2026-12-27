@@ -16,6 +16,7 @@ import os
 from typing import Optional
 
 from beatdown_strategy import Plan
+from enemy_elixir import card_cost
 from native_rl import LAST_ALLY_ROW, RIVER_ROW, SPELL_NAMES, TOWER_BARS, TowerMemory
 
 CHECKPOINT = "vendor/FirstLight_CR/checkpoints/2_6hog_expert/hog26-specialist2.pt"
@@ -24,7 +25,7 @@ DECISION_TICKS = 5                    # the cadence the model was trained at (0.
 REGULAR_SECONDS = 180
 DECK = ("hog_rider", "musketeer", "cannon", "fireball", "barbarian_barrel", "ice_golem",
         "ice_spirit", "skeletons")
-FORMS = {"musketeer": 2, "cannon": 1, "skeletons": 1}      # hero, evo, evo
+FORMS = {"skeletons": 1}      # the account's only evolution (deck page, 2026-12-26); 2 would be a hero
 # native_rl's tower keys ("ally_left") as the observation's ("left_ally").
 TOWER_KEYS = {key: "_".join(reversed(key.split("_"))) for key in TOWER_BARS}
 
@@ -44,7 +45,7 @@ class FirstLight26Strategy:
     play_delay = 0                   # ticks a card is known to be on its way, 0 = never told
     sample = False                   # draw from the model's own odds instead of the likeliest
 
-    def __init__(self, checkpoint=None, deck_names=None, forms=None, device="cpu",
+    def __init__(self, checkpoint=None, deck_names=None, forms=None, device=None,
                  log=print):
         self.deck = list(deck_names or DECK)
         if sorted(self.deck) != sorted(DECK):
@@ -58,6 +59,9 @@ class FirstLight26Strategy:
             raise RuntimeError(
                 f"FirstLight adapter unavailable ({exc}): it needs torch, royalesim and "
                 "vendor/FirstLight_CR") from exc
+        # On the CPU a decision took 16 cores for as long (2026-12-27: 607 ms of CPU, 32 on the GPU).
+        import torch
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self._policy = adapter.load_specialist(str(checkpoint or self.checkpoint), device)
         self._policy.sample = self.sample or self._policy.sample
         self._log = log
@@ -69,12 +73,23 @@ class FirstLight26Strategy:
         self._history: list[tuple] = []
         self._towers = TowerMemory()
         self._last_tick: Optional[int] = None
+        self._elixir = 0.0               # last believed reading
+        self._spent = 0                  # cost of a card played since
 
     def _elapsed(self, now: float) -> float:
         return 0.0 if self.started is None else max(0.0, now - self.started)
 
+    def _own_elixir(self, read: float) -> float:
+        """The number shrinks as a card is paid and reads 0 for a frame (34 of the
+        35 cards of 2026-12-26): count what is left instead."""
+        if read == 0 and self._spent:
+            read = max(0.0, self._elixir - self._spent)
+        self._elixir, self._spent = read, 0
+        return read
+
     def played(self, card: str, tile, now: float) -> None:
         form = self.forms[self.deck.index(card)] if card in self.deck else 0
+        self._spent = card_cost(card)
         tick = int(self._elapsed(now) * TICKS_PER_S)
         self._history = self._history + [(tick, 0, card, form, tile[0], tile[1])]
 
@@ -98,7 +113,7 @@ class FirstLight26Strategy:
         readings = {key: float(getattr(state.numbers, bar).number)
                     for key, bar in TOWER_BARS.items()}
         towers = {TOWER_KEYS[key]: value for key, value in self._towers.update(readings).items()}
-        elixir = float(state.numbers.elixir.number)
+        elixir = self._own_elixir(float(state.numbers.elixir.number))
         obs = self._obs.build_observation_v1(
             allies=state.allies, enemies=state.enemies, our_elixir=elixir, elapsed_s=elapsed,
             overtime=elapsed >= REGULAR_SECONDS, tower_hp=towers, hand=hand,

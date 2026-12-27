@@ -2,11 +2,9 @@
 
 Nothing on screen shows it. Both players start a match on 5, cap at 10 and
 regenerate one every 2.8 s - every 1.4 s from 2:00 and 0.9 s from 3:00. The
-opponent is charged a card's cost each time it is seen being played:
-
-* a new enemy *track* that first appears in their half (unit_tracker decides
-  that, so one of our troops misread as theirs is never billed), and
-* an enemy spell the detector saw that we did not cast ourselves.
+opponent is charged a card's cost each time enemy_deploys says one was played.
+Against the bar shown in five TV Royale matches the estimate is 2.0 elixir off
+on average (2.5 before 2026-12-26): a rough guide, not a count to bet on.
 
 A card that deploys several units (3 Minions, 2 Archers) shows up as several
 tracks within a fraction of a second: the same unit name is charged once per
@@ -16,6 +14,7 @@ card the bot can recognise.
 
 from __future__ import annotations
 
+import math
 from functools import lru_cache
 from typing import Optional
 
@@ -25,6 +24,16 @@ REGEN_SECONDS = {1.0: 2.8, 2.0: 1.4, 3.0: 0.9}
 DOUBLE_ELIXIR_SECOND = 120
 TRIPLE_ELIXIR_SECOND = 240     # overtime's last minute, as sim/match.py
 DEDUPE_SECONDS = 1.5
+# About a third of the cards are missed and as many billed for nothing: left
+# alone the estimate drifts for the rest of the match. Unconfirmed, it goes back
+# to what players usually hold, by this share for each elixir regenerated.
+USUAL_ELIXIR = 3.5
+RETURN_SHARE = 0.3
+
+
+# Cards BuildABot's table lacks; costs from FirstLight's card data.
+NEW_COSTS = {"rune_giant": 4, "goblin_machine": 5, "goblinstein": 5, "berserker": 2, "suspicious_bush": 2,
+             "spirit_empress": 6, "void": 5, "goblin_demolisher": 4, "goblin_curse": 2, "ronin": 5}
 
 
 @lru_cache(maxsize=1)
@@ -41,7 +50,7 @@ def _cost_table() -> dict[str, int]:
         for key in names:
             # The cheapest card that brings it: a lone Skeleton is not an Army.
             table[key] = min(int(cost), table.get(key, 99))
-    return table
+    return {**NEW_COSTS, **table}
 
 
 def card_cost(name: str) -> int:
@@ -80,7 +89,13 @@ class EnemyElixir:
         elapsed = max(0.0, now - self.updated_at)
         self.updated_at = now
         regen = REGEN_SECONDS[self.multiplier(now)]
-        self.elixir = min(MAX_ELIXIR, self.elixir + elapsed / regen)
+        gained = elapsed / regen
+        if RETURN_SHARE:
+            rest = USUAL_ELIXIR + 1.0 / RETURN_SHARE     # where refill and return balance
+            self.elixir = rest + (self.elixir - rest) * math.exp(-RETURN_SHARE * gained)
+        else:
+            self.elixir += gained
+        self.elixir = min(MAX_ELIXIR, self.elixir)
         return round(self.elixir, 2)
 
     def charge(self, name: str, now: float) -> int:

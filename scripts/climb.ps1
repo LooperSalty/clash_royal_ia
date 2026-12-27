@@ -16,7 +16,7 @@
 param(
     [double]$Hours = 10,
     [int]$Matches = 0,
-    [ValidateSet('beatdown', 'buildabot', 'pekka', 'pekka2', 'pekka2c', 'pekka_hier', 'ia', 'hybride', 'hybride_sorts', 'hog26', 'everlight')][string]$Strategy = 'beatdown',
+    [ValidateSet('beatdown', 'buildabot', 'pekka', 'pekka2', 'pekka2c', 'pekka_hier', 'ia', 'hybride', 'hybride_sorts', 'hog26', 'everlight', 'apex')][string]$Strategy = 'beatdown',
     [string]$Checkpoint = 'tmp\rl\starter_long_best.pt',
     [ValidateSet('starter', 'default', 'pekka', 'hog26')][string]$Deck = 'starter',
     # Our YOLO detector trained on our own frames (tmp/yolo/runs/chosen.txt)

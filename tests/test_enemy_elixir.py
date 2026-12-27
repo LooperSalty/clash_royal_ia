@@ -3,12 +3,23 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 for path in (str(ROOT), str(ROOT / "scripts"), str(ROOT / "vendor" / "ClashRoyaleBuildABot")):
     if path not in sys.path:
         sys.path.insert(0, path)
 
+import enemy_elixir  # noqa: E402
 from enemy_elixir import EnemyElixir, card_cost  # noqa: E402
+
+RETURN_SHARE = enemy_elixir.RETURN_SHARE
+
+
+@pytest.fixture(autouse=True)
+def no_return_to_the_usual_elixir(monkeypatch):
+    """These tests are about what is billed: refill only, no drift."""
+    monkeypatch.setattr(enemy_elixir, "RETURN_SHARE", 0.0)
 
 
 def started(at=0.0):
@@ -76,3 +87,12 @@ def test_never_below_zero():
     t.charge("giant", 0.0)
     t.charge("musketeer", 0.0)
     assert t.value_at(0.0) == 0.0
+
+
+def test_an_unconfirmed_estimate_goes_back_to_what_players_hold(monkeypatch):
+    monkeypatch.setattr(enemy_elixir, "RETURN_SHARE", RETURN_SHARE)
+    low, high = started(), started()
+    low.elixir, high.elixir = 0.0, 9.0
+    assert low.value_at(2.8) > 1.5              # faster than the refill alone
+    assert high.value_at(2.8) < 9.0             # a card was probably missed
+    assert 5.0 < high.value_at(300.0) < 10.0    # one long gap settles, it does not overshoot

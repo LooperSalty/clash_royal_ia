@@ -4,12 +4,22 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 for path in (str(ROOT), str(ROOT / "scripts"), str(ROOT / "vendor" / "ClashRoyaleBuildABot")):
     if path not in sys.path:
         sys.path.insert(0, path)
 
+import enemy_elixir  # noqa: E402
 from native_perception import ENEMY_MIN_HITS, Perception  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def no_return_to_the_usual_elixir(monkeypatch):
+    """These tests are about what is billed: refill only, no drift."""
+    monkeypatch.setattr(enemy_elixir, "RETURN_SHARE", 0.0)
+
 
 DECK = [SimpleNamespace(name=n, units=[SimpleNamespace(name=u)]) for n, u in (
     ("knight", "knight"), ("archers", "archer"), ("minions", "minion"), ("giant", "giant"),
@@ -46,6 +56,14 @@ def battle_state():
     return SimpleNamespace(allies=[], enemies=[])
 
 
+def watch(p, vision, state, frame, start, frames=4):
+    """The same picture for `frames` frames 0.3 s apart: long enough to be billed."""
+    vision.frames = [frame] * frames
+    for i in range(frames):
+        p.perceive(state, None, start + 0.3 * i)
+    return p.enemy.value
+
+
 def test_a_troop_of_ours_misread_as_enemy_stays_ours():
     p, vision = perception()
     p.played("musketeer", 1.0)
@@ -62,14 +80,15 @@ def test_a_new_enemy_troop_is_charged_once_and_its_box_kept():
     p, vision = perception()
     vision.frames = [([], [seen("giant", 9, 26, side=1, box=(10, 20, 30, 40))], []),
                      ([], [seen("giant", 9, 25, side=1, box=(10, 20, 30, 40))], []),
-                     ([], [seen("giant", 9, 24.5, side=1, box=(10, 20, 30, 40))], [])]
+                     ([], [seen("giant", 9, 24.5, side=1, box=(10, 20, 30, 40))], []),
+                     ([], [seen("giant", 9, 24, side=1, box=(10, 20, 30, 40))], [])]
     state = battle_state()
-    p.perceive(state, None, 20.0)
-    first = p.enemy.value
-    p.perceive(state, None, 20.3)
-    p.perceive(state, None, 20.6)                        # shown once it has lasted 3 frames
-    assert first == 5.0                                  # 10 - Giant
-    assert p.enemy.value > first                         # same Giant: regenerating, not charged
+    for now in (20.0, 20.3, 20.6):                       # shown and billed once it has lasted
+        p.perceive(state, None, now)
+    billed = p.enemy.value
+    assert billed == 5.0                                 # 10 - Giant
+    p.perceive(state, None, 20.9)
+    assert p.enemy.value > billed                        # same Giant: regenerating, not charged
     assert state.enemies[0].position.bbox == (10, 20, 30, 40)
 
 
@@ -88,11 +107,13 @@ def test_our_spell_is_not_charged_to_them_but_theirs_is():
     p, vision = perception()
     p.played("fireball", 30.0)
     vision.frames = [([], [], [("fireball", 9, 24, 0.8, (1, 2, 3, 4))]),
+                     ([], [], [("zap", 8, 8, 0.8, (1, 2, 3, 4))]),
                      ([], [], [("zap", 8, 8, 0.8, (1, 2, 3, 4))])]
     state = battle_state()
     p.perceive(state, None, 30.5)
     assert p.enemy.value == 10.0
     p.perceive(state, None, 31.0)
+    p.perceive(state, None, 31.1)
     assert p.enemy.value == 8.0                          # their Zap: -2
 
 
@@ -109,67 +130,92 @@ def test_units_spawned_by_an_enemy_troop_are_not_new_cards():
     billed as new cards they drained the estimate to 0 all match."""
     p, vision = perception()
     witch = seen("witch", 9, 22, side=1)
-    vision.frames = [([], [witch], []),
-                     ([], [witch, seen("skeleton", 8, 22, side=1),
-                           seen("skeleton", 10, 22, side=1)], [])]
     state = battle_state()
-    p.perceive(state, None, 50.0)
-    after_witch = p.enemy.value                         # 10 - 5 (Witch)
-    p.perceive(state, None, 50.5)
-    assert p.enemy.value >= after_witch                 # skeletons: free
+    after_witch = watch(p, vision, state, ([], [witch], []), 50.0)
+    assert after_witch < 6.0                            # 10 - 5 (Witch)
+    both = ([], [witch, seen("skeleton", 8, 22, side=1), seen("skeleton", 10, 22, side=1)], [])
+    assert watch(p, vision, state, both, 51.2) >= after_witch      # skeletons: free
 
 
 def test_a_dying_golem_does_not_bill_its_golemites():
     p, vision = perception()
-    vision.frames = [([], [seen("golem", 4, 20, side=1)], []),
-                     ([], [seen("golemite", 3.5, 19, side=1), seen("golemite", 4.5, 19, side=1)],
-                      [])]
     state = battle_state()
-    p.perceive(state, None, 51.0)
-    assert p.enemy.value == 2.0                         # 10 - 8 (Golem)
-    p.perceive(state, None, 51.3)
-    assert p.enemy.value >= 2.0                         # golemites (billed 8 before): free
+    after_golem = watch(p, vision, state, ([], [seen("golem", 4, 20, side=1)], []), 51.0)
+    assert 2.0 <= after_golem < 3.0                     # 10 - 8 (Golem)
+    golemites = ([], [seen("golemite", 3.5, 19, side=1), seen("golemite", 4.5, 19, side=1)], [])
+    assert watch(p, vision, state, golemites, 52.2) >= after_golem     # free
 
 
 def test_goblins_out_of_a_goblin_barrel_are_not_billed_again():
     p, vision = perception()
-    vision.frames = [([], [], [("goblin_barrel", 3, 6, 0.8, (1, 2, 3, 4))]),
-                     ([], [seen("goblin", 3, 6, side=1), seen("goblin", 4, 6, side=1)], [])]
     state = battle_state()
-    p.perceive(state, None, 40.0)
-    after_barrel = p.enemy.value
-    p.perceive(state, None, 41.0)
+    barrel = ([], [], [("goblin_barrel", 3, 6, 0.8, (1, 2, 3, 4))])
+    after_barrel = watch(p, vision, state, barrel, 40.0, frames=2)
     assert after_barrel == 7.0                          # 10 - 3
-    assert p.enemy.value >= after_barrel
+    goblins = ([], [seen("goblin", 3, 13, side=1), seen("goblin", 4, 13, side=1)], [])
+    assert watch(p, vision, state, goblins, 41.0) >= after_barrel
 
 
 def test_a_card_deployed_on_its_own_is_still_billed():
     p, vision = perception()
-    vision.frames = [([], [seen("skeleton", 9, 25, side=1), seen("skeleton", 8, 25, side=1)], [])]
-    state = battle_state()
-    p.perceive(state, None, 40.0)
-    assert p.enemy.value == 9.0                         # Skeletons: 1
+    pair = ([], [seen("skeleton", 9, 25, side=1), seen("skeleton", 8, 25, side=1)], [])
+    assert 9.0 <= watch(p, vision, battle_state(), pair, 40.0) < 10.0      # Skeletons: 1
 
 
 def test_troops_deployed_next_to_a_tank_are_still_billed():
     p, vision = perception()
     giant = seen("giant", 9, 25, side=1)
-    vision.frames = [([], [giant], []),
-                     ([], [giant, seen("barbarian", 8, 26, side=1),
-                           seen("barbarian", 10, 26, side=1)], [])]
     state = battle_state()
-    p.perceive(state, None, 50.0)
-    after_giant = p.enemy.value                         # 10 - 5
-    p.perceive(state, None, 50.5)
-    assert p.enemy.value < after_giant                  # Barbarians: 5, not free
+    after_giant = watch(p, vision, state, ([], [giant], []), 50.0)
+    push = ([], [giant, *(seen("barbarian", x, 26, side=1) for x in (7, 8, 10))], [])
+    assert watch(p, vision, state, push, 51.2) < after_giant - 3        # Barbarians: 5, not free
 
 
 def test_a_deployed_elixir_golem_is_billed():
     p, vision = perception()
-    vision.frames = [([], [seen("elixir_golem", 9, 25, side=1)], [])]
-    state = battle_state()
-    p.perceive(state, None, 50.0)
-    assert p.enemy.value == 7.0                         # 10 - 3
+    golem = ([], [seen("elixir_golem", 9, 25, side=1)], [])
+    assert 7.0 <= watch(p, vision, battle_state(), golem, 50.0) < 8.0      # 10 - 3
+
+
+def bills(p, vision, *frames, start=50.0):
+    """Cards billed over `frames`, 0.2 s apart."""
+    state, cards = battle_state(), []
+    vision.frames = list(frames)
+    for i in range(len(frames)):
+        p.perceive(state, None, start + 0.2 * i)
+        cards += [name for name, _tile in p.enemy_plays]
+    return cards
+
+
+def test_a_name_given_for_a_frame_or_never_surely_is_no_card():
+    p, vision = perception()
+    knight = seen("knight", 9, 25, side=1)
+    flash = seen("mega_knight", 4, 25, side=1, conf=0.9)
+    faint_one = seen("wizard", 14, 25, side=1, conf=0.3)
+    frames = [([], [knight, faint_one] + [flash] * (i == 2), []) for i in range(8)]
+    assert bills(p, vision, *frames) == ["knight"]
+
+
+def test_an_enemy_read_under_another_name_is_not_a_second_card():
+    p, vision = perception()
+    frames = ([([], [seen("wizard", 9, 25, side=1)], [])] * 6
+              + [([], [seen("executioner", 9, 24.5, side=1)], [])] * 6)
+    assert bills(p, vision, *frames) == ["wizard"]
+
+
+def test_a_card_put_down_beside_an_enemy_still_in_sight_is_billed():
+    p, vision = perception()
+    wizard, knight = seen("wizard", 9, 25, side=1), seen("knight", 10, 25, side=1)
+    frames = [([], [wizard], [])] * 6 + [([], [wizard, knight], [])] * 6
+    assert bills(p, vision, *frames) == ["wizard", "knight"]
+
+
+def test_how_many_came_together_says_which_card():
+    p, vision = perception()
+    army = [seen("skeleton", 5 + i % 5, 22 + 2 * (i // 5), side=1) for i in range(12)]
+    assert bills(p, vision, *[([], army, [])] * 6) == ["skeleton_army"]
+    p, vision = perception()
+    assert bills(p, vision, *[([], [seen("skeleton", 9, 25, side=1)], [])] * 6) == []      # a stray
 
 
 def upstream(name, x, y):
@@ -260,3 +306,43 @@ def test_a_sure_enemy_is_shown_at_once_and_a_faint_one_must_last():
     state = SimpleNamespace(allies=[], enemies=[sure])
     p.perceive(state, None, 1.0)
     assert [d.unit.name for d in state.enemies] == ["bomber"]
+
+
+def test_a_spell_that_stays_on_the_field_is_billed_once():
+    p, vision = perception()
+    poison = ([], [], [("poison", 8, 8, 0.8, (1, 2, 3, 4))])
+    assert bills(p, vision, *[poison] * 60) == ["poison"]          # 12 s in sight
+
+
+def test_a_flash_does_not_make_a_pack():
+    p, vision = perception()
+    stray, flash = seen("goblin", 9, 25, side=1), seen("goblin", 3, 25, side=1)
+    frames = [([], [stray] + [flash] * (i == 1), []) for i in range(6)]
+    assert bills(p, vision, *frames) == []
+
+
+# --- the red plate every enemy wears (2026-12-27) ------------------------------
+
+def shown(plate, conf, frames=6):
+    """What the strategies see of an enemy read `frames` times with(out) a plate."""
+    p, vision = perception()
+    unit = seen("valkyrie", 3, 17, side=1, conf=conf)
+    unit.plate = plate
+    vision.frames = [([], [unit], [])] * frames
+    state = battle_state()
+    for i in range(frames):
+        p.perceive(state, None, 1.0 + 0.1 * i)
+    return [d.unit.name for d in state.enemies]
+
+
+def test_a_faint_enemy_without_a_plate_is_a_splash_or_a_shadow():
+    assert shown(plate=False, conf=0.4) == []
+    assert shown(plate=False, conf=0.6) == ["valkyrie"]     # its plate is hidden
+    assert shown(plate=True, conf=0.4) == ["valkyrie"]
+    assert shown(plate=None, conf=0.4) == ["valkyrie"]      # BuildABot's model reads no plates
+
+
+def test_a_unit_guessed_under_a_plate_has_to_last():
+    from brain.vision import PLATE_CONF
+    assert shown(plate=True, conf=PLATE_CONF, frames=1) == []
+    assert shown(plate=True, conf=PLATE_CONF, frames=ENEMY_MIN_HITS) == ["valkyrie"]

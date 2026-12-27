@@ -11,6 +11,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+try:
+    import clash_vision               # rust/vision
+except ImportError:
+    clash_vision = None
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor" / "ClashRoyaleBuildABot"))
@@ -179,6 +184,13 @@ def use_window_capture(instance: str) -> str:
         return f"{type(exc).__name__}: {exc}"
 
 
+def shrink(native: np.ndarray) -> Image.Image:
+    """The 368x652 picture BuildABot reads, in Pillow's own bilinear."""
+    if clash_vision is None:
+        return Image.fromarray(native).resize((368, 652), Image.Resampling.BILINEAR)
+    return Image.frombytes("RGB", (368, 652), clash_vision.resize_bilinear(native, (368, 652)))
+
+
 def _window_frame(path: Path, serial: str):
     """(full, small) from the window, or None to fall back to adb for this one."""
     if _window is None:
@@ -190,11 +202,14 @@ def _window_frame(path: Path, serial: str):
     # scaled to the device's real resolution, asked once and remembered.
     global _device_size
     _device_size = _device_resolution(path, serial)
-    native = Image.fromarray(array[:, :, 2::-1])
     # Both sizes straight from the native grab: shrinking the upscaled
-    # 1080x1920 copy instead cost ~10 ms a frame for nothing.
-    return (native.resize((NATIVE_W, NATIVE_H), Image.Resampling.BILINEAR),
-            native.resize((368, 652), Image.Resampling.BILINEAR))
+    # 1080x1920 copy instead cost ~10 ms a frame for nothing. OpenCV makes the
+    # large one 17 times faster; the small one stays PIL's, which BuildABot's
+    # card pictures were measured with (OpenCV changed the hand on 5% of frames).
+    from brain.vision import _resize
+    native = np.ascontiguousarray(array[:, :, 2::-1])
+    return (Image.fromarray(_resize(native, (NATIVE_W, NATIVE_H))),
+            shrink(native))
 
 
 def capture(path: Path, serial: str):
