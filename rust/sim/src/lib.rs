@@ -14,7 +14,9 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyByteArray;
 use royalesim::card::CardDb;
-use royalesim::state::{BattleConfig, Calib};
+use royalesim::fixed::SUBTILE;
+use royalesim::state::{BattleConfig, BattleState, Calib};
+use royalesim::Team;
 
 use env::{Env, Rewards, Settings, Step, ACTIONS, NUM_PLANES, NUM_SCALARS, PLANES};
 use opponent::Style;
@@ -115,6 +117,19 @@ impl VecBattle {
         })
     }
 
+    /// Play `action` in battle `index` and picture it every `every` ticks (sim/watch.py). The
+    /// battle is not started over: (pictures, did it end, 1 won / -1 lost / 0 drawn).
+    fn film(&mut self, index: usize, action: usize, every: u32) -> PyResult<(Vec<Picture>, bool, i8)> {
+        let env = self.envs.get_mut(index).ok_or_else(|| PyValueError::new_err("no such battle"))?;
+        let mut pictures = Vec::new();
+        let step = env.step_watched(action.min(ACTIONS - 1), |battle, towers| {
+            if battle.tick_count() % every.max(1) == 0 {
+                pictures.push(picture(battle, towers));
+            }
+        });
+        Ok((pictures, step.done, step.result))
+    }
+
     /// (planes, scalars, masks) of every battle, one after the other.
     fn observe<'py>(&mut self, py: Python<'py>) -> PyResult<Look<'py>> {
         self.run(py, None)?;
@@ -131,6 +146,21 @@ impl VecBattle {
         let ended = steps.iter().enumerate().filter(|(_, s)| s.done).map(|(i, s)| (i, s.result, s.crowns[0], s.crowns[1]));
         Ok((self.look(py)?, steps.iter().map(|s| s.reward).collect(), ended.collect()))
     }
+}
+
+/// (name, ours, x, y, share of life left, radius in tiles, flies, is a building, still landing)
+type Unit = (String, bool, f64, f64, f32, f32, bool, bool, bool);
+/// (seconds, elixir of both, king/left/right towers of both, crowns, units), rows from the top of our view.
+type Picture = (f32, [f32; 2], [[f32; 3]; 2], [u8; 2], Vec<Unit>);
+
+fn picture(battle: &BattleState, towers: [[f32; 3]; 2]) -> Picture {
+    let units = battle.entities().filter(|e| !e.kind.is_crown_tower()).map(|e| {
+        let (x, y) = board::seat_tile(Team::Blue, e.pos);
+        (e.card.to_string(), e.team == Team::Blue, x, y, e.hp as f32 / e.max_hp.max(1) as f32,
+         e.radius as f32 / SUBTILE as f32, e.flying, e.kind.is_building(), e.deploying)
+    });
+    let elixir = [Team::Blue, Team::Red].map(|t| opponent::elixir_milli(battle, t) as f32 / 1000.0);
+    (battle.time_ms() as f32 / 1000.0, elixir, towers, battle.crowns(), units.collect())
 }
 
 impl VecBattle {

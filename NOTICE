@@ -12,5 +12,5 @@ copied here except as said above; each is installed from its own source, under
 its own license.
 
 Clash Royale is a trademark of Supercell. This project is not affiliated with,
-endorsed or sponsored by Supercell. The few game pictures in tests/fixtures and
-scripts/assets belong to Supercell and are not covered by the license above.
+endorsed or sponsored by Supercell. The few game pictures and videos in
+tests/fixtures, scripts/assets and docs/assets (vision.*) belong to Supercell and are not covered by the license above.

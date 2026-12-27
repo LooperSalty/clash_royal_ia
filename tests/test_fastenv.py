@@ -47,6 +47,20 @@ def test_finished_battles_report_their_result_and_start_over():
     assert all(clock < 0.02 for _, clock in ended)            # the look is at the new battle
 
 
+def test_a_battle_can_be_filmed():
+    """What sim/watch.py draws: every unit on the board, our side at the bottom."""
+    vec, pictures, ended = RustVecEnv(num_envs=1, deck=BARREL_DECK, opponent_levels=(12, 12)), [], False
+    while not ended:
+        _, masks = vec.reset()
+        new, ended, result = vec.film(int(np.flatnonzero(masks[0])[-1]))
+        pictures += new
+    seconds, elixir, towers, crowns, units = pictures[-1]
+    assert result in (1, 0, -1) and seconds > 30 and len(elixir) == 2 and len(crowns) == 2
+    assert all(0.0 <= share <= 1.0 for side in towers for share in side)
+    first = next(unit for picture in pictures for unit in picture[4] if unit[1])
+    assert first[3] > 10                                       # ours came from our half
+
+
 def test_higher_levels_make_a_harder_opponent():
     """What the old simulator lacked: 96% at equal levels was 52% live."""
     def lost(level):

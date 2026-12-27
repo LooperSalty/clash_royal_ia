@@ -10,6 +10,35 @@ Une IA pour Clash Royale : elle lit l'écran, décide avec un réseau de neurone
 > sont bannis pour ça. C'est un projet de recherche personnel. Utilise-le à tes risques, pas pour
 > monter en trophées.
 
+## En images
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+<img src="docs/assets/vision.gif" width="330" alt="La vision nomme les unités pendant une vraie partie">
+
+**Ce que voit le bot.** Une partie gagnée le 27 décembre 2026, avec le nom et la confiance de
+chaque unité : bleu pour nous, rouge pour l'adversaire. Ses erreurs sont laissées.
+
+[Vidéo complète](docs/assets/vision.mp4) · [Image](docs/assets/vision.png)
+
+</td>
+<td width="50%" align="center">
+
+<img src="docs/assets/simulator.gif" width="330" alt="Un modèle joue dans le simulateur">
+
+**Le simulateur.** Un de nos modèles (en bleu) gagne 1-0 contre un adversaire scripté aux cartes
+de niveau 4 à 7, au tout début de son entraînement. Il en gagne environ la moitié.
+
+[Vidéo complète](docs/assets/simulator.mp4) · [Image](docs/assets/simulator.png)
+
+</td>
+</tr>
+</table>
+
+<sub>Les parties sont enregistrées à une image par seconde, montrées ici quatre fois plus vite ; le simulateur est à deux fois sa vitesse.</sub>
+
 ## Ce qu'elle fait
 
 | Partie | Comment | Où |
@@ -60,6 +89,13 @@ Entraîner un modèle, puis le faire jouer :
 ```powershell
 .\scripts\train_starter_deck.ps1 -Name hog_1 -Deck hog_rider,musketeer,cannon,fireball,barb_log,ice_golem,ice_spirit,skeletons
 .\scripts\climb.ps1 -Strategy ia -Deck hog26 -Checkpoint tmp\rl\hog_1_best.pt -Matches 1
+```
+
+Filmer un modèle dans le simulateur, ou la vision sur une partie enregistrée avec `climb.ps1 -Record` :
+
+```powershell
+python -m sim.watch --checkpoint tmp\rl\hog_1_best.pt --out tmp\film\battle
+python scripts\film_vision.py tmp\dataset\live\<partie> --out tmp\film\vision
 ```
 
 Les tests se lancent avec `python -m pytest`.

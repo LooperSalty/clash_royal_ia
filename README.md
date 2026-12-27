@@ -9,6 +9,35 @@ emulator. It also trains its own policies in battles simulated in Rust.
 > Playing Clash Royale with a program is against Supercell's rules, and accounts get banned for
 > it. This is a personal research project. Use it at your own risk, not to climb the ladder.
 
+## See it
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+<img src="docs/assets/vision.gif" width="330" alt="The vision naming units during a real match">
+
+**What the bot sees.** A match it won on 27 December 2026, with the name and confidence of each
+unit: blue is ours, red is theirs. Its mistakes are left in.
+
+[Full video](docs/assets/vision.mp4) · [Picture](docs/assets/vision.png)
+
+</td>
+<td width="50%" align="center">
+
+<img src="docs/assets/simulator.gif" width="330" alt="A policy playing in the simulator">
+
+**The simulator.** One of our policies (blue) wins 1-0 against a scripted opponent with cards of
+level 4 to 7, in a training it had only started. It wins about half of these.
+
+[Full video](docs/assets/simulator.mp4) · [Picture](docs/assets/simulator.png)
+
+</td>
+</tr>
+</table>
+
+<sub>Matches are recorded at one frame a second, played here four times faster; the simulator is shown at twice its speed.</sub>
+
 ## What it does
 
 | Part | How | Where |
@@ -59,6 +88,13 @@ Train a policy, then play it:
 ```powershell
 .\scripts\train_starter_deck.ps1 -Name hog_1 -Deck hog_rider,musketeer,cannon,fireball,barb_log,ice_golem,ice_spirit,skeletons
 .\scripts\climb.ps1 -Strategy ia -Deck hog26 -Checkpoint tmp\rl\hog_1_best.pt -Matches 1
+```
+
+Film a policy in the simulator, or the vision on a match recorded with `climb.ps1 -Record`:
+
+```powershell
+python -m sim.watch --checkpoint tmp\rl\hog_1_best.pt --out tmp\film\battle
+python scripts\film_vision.py tmp\dataset\live\<match> --out tmp\film\vision
 ```
 
 Run the tests with `python -m pytest`.

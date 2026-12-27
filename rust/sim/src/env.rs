@@ -71,6 +71,7 @@ pub struct Env {
     rng: Rng,
     deck: Vec<u16>,
     towers: [[(usize, i32); 2]; 2], // [team][left, right of our view] -> (index in tower_hp, full hit points)
+    kings: [i32; 2],
     standing: [f32; 2],
     masks: HashMap<(u16, u64), Box<[bool; TILES]>>,
 }
@@ -80,7 +81,7 @@ impl Env {
         let mut rng = Rng::new(seed);
         let (battle, opponent) = open(&settings, &base, &mut rng)?;
         let mut env = Env {
-            deck: Vec::new(), towers: [[(0, 1); 2]; 2], standing: [0.0; 2],
+            deck: Vec::new(), towers: [[(0, 1); 2]; 2], kings: [1; 2], standing: [0.0; 2],
             settings, base, battle, opponent, rng, masks: HashMap::new(),
         };
         env.settle()?;
@@ -100,6 +101,7 @@ impl Env {
             .collect::<Result<_, _>>()?;
         for team in [US, THEM] {
             let (full, ids) = (self.battle.tower_hp(team), self.battle.tower_ids(team));
+            self.kings[team as usize] = full[0].max(1);
             let mut lanes: Vec<(i32, usize)> = (1..3)
                 .filter_map(|k| self.battle.entities().find(|e| Some(e.id) == ids[k]).map(|e| (e.pos.x, k)))
                 .collect();
@@ -120,12 +122,23 @@ impl Env {
         self.towers[team as usize].map(|(k, full)| hp[k] as f32 / full as f32)
     }
 
+    /// Shares of life left of the king, left and right towers.
+    fn shares(&self, team: Team) -> [f32; 3] {
+        let [left, right] = self.lanes(team);
+        [self.battle.tower_hp(team)[0] as f32 / self.kings[team as usize] as f32, left, right]
+    }
+
     /// What the reward pays for: the two princess towers, as in sim/env.py.
     fn tower_total(&self, team: Team) -> f32 {
         self.lanes(team).iter().sum()
     }
 
     pub fn step(&mut self, action: usize) -> Step {
+        self.step_watched(action, |_, _| {})
+    }
+
+    /// `step`, with `watch(battle, our towers' and theirs)` called after every tick.
+    pub fn step_watched(&mut self, action: usize, mut watch: impl FnMut(&BattleState, [[f32; 3]; 2])) -> Step {
         let rewards = &self.settings.rewards;
         let mut out = Step::default();
         let mut ticks = self.settings.decide_ticks;
@@ -143,6 +156,7 @@ impl Env {
                 self.opponent.act(&mut self.battle, &mut self.rng);
             }
             self.battle.tick();
+            watch(&self.battle, [self.shares(US), self.shares(THEM)]);
             if self.battle.is_done() {
                 break;
             }

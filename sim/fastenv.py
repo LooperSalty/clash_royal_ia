@@ -132,6 +132,10 @@ class RustVecEnv:
             infos[index] = {"result": {1: "bottom", -1: "top"}.get(result, "draw"), "crowns": (ours, theirs)}
         return obs, masks, np.array(rewards, np.float32), dones, infos
 
+    def film(self, action: int, every: int = 2) -> tuple[list, bool, int]:
+        """Play `action` in the first battle: (pictures every `every` ticks, ended, 1 won / -1 lost)."""
+        return self._battles.film(0, int(action), every)
+
     def close(self) -> None:
         self._battles = None
 
