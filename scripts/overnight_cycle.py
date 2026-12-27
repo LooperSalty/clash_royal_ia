@@ -151,20 +151,20 @@ def play(checkpoint: Path, matches: int, strategy: str = "ia", deck: str = "star
     return parse_results(lines)
 
 
-def train_command(init: Path, name: str, steps: int, league: int = 0, extra=(),
+def train_command(init: Path, name: str, steps: int, extra=(),
                   sim_deck: str = "") -> list:
     """train_starter_deck.ps1 from `init`; `sim_deck` = simulator card names, in slot order."""
     deck = ["-Deck", sim_deck] if sim_deck else []
     return ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
             str(ROOT / "scripts" / "train_starter_deck.ps1"), "-Init",
             str(init.relative_to(ROOT)), "-Name", name, "-Steps", str(steps),
-            "-Envs", "16", "-EvalEvery", "1000000", "-League", str(league), *deck, *extra]
+            "-EvalEvery", "1000000", *deck, *extra]
 
 
-def train(init: Path, name: str, steps: int, league: int = 0, extra=(),
+def train(init: Path, name: str, steps: int, extra=(),
           sim_deck: str = "") -> Optional[dict]:
     with (ROOT / "tmp" / "logs" / f"{name}.log").open("w") as out:
-        subprocess.run(train_command(init, name, steps, league, extra, sim_deck),
+        subprocess.run(train_command(init, name, steps, extra, sim_deck),
                        cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT)
     best = RL / f"{name}_best.json"
     return json.loads(best.read_text(encoding="utf-8")) if best.exists() else None
@@ -179,8 +179,6 @@ def main() -> int:
     parser.add_argument("--until", default="09:00", help="HH:MM, next occurrence")
     parser.add_argument("--steps", type=int, default=6_000_000)
     parser.add_argument("--matches", type=int, default=12)
-    parser.add_argument("--league", type=int, default=0,
-                        help="past selves kept as training opponents (0 = off)")
     parser.add_argument("--train-first", action="store_true",
                         help="wait for a runner already playing, then start with training")
     parser.add_argument("--series", default=SERIES,
@@ -189,8 +187,8 @@ def main() -> int:
     parser.add_argument("--fallback", default="",
                         help="checkpoint to play while the series has none yet")
     parser.add_argument("--weak-points", action="store_true",
-                        help="train against the decks met live with x1.0-1.45 opponent "
-                             "units, and rebuild those decks after every series of matches")
+                        help="train against the decks met live, their cards at level "
+                             "8 to 11, and rebuild those decks after every series of matches")
     parser.add_argument("--strategy", default="ia",
                         help="climb.ps1 -Strategy for the live series (ia, hybride...)")
     parser.add_argument("--deck", default="starter", help="climb.ps1 -Deck preset")
@@ -198,8 +196,7 @@ def main() -> int:
                         help="simulator card names for training, in slot order (P.E.K.K.A: "
                              "knight,pekka,minions,arrows,inferno_tower,archer,musketeer,minipekka)")
     args = parser.parse_args()
-    extra = (["-Opponent", "live", "-Boost", "1.0-1.45", "-BrainShare", "0.25",
-              "-EvalOpponent", "live@1.33,meta@1.21"] if args.weak_points else [])
+    extra = ["-Opponent", "live", "-OpponentLevels", "8-11"] if args.weak_points else []
     hour, minute = map(int, args.until.split(":"))
     now = datetime.now()
     deadline = now.replace(hour=hour, minute=minute, second=0)
@@ -251,9 +248,9 @@ def main() -> int:
         name = next_run_name(RL, args.series)
         steps = min(args.steps, int(remaining / 60 * 100_000))   # ~10 min per 1M steps
         log(f"train {name}: {steps:,} steps from {checkpoint.name}")
-        cycle["trained"] = {"name": name, "steps": steps, "league": args.league,
+        cycle["trained"] = {"name": name, "steps": steps,
                             "weak_points": args.weak_points,
-                            "best": train(checkpoint, name, steps, args.league, extra,
+                            "best": train(checkpoint, name, steps, extra,
                                           args.sim_deck)}
         save(cycles)
     log("overnight done")

@@ -1,11 +1,12 @@
 # clash_sim
 
-The training battles in Rust: `sim/env.py`'s environment (same observations, actions, mask
-and rewards) on the [RoyaleSim](https://github.com/RoyaleGym/RoyaleSim) engine (MIT), many
+The training battles in Rust: the environment `sim/env.py` describes (observations, actions,
+mask and rewards) on the [RoyaleSim](https://github.com/RoyaleGym/RoyaleSim) engine (MIT), many
 battles at once. `sim/fastenv.py` is its Python side.
 
-Why not a port of `sim/engine.py`: RoyaleSim is measured tick by tick against recorded
-battles, ours has 62 known gaps. A port would have been fast and wrong in the same places.
+It replaced our first simulator, in Python, and is not a port of it: RoyaleSim is measured
+tick by tick against recorded battles, ours had 62 known gaps. A port would have been fast and
+wrong in the same places.
 
 ## Build
 
@@ -25,12 +26,12 @@ pip install --force-reinstall --no-deps (Get-Item target/wheels/*.whl)
 ## Train
 
 ```powershell
-python -m sim.train_ppo --engine rust --opponent live --eval-opponent live,meta --envs 64 --deck hog_rider,musketeer,cannon,fireball,barb_log,ice_golem,ice_spirit,skeletons
+python -m sim.train_ppo --opponent live --eval-opponent live,meta --envs 64 --deck hog_rider,musketeer,cannon,fireball,barb_log,ice_golem,ice_spirit,skeletons
 ```
 
 Measured 2026-12-27 (RTX 4070 SUPER, 8 threads): 18,300 random decisions a second against 565
-for one process of the Python simulator; 3,250 training steps a second against 1,300 with
-`--engine python --envs 16`. Learning on the GPU is now the slow part.
+for one process of the Python simulator; 3,250 training steps a second against 1,300. Learning
+on the GPU is now the slow part.
 
 ## What our live matches changed
 
@@ -43,7 +44,7 @@ for one process of the Python simulator; 3,250 training steps a second against 1
 
 ## Not there yet
 
-- Self-play (`--league`), the rule brain as an opponent, `elixir_traded` rewards: `--engine python`.
+- Self-play against past versions of the policy.
 - Champion and hero abilities: their 16 actions are never legal.
 - What the vision misses or misnames.
 - The card values are of client 16.635 (2026-11-03), the ones the engine is calibrated with.

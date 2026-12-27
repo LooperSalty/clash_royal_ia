@@ -43,8 +43,8 @@ from brain.arena import to_grid
 from brain.rl_policy import card_cost, mask_from_live, observation_from_live
 from clashroyalebuildabot.constants import (ALLY_TILES, LEFT_PRINCESS_TILES,
                                             RIGHT_PRINCESS_TILES)
-from sim.env import ACTIONS, CARD_ACTIONS, GRID_H, GRID_W, NUM_PLANES, NUM_SCALARS, TILES
-from sim.match import DOUBLE_AT_MS, TRIPLE_AT_MS
+from sim.env import (ACTIONS, CARD_ACTIONS, DOUBLE_AT_MS, GRID_H, GRID_W, NUM_PLANES,
+                     NUM_SCALARS, TILES, TRIPLE_AT_MS)
 
 # Card names the simulator spells differently from BuildABot.
 BUILDABOT_TO_SIM = {"archers": "archer", "barbarian_barrel": "barb_log"}

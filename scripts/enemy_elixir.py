@@ -22,7 +22,7 @@ START_ELIXIR = 5.0
 MAX_ELIXIR = 10.0
 REGEN_SECONDS = {1.0: 2.8, 2.0: 1.4, 3.0: 0.9}
 DOUBLE_ELIXIR_SECOND = 120
-TRIPLE_ELIXIR_SECOND = 240     # overtime's last minute, as sim/match.py
+TRIPLE_ELIXIR_SECOND = 240     # overtime's last minute, as sim.env.TRIPLE_AT_MS
 DEDUPE_SECONDS = 1.5
 # About a third of the cards are missed and as many billed for nothing: left
 # alone the estimate drifts for the rest of the match. Unconfirmed, it goes back

@@ -70,8 +70,6 @@ def test_what_it_cannot_do_is_refused():
     with pytest.raises(ValueError):
         RustVecEnv(num_envs=1, deck=DECK_26[:7] + ["no_such_card"])
     with pytest.raises(ValueError):
-        RustVecEnv(num_envs=1, deck=DECK_26, rewards=RewardWeights(elixir_traded=1.0))
-    with pytest.raises(ValueError):
         RustVecEnv(num_envs=1, deck=DECK_26, rewards=RewardWeights(loss=-20.0))
     with pytest.raises(ValueError):
         RustVecEnv(num_envs=2, deck=DECK_26).step([0])

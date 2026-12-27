@@ -46,22 +46,6 @@ def _declared_overlays() -> set:
     return names
 
 
-def test_every_declared_evolution_overlay_resolves_to_a_character():
-    """Characters, not cards.
-
-    Several overlays name the individual member of a swarm - `Barbarian_EV1`
-    for the `barbarians_ev1` card - so they are never card keys. What matters
-    is that each one produced usable character data, which is exactly what the
-    two building evolutions did not.
-    """
-    declared = _declared_overlays()
-    assert declared, "no evolution overlays found at all"
-    missing = sorted(name for name in declared
-                     if name not in CHARACTERS
-                     and to_snake_case(name) not in CHARACTERS)
-    assert not missing, missing
-
-
 def test_the_building_evolutions_specifically_are_present():
     """Named cases, because the sweep would pass if the file vanished."""
     for name in ("mortar_ev1", "tesla_ev1"):

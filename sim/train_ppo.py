@@ -1,32 +1,18 @@
-"""Train a policy in the headless environment with PPO.
+"""Train a policy with PPO in the Rust battles (rust/sim, sim/fastenv.py).
 
-Two purposes, and the second is the one that matters soonest.
-
-1. A learned policy, eventually better than the hand-written one.
-2. **A sparring partner.** The simulator's problem is that it has no opponent
-   resembling the ladder: the mirror defends exactly as well as we attack, and
-   `SimpleOpponent` loses 99.7% of the time. Every sweep run here has therefore
-   answered "does this beat a copy of me", which is not the question. An agent
-   trained to beat the hand-written brain is the first opponent in this project
-   that is neither trivial nor identical to us.
-
-Design choices worth knowing:
-
-**Masked logits, not penalties.** ~2,300 actions with a few dozen legal at any
-moment cannot be learned by rejection. Illegal logits are set to -inf before the
-softmax, so the policy only ever assigns probability to legal moves and the
-entropy term measures something real.
+**Masked logits, not penalties.** 2,321 actions with a few dozen legal at any
+moment cannot be learned by rejection: illegal logits are -inf before the
+softmax, so the entropy term measures something real.
 
 **A small network on purpose.** The observation is 8x32x18 planes plus 47
-scalars - closer to a board game than to pixels - and this shares a GPU with the
-detector the live bot is using. Three conv layers is enough, and keeps a rollout
-step cheaper than the environment step that produced it.
+scalars, closer to a board game than to pixels, and the live bot runs it on the
+same GPU as its detector.
 
-**Evaluation is greedy and against the brain.** Training reward is shaped by
-tower damage, so it does not directly answer "does this win". Every eval runs
-argmax actions against the hand-written policy and reports the record.
+**The evals decide.** Training reward is shaped by tower damage and does not say
+"does this win": every eval plays greedily and the best checkpoint is the one
+that does best against its worst opponent.
 
-    python -m sim.train_ppo --envs 6 --steps 2000000
+    python -m sim.train_ppo --opponent live --eval-opponent live,meta --envs 128
 """
 
 from __future__ import annotations
@@ -140,49 +126,6 @@ def masked_distribution(logits, mask):
     return Categorical(logits=logits)
 
 
-def evaluate(network, device, episodes: int = 12, seed: int = 900_000,
-             opponent: str = "brain", rewards=None, deck=None) -> dict:
-    """Greedy rollouts against whatever the run is training on.
-
-    Evaluating on a different opponent than training would report a number that
-    is not the one being optimised, so this takes the same setting - and the
-    same deck, for a run that is not Hog 2.6.
-    """
-    import torch
-    from sim.env import ClashEnv
-
-    env = ClashEnv(seed=seed, opponent=opponent, rewards=rewards, deck=deck)
-    wins = losses = draws = 0
-    crowns_for = crowns_against = 0
-    hog = plays = 0
-    for episode in range(episodes):
-        obs, info = env.reset(seed=seed + episode)
-        while True:
-            with torch.no_grad():
-                planes = torch.from_numpy(obs["planes"]).unsqueeze(0).to(device)
-                scalars = torch.from_numpy(obs["scalars"]).unsqueeze(0).to(device)
-                mask = torch.from_numpy(info["action_mask"]).unsqueeze(0).to(device)
-                logits, _ = network(planes, scalars)
-                action = int(masked_distribution(logits, mask).probs.argmax())
-            obs, _, terminated, truncated, info = env.step(action)
-            if terminated or truncated:
-                break
-        mine, theirs = info["crowns"]
-        crowns_for += mine
-        crowns_against += theirs
-        wins += info["result"] == "bottom"
-        losses += info["result"] == "top"
-        draws += info["result"] not in ("bottom", "top")
-        stats = info["stats"]
-        plays += stats.plays
-        hog += stats.cards.get("hog_rider", 0)
-    env.close()
-    return {"wins": wins, "losses": losses, "draws": draws,
-            "crowns_for": crowns_for, "crowns_against": crowns_against,
-            "hog_share": hog / plays if plays else 0.0,
-            "plays_per_match": plays / max(1, episodes)}
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="PPO in the Clash simulator")
     parser.add_argument("--steps", type=int, default=2_000_000)
@@ -201,11 +144,6 @@ def main() -> int:
     parser.add_argument("--chip", type=float, default=10.0,
                         help="reward per tower fraction dealt, and the penalty "
                              "per fraction taken")
-    parser.add_argument("--elixir", type=float, default=0.0,
-                        help="reward per net elixir traded. Scores the part of "
-                             "the game tower damage cannot see - kiting, "
-                             "pulling a tank into both towers, answering four "
-                             "elixir with two. Off by default")
     parser.add_argument("--entropy", type=float, default=0.01,
                         help="entropy bonus. 0.01 collapsed to 0.02 nats by a "
                              "million steps on the 2321-action masked space - "
@@ -247,39 +185,15 @@ def main() -> int:
     parser.add_argument("--eval-every", type=int, default=150_000)
     parser.add_argument("--eval-episodes", type=int, default=12)
     parser.add_argument("--name", default="ppo")
-    parser.add_argument("--opponent", default="meta",
-                        choices=("meta", "live", "brain", "simple", "mirror"),
-                        help="meta draws a different real ladder deck each "
-                             "episode; live draws from the decks the live bot "
-                             "met (data/live_decks.json, losses weighted up); "
-                             "brain is the hand-written policy on our "
-                             "own deck, which is the mirror this project spent "
-                             "a long time answering the wrong question against")
-    parser.add_argument("--brain-share", type=float, default=0.0,
-                        help="of the episodes that are not self-play, the "
-                             "fraction played against the rule engine rather "
-                             "than meta decks. Requires --opponent meta so the "
-                             "deck pool is loaded. Training against one "
-                             "opponent produces a policy that beats that "
-                             "opponent: 50%% rule engine gave 93.3%% against "
-                             "it and 76.7%% against meta decks, while the "
-                             "all-meta arrangement gave 82.5%% and 16.7%% the "
-                             "other way. Both were measured here")
-    parser.add_argument("--scripted-alt", default="meta",
-                        choices=("meta", "live", "mirror", "simple"),
-                        help="the non-rule-engine half of the "
-                             "scripted episodes. `meta` for a "
-                             "ladder policy; `mirror` for a 2.6 "
-                             "mirror specialist, where variety "
-                             "has to come from how the deck is "
-                             "played rather than from the deck")
-    parser.add_argument("--opponent-boost", default="",
-                        help="LOW-HIGH: scripted opponents' units this much "
-                             "stronger, drawn per episode (a card level is "
-                             "~x1.1). The policy that won 96%% against the "
-                             "decks it meets live won 52%% at x1.33 - its live "
-                             "record - so its weak point is being outlevelled. "
-                             "Eval names take it too: live@1.33")
+    parser.add_argument("--opponent", default="live", choices=("live", "meta"),
+                        help="live draws from the decks the live bot met "
+                             "(data/live_decks.json, losses weighted up); meta "
+                             "from real ladder decks")
+    parser.add_argument("--opponent-levels", default="",
+                        help="lowest-highest level of the opponent's cards and "
+                             "towers, drawn for each battle, e.g. 8-10. A policy "
+                             "that won 96%% at equal levels won 52%% against "
+                             "stronger units, its live record")
     parser.add_argument("--eval-opponent", default="",
                         help="who the periodic eval scores against; defaults "
                              "to --opponent. Worth separating precisely when "
@@ -287,7 +201,7 @@ def main() -> int:
                              "selects a checkpoint should be the one you care "
                              "about, and it should not be an opponent the "
                              "policy has been trained to death against. "
-                             "Comma-separate several - 'brain,meta' - to "
+                             "Comma-separate several - 'live,meta' - to "
                              "select on the WORST of them, so a gain only "
                              "counts when it does not cost the other")
     parser.add_argument("--target-kl", type=float, default=0.02,
@@ -302,7 +216,7 @@ def main() -> int:
                              "0 disables")
     parser.add_argument("--value-warmup", type=int, default=0,
                         help="steps spent fitting the critic before the policy "
-                             "is allowed to move. `sim/clone.py` trains only "
+                             "is allowed to move. Behaviour cloning trains only "
                              "the action head - `criterion(logits, target)` - "
                              "so a behaviour clone arrives with a good policy "
                              "and a RANDOM value head. PPO advantages are "
@@ -317,24 +231,6 @@ def main() -> int:
                              "frozen so nothing it could damage is learning, "
                              "and at the fine-tuning rate of 5e-5 the critic "
                              "barely moves before the warmup budget is spent")
-    parser.add_argument("--league", type=int, default=0,
-                        help="keep this many past selves as opponents. The "
-                             "reason to: a scripted opponent cannot punish "
-                             "passivity, so training against one let a policy "
-                             "take zero crowns in sixty matches, never play "
-                             "Hog Rider, and still win a third of them on the "
-                             "overtime tiebreak. An opponent that learns takes "
-                             "the tower while you chip")
-    parser.add_argument("--scripted-share", type=float, default=0.4,
-                        help="fraction of episodes still played against the "
-                             "meta deck pool. Never 0: a league that only "
-                             "plays itself gets good at its own metagame and "
-                             "loses to an ordinary ladder deck")
-    parser.add_argument("--engine", choices=("python", "rust"), default="python",
-                        help="rust: the battles of rust/sim (sim/fastenv.py), much faster, with "
-                             "real card levels; --opponent and --eval-opponent are then live or meta")
-    parser.add_argument("--opponent-levels", default="",
-                        help="--engine rust: lowest-highest level of the opponent's cards, e.g. 8-10")
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--init", type=Path,
                         help="start from these weights without their optimiser "
@@ -346,21 +242,20 @@ def main() -> int:
 
     import torch
     import torch.nn as nn
-    from sim.clone import parse_deck
-    from sim.env import ACTIONS, DECK_26, NUM_PLANES, NUM_SCALARS, parse_opponent
-    from sim.vecenv import VecClashEnv
+    from sim.env import ACTIONS, DECK_26, NUM_PLANES, NUM_SCALARS, RewardWeights
+    from sim.fastenv import RustVecEnv, evaluate
 
-    deck = parse_deck(args.deck) or list(DECK_26)
+    deck = [card.strip() for card in args.deck.split(",") if card.strip()] or list(DECK_26)
 
-    rust = args.engine == "rust"
-    if rust and args.league:
-        raise SystemExit("--league needs --engine python")
-    if rust and args.opponent_boost:
-        raise SystemExit("--opponent-boost needs --engine python; --engine rust has --opponent-levels")
-    if rust and not {args.opponent, *filter(None, (args.eval_opponent or "").replace(" ", "").split(","))} <= {"live", "meta"}:
-        raise SystemExit("--engine rust plays against live or meta only")
     # How the hand's slots are numbered: native_rl reads it off the checkpoint.
-    hand = "slots" if rust else "oldest_first"
+    hand = "slots"
+    eval_opponents = [name.strip() for name in (args.eval_opponent or args.opponent).split(",") if name.strip()]
+    if not set(eval_opponents) <= {"live", "meta"}:
+        raise SystemExit(f"--eval-opponent is live, meta or both, not {args.eval_opponent}")
+    levels = {}
+    if args.opponent_levels:
+        low, _, high = args.opponent_levels.partition("-")
+        levels = {"opponent_levels": (int(low), int(high or low))}
 
     def check_deck(blob, source) -> None:
         # Every 8-card deck has the same tensor shapes, so a checkpoint for
@@ -415,51 +310,13 @@ def main() -> int:
     log(f"PPO start: {args.envs} envs, {parameters/1e6:.1f}M params, device={device}, "
         f"target {args.steps:,} steps, deck {','.join(deck)}")
 
-    from sim.env import RewardWeights
     reward_weights = RewardWeights(
         tower_damage_dealt=args.chip, tower_damage_taken=-args.chip,
         crown_for=args.crown, crown_against=-args.crown,
-        win=args.win, loss=-args.win, elixir_traded=args.elixir)
-    log(f"rewards: chip {args.chip}  crown {args.crown}  win {args.win}  elixir {args.elixir}  lr {args.lr}")
-    evaluate_on, eval_options = evaluate, {}
-    if rust:
-        from sim.fastenv import RustVecEnv, evaluate as evaluate_on
-        if args.opponent_levels:
-            low, _, high = args.opponent_levels.partition("-")
-            eval_options = {"opponent_levels": (int(low), int(high or low))}
-        vec = RustVecEnv(num_envs=hyper.envs, base_seed=1234, opponent=args.opponent,
-                         rewards=reward_weights, deck=deck, **eval_options)
-    else:
-        vec = VecClashEnv(num_envs=hyper.envs, base_seed=1234,
-                          opponent=args.opponent, rewards=reward_weights,
-                          scripted_share=(args.scripted_share if args.league else 1.0),
-                          brain_share=args.brain_share,
-                          alt_kind=args.scripted_alt,
-                          deck=deck,
-                          opponent_boost=(parse_opponent(f"x@{args.opponent_boost}")[1]
-                                          if args.opponent_boost else None))
-    eval_opponent = args.eval_opponent or args.opponent
-    # Comma-separated selects on the worst of several; see the score below.
-    eval_opponents = [name.strip() for name in eval_opponent.split(",")
-                      if name.strip()]
-    league_dir = OUT / f"{args.name}_league"
-    if args.league:
-        league_dir.mkdir(parents=True, exist_ok=True)
-        for stale in league_dir.glob("*.pt"):
-            stale.unlink()
-        # Naming the actual opponent rather than always saying "meta decks",
-        # which is what this printed regardless of --opponent. It is the line
-        # you read to check the training diet, and it reported a run spending
-        # half its episodes against the rule engine as if they were meta decks.
-        if args.brain_share > 0.0:
-            scripted = (f"{args.brain_share:.0%} rule engine / "
-                        f"{1 - args.brain_share:.0%} {args.scripted_alt}")
-        else:
-            scripted = f"{args.opponent}"
-        log(f"self-play league on: up to {args.league} past selves, "
-            f"{args.scripted_share:.0%} of episodes vs {scripted}; "
-            f"eval scores against {' and '.join(eval_opponents)}"
-            f"{' (worst of them selects)' if len(eval_opponents) > 1 else ''}")
+        win=args.win, loss=-args.win)
+    log(f"rewards: chip {args.chip}  crown {args.crown}  win {args.win}  lr {args.lr}")
+    vec = RustVecEnv(num_envs=hyper.envs, base_seed=1234, opponent=args.opponent,
+                     rewards=reward_weights, deck=deck, **levels)
     obs, masks = vec.reset()
     step = start_step
     best = -1e9
@@ -677,9 +534,9 @@ def main() -> int:
 
                 per = {}
                 for name in eval_opponents:
-                    per[name] = evaluate_on(network, device, args.eval_episodes,
-                                            opponent=name, rewards=reward_weights,
-                                            deck=deck, **eval_options)
+                    per[name] = evaluate(network, device, args.eval_episodes,
+                                         opponent=name, rewards=reward_weights,
+                                         deck=deck, **levels)
                 network.train()
 
                 # The selection score is the WORST opponent, not the mean and
@@ -714,21 +571,6 @@ def main() -> int:
                         "step": step, "eval": result, "hyper": asdict(hyper),
                         "deck": deck, "hand": hand}
                 torch.save(blob, OUT / f"{args.name}_last.pt")
-                if args.league:
-                    # Written whole, then moved into place: a worker that
-                    # samples a half-written file would load garbage, and the
-                    # seat swallows the error silently rather than crash.
-                    snap = league_dir / f"step{step}.pt"
-                    partial = snap.with_suffix(".part")
-                    torch.save({"state_dict": network.state_dict()}, partial)
-                    partial.replace(snap)
-                    size = vec.league_add(snap, f"self@{step//1000}k")
-                    if size > args.league:
-                        vec.league_trim(args.league)
-                        keep = sorted(league_dir.glob("*.pt"))
-                        for old_snap in keep[1:-(args.league - 1)] if args.league > 1 else keep[1:]:
-                            old_snap.unlink(missing_ok=True)
-                    log(f"      league: {min(size, args.league)} past selves on the top seat")
                 if score > best:
                     best = score
                     torch.save(blob, OUT / f"{args.name}_best.pt")

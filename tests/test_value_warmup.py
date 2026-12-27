@@ -1,6 +1,6 @@
 """A behaviour clone arrives with a random critic, and PPO must not act on it.
 
-`sim/clone.py` fits the action head only:
+Behaviour cloning fits the action head only:
 
     logits, value = network(planes, scalars)
     loss = criterion(logits, target)
@@ -38,14 +38,6 @@ def freeze_for_warmup(network, active: bool) -> None:
     """The same rule `sim.train_ppo.set_warmup` applies."""
     for name, parameter in network.named_parameters():
         parameter.requires_grad_(not active or name.startswith("value"))
-
-
-def test_the_clone_script_still_does_not_train_the_value_head():
-    """If this ever changes, the warmup default should be revisited."""
-    source = (ROOT / "sim" / "clone.py").read_text(encoding="utf-8")
-    assert "criterion(logits, target)" in source, (
-        "sim/clone.py no longer fits only the action head; if it now trains "
-        "the critic too, --value-warmup may no longer be needed")
 
 
 def test_only_the_value_head_is_trainable_during_warmup():

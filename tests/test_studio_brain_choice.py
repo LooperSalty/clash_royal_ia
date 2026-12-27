@@ -402,6 +402,12 @@ def test_a_checkpoint_with_no_report_gets_no_invented_number(tmp_path):
     assert Studio._checkpoint_record(tmp_path / "bare.pt") == ""
 
 
+# The panel refuses a checkpoint that is not there, and weights are not in the repository.
+needs_mirror = pytest.mark.skipif(not (ROOT / "checkpoints" / "mirror" / "mirror_best.pt").exists(),
+                                  reason="no mirror checkpoint on disk")
+
+
+@needs_mirror
 def test_the_friendly_toggle_reaches_the_launcher():
     """1v1 against a person: they press Battle, the bot must not."""
     bot = Recorder()
@@ -412,6 +418,7 @@ def test_the_friendly_toggle_reaches_the_launcher():
     assert "friendly" in description
 
 
+@needs_mirror
 def test_friendly_is_off_by_default_so_ladder_still_queues():
     bot = Recorder()
     bot.start_matches(3, 1.0, "rl", "checkpoints/mirror/mirror_best.pt")

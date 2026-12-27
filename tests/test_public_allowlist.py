@@ -22,12 +22,8 @@ if str(ROOT) not in sys.path:
 
 from sim.card_catalog_audit import report as catalog_report     # noqa: E402
 from sim.deck_builder import playable_public_cards              # noqa: E402
-from sim.gamedata import load_gamedata                          # noqa: E402
-from sim.spells import load_spells                              # noqa: E402
 
-CARDS = load_gamedata(level=11)
-SPELLS = load_spells(level=11)
-POOL = set(playable_public_cards(CARDS, SPELLS))
+POOL = set(playable_public_cards())
 
 # The pool holds the simulator's internal names and the snapshot holds public
 # ones - `axe_man` against `executioner`. `card_catalog_audit` already bridges

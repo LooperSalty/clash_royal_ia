@@ -38,8 +38,8 @@ def advise(**overrides):
 
 
 def test_the_deck_check_matches_the_policys_own_list():
-    """Drifting from sim.runner.DECK_26 would make the check a lie."""
-    from sim.runner import DECK_26 as REAL
+    """Drifting from sim.env.DECK_26 would make the check a lie."""
+    from sim.env import DECK_26 as REAL
     assert set(coach.DECK_26) == set(REAL), (
         "the coach's deck list has drifted from the one the policy encodes")
 

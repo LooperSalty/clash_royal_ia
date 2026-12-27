@@ -1,18 +1,17 @@
-"""The training battles in Rust (rust/sim), in the shape of `sim.vecenv`.
+"""The training battles in Rust (rust/sim).
 
     vec = RustVecEnv(num_envs=64, deck=DECK_26)
     obs, masks = vec.reset()
     obs, masks, rewards, dones, infos = vec.step(actions)
 
-Same observations, actions, mask and rewards as `VecClashEnv`. The battles are
-RoyaleSim's instead of `sim/engine.py`'s, with what our live logs showed was
-missing (2026-12-27): both sides at real card levels (a policy that won 96% at
+The battles are RoyaleSim's, with what our live logs showed the first, Python
+simulator lacked (2026-12-27): both sides at real card levels (a policy that won 96% at
 equal levels won 52% against stronger units, its live record), the bot blind
 for a while after each card it plays, and the hand refilled in place.
 
 A policy trained here numbers its hand by the slots on screen. `native_rl`
 renumbers them the old simulator's way unless the checkpoint says
-`"hand": "slots"`, which `sim.train_ppo --engine rust` writes.
+`"hand": "slots"`, which `sim.train_ppo` writes.
 """
 
 from __future__ import annotations
@@ -96,8 +95,6 @@ class RustVecEnv:
         if None in cards or len(set(cards)) != 8:
             raise ValueError(f"not eight distinct cards of the engine: {deck}")
         weights = rewards or RewardWeights()
-        if weights.elixir_traded or weights.step_cost or weights.draw:
-            raise ValueError("elixir_traded, step_cost and draw rewards are not in rust/sim")
         if (weights.tower_damage_taken, weights.crown_against, weights.loss) != (
                 -weights.tower_damage_dealt, -weights.crown_for, -weights.win):
             raise ValueError("rust/sim takes back exactly what it gives: set symmetric rewards")
@@ -125,7 +122,7 @@ class RustVecEnv:
         return self._read(self._battles.observe())
 
     def step(self, actions) -> tuple[dict, np.ndarray, np.ndarray, np.ndarray, list[dict]]:
-        """As VecClashEnv: a finished battle is replaced, its result left in `infos`."""
+        """A finished battle is replaced by a new one, its result left in `infos`."""
         look, rewards, ended = self._battles.step([int(a) for a in actions])
         obs, masks = self._read(look)
         dones = np.zeros(self.num_envs, bool)

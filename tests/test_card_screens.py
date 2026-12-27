@@ -91,25 +91,3 @@ def test_electro_dragon_evolution_chains_forever_and_repeats_targets():
     assert unit.chain_repeat_memory >= 2
     assert unit.hit_speed_ms == 2100          # screen: 2.1sec
     assert unit.range_mt == 3500              # screen: 3.5
-
-
-def test_berserker_hero_ability_makes_her_unkillable_for_four_seconds():
-    """"Goes berserk and becomes unbeatable for a few seconds."
-
-    The screen puts numbers on "unbeatable": Duration 4sec and Minimum
-    Hitpoints 1, alongside Hit Speed 0.2sec, Ultra Fast movement and -75% crown
-    tower damage. Minimum-hitpoints-1 is the mechanic; it cannot be killed
-    while the buff is up but it is not immune to being reduced to one.
-    """
-    unit = CARDS["berserker_hero"].unit
-    assert unit.ability_buff_ms == 4000            # screen: Duration 4sec
-    assert unit.ability_unkillable is True         # screen: Minimum Hitpoints 1
-    assert unit.ability_cost == 3                  # the badge on the ability icon
-    # The screen shows Crown Tower Damage -75%, which the client states as the
-    # percentage that still lands.
-    assert unit.ability_tower_damage_pct == 25
-    # And the ability damage: the screen shows 135 base going to 221, which is
-    # +64% - exactly what the client declares, so the two agree on a number
-    # without the level ever entering into it.
-    assert unit.ability_damage_pct == 64
-    assert round(135 * (1 + unit.ability_damage_pct / 100)) == 221

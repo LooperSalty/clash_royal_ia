@@ -27,8 +27,7 @@ for path in (str(ROOT), str(ROOT / "scripts")):
 from brain import arena as live_arena                              # noqa: E402
 from brain.rl_policy import (mask_from_live, observation_from_live)  # noqa: E402
 from sim import arena as sim_arena                                 # noqa: E402
-from sim.env import (ACTIONS, DECK_26, GRID_W, RIVER_ROW, TILES,   # noqa: E402
-                     ClashEnv, legal_mask, observe)
+from sim.env import ACTIONS, DECK_26, GRID_W, RIVER_ROW, TILES     # noqa: E402
 
 
 # --------------------------------------------------------- the two grids agree
@@ -55,152 +54,37 @@ def test_our_half_means_the_same_thing_on_both_sides():
 
 # ------------------------------------------------- the same board, both routes
 
-def played_out_match(seed: int = 3, steps: int = 260):
-    """A match stepped far enough to have units of both sides on the board."""
-    env = ClashEnv(seed=seed, opponent="meta")
-    env.reset(seed=seed)
-    rng = np.random.default_rng(seed)
-    for _ in range(steps):
-        legal = np.flatnonzero(legal_mask(env.match, env._cards, 1))
-        _obs, _r, term, trunc, _info = env.step(int(rng.choice(legal)))
-        if term or trunc:
-            break
-    return env
+# ------------------------------------------------------------------- the mask
 
-
-def live_view_of(match):
-    """What vision would have reported for this board, in live types."""
-    allies, tracks = [], []
-    for entity in match.battle.entities.values():
-        if not entity.alive or entity.is_tower:
-            continue
-        x, y = sim_arena.to_tiles(entity.pos)
-        cell = SimpleNamespace(x=x, y=y)
-        if entity.side > 0:
-            allies.append((cell, entity.name))
-        else:
-            tracks.append(SimpleNamespace(cell=cell, name=entity.name))
-    player = match.players[1]
-    ours = match.tower_fractions(1)
-    theirs = match.tower_fractions(-1)
-    hand = {card: slot for slot, card in enumerate(player.hand[:4])}
-    obs = SimpleNamespace(
-        allies=[cell for cell, _ in allies], tracks=tracks,
-        elixir=player.elixir / 1000.0, elapsed=match.elapsed_ms / 1000.0,
-        multiplier=2800.0 / max(1, match.regen_ms()),
-        ally_hp=ours, enemy_hp=theirs, hand=hand,
-        # The card detector reads this every frame as slot 0:
-        # CARD_CONFIG[0] is its own crop, separate from the four
-        # evenly spaced hand slots.
-        next_card=player.next_card)
-    return obs, allies
-
-
-def test_unit_positions_land_in_the_same_cells_as_the_simulator():
-    env = played_out_match()
-    match = env.match
-    obs, allies = live_view_of(match)
-    if not allies and not obs.tracks:
-        pytest.skip("no units on the board in this rollout")
-
-    from_sim = observe(match, 1)["planes"]
-    from_live = observation_from_live(obs, allies)["planes"]
-    for plane, label in ((0, "ally units"), (1, "enemy units")):
-        assert np.array_equal(from_sim[plane], from_live[plane]), (
-            f"{label} plane differs between the simulator and the live "
-            f"bridge; the two views are not the same board")
-
-
-def test_air_and_building_planes_agree_too():
-    env = played_out_match()
-    obs, allies = live_view_of(env.match)
-    from_sim = observe(env.match, 1)["planes"]
-    from_live = observation_from_live(obs, allies)["planes"]
-    for plane in (4, 5, 6, 7):
-        assert np.array_equal(from_sim[plane], from_live[plane]), (
-            f"plane {plane} (air/building) differs")
+def board(**changes):
+    cell = SimpleNamespace(x=4, y=20)
+    seen = dict(allies=[cell], tracks=[SimpleNamespace(cell=SimpleNamespace(x=13, y=9), name="giant")],
+                elixir=10.0, elapsed=60.0, multiplier=1.0, ally_hp={"left": 1.0, "right": 1.0},
+                enemy_hp={"left": 1.0, "right": 1.0}, hand={"cannon": 0, "hog_rider": 1}, next_card="musketeer")
+    return SimpleNamespace(**{**seen, **changes})
 
 
 def test_recovering_ally_names_is_what_fills_the_ally_planes():
     """Without names, three of the four ally planes are silently zero."""
-    env = played_out_match()
-    obs, allies = live_view_of(env.match)
-    if not allies:
-        pytest.skip("no allies on the board")
-    named = observation_from_live(obs, allies)["planes"]
+    obs = board()
+    named = observation_from_live(obs, [(obs.allies[0], "musketeer")])["planes"]
     nameless = observation_from_live(obs, None)["planes"]
-    assert np.array_equal(named[0], nameless[0]), "positions should not change"
-    assert nameless[2].sum() == 0.0
-    assert named[2].sum() > 0.0, (
-        "ally hit-point plane is empty even with names; the bridge is not "
-        "recovering unit identity")
-
-
-def test_the_scalars_match_the_simulators():
-    env = played_out_match()
-    obs, allies = live_view_of(env.match)
-    from_sim = observe(env.match, 1)["scalars"]
-    from_live = observation_from_live(obs, allies)["scalars"]
-    # The whole vector. This used to compare everything *except* the
-    # next-card one-hot, and that exemption is what let a sixth of the
-    # scalars be wrong in every live match while the test stayed green.
-    shared = len(from_sim)
-    assert np.allclose(from_sim[:shared], from_live[:shared], atol=1e-3), (
-        f"scalars differ:\n sim  {from_sim[:shared]}\n live {from_live[:shared]}")
+    assert named[0, 31 - 20, 4] == nameless[0, 31 - 20, 4] == 1.0    # tile rows count from our side
+    assert nameless[2].sum() == 0.0 and named[2].sum() > 0.0
 
 
 def test_the_next_card_is_supplied_live():
-    """It was never a blind spot, and asserting it was made it permanent.
-
-    This test used to assert the tail summed to zero, calling the next
-    card something "live vision cannot see". That was false: the card
-    detector reads it every frame as `state.cards[0]`, whose crop is
-    declared separately from the four hand slots in CARD_CONFIG. The
-    bridge simply never copied it across.
-
-    The cost was real. The policy trained with one of these eight always
-    set, then played live with none set - a state occurring nowhere in
-    training - and for a cycle deck this is the input that says how far
-    away the win condition is. Over five matches against a person: hog
-    share 3-5% live against 11-13% in the simulator, 266-360 holds.
-    """
-    env = played_out_match()
-    obs, allies = live_view_of(env.match)
-    from_live = observation_from_live(obs, allies)["scalars"]
-    tail = 3 + 4 + 4 * len(DECK_26)
-    assert from_live[tail:].sum() == 1.0, "exactly one next card must be set"
-    assert (from_live[tail:].argmax()
-            == DECK_26.index(env.match.players[1].next_card))
-
-
-# ------------------------------------------------------------------- the mask
-
-def test_the_live_mask_matches_the_simulators():
-    env = played_out_match()
-    obs, _allies = live_view_of(env.match)
-    from_sim = legal_mask(env.match, env._cards, 1)
-    from_live = mask_from_live(obs)
-    # Abilities are not reachable live, so compare the card actions only.
-    assert np.array_equal(from_sim[:1 + 4 * TILES], from_live[:1 + 4 * TILES]), (
-        "the live mask allows a different set of placements than the "
-        "simulator the policy was trained in")
+    """The card detector reads it as `state.cards[0]`; the bridge once dropped it, and the
+    policy played live with an input it had never seen empty in training."""
+    tail = observation_from_live(board(), [])["scalars"][3 + 4 + 4 * len(DECK_26):]
+    assert tail.sum() == 1.0 and tail.argmax() == DECK_26.index("musketeer")
 
 
 def test_the_live_mask_opens_the_enemy_half_after_a_crown():
-    env = played_out_match()
-    obs, _allies = live_view_of(env.match)
-    obs.elixir = 10.0
-    before = mask_from_live(obs)
-    obs.enemy_hp = dict(obs.enemy_hp, left=0.0)
-    after = mask_from_live(obs)
     def enemy_half(mask):
-        total = 0
-        for slot in range(4):
-            grid = mask[1 + slot * TILES:1 + (slot + 1) * TILES].reshape(-1, GRID_W)
-            total += int(grid[:RIVER_ROW].sum())
-        return total
-    assert enemy_half(after) > enemy_half(before), (
-        "taking a tower opened no ground live, though it does in the sim")
+        return sum(int(mask[1 + slot * TILES:1 + (slot + 1) * TILES].reshape(-1, GRID_W)[:RIVER_ROW].sum())
+                   for slot in range(4))
+    assert enemy_half(mask_from_live(board(enemy_hp={"left": 0.0, "right": 1.0}))) > enemy_half(mask_from_live(board()))
 
 
 def test_an_empty_hand_leaves_only_hold():
@@ -245,105 +129,6 @@ def _network(checkpoint):
     net.load_state_dict(blob["state_dict"])
     net.eval()
     return net
-
-
-def _greedy(net, view, mask):
-    import torch
-    with torch.no_grad():
-        planes = torch.from_numpy(view["planes"]).unsqueeze(0)
-        scalars = torch.from_numpy(view["scalars"]).unsqueeze(0)
-        logits, _ = net(planes, scalars)
-        logits = logits[0].float()
-        logits[~torch.from_numpy(mask)] = float("-inf")
-        return int(torch.argmax(logits).item())
-
-
-def _blind_hp(view):
-    """The same view with the hit-point planes removed.
-
-    Live vision reports that a unit is there, not how hurt it is, so planes 2
-    and 3 are the one part of the observation the bridge cannot reproduce.
-    Zeroing them on both sides isolates everything it *can*: orientation,
-    binning, ownership, air, buildings, scalars and the mask.
-    """
-    scrubbed = {"planes": view["planes"].copy(), "scalars": view["scalars"]}
-    scrubbed["planes"][2] = 0.0
-    scrubbed["planes"][3] = 0.0
-    return scrubbed
-
-
-def test_the_same_board_gets_the_same_action_given_the_same_information():
-    """The invariant the whole bridge exists to hold.
-
-    Not "does it play a card" - a policy that plays 50 cards in a 600-decision
-    match holds on most frames, and asserting it must act on an arbitrary frame
-    tests nothing. What must be true is that the two routes to the network
-    agree: same board and same information in, same choice out.
-
-    Hit points are excluded because live cannot supply them; that gap is
-    measured separately below rather than hidden here.
-    """
-    pytest.importorskip("torch")
-    net = _network(_checkpoint())
-    agreed = compared = 0
-    for seed in range(8):
-        env = played_out_match(seed=seed, steps=120 + 40 * seed)
-        if env.match.finished:
-            continue
-        obs, allies = live_view_of(env.match)
-        sim_mask = legal_mask(env.match, env._cards, 1)
-        live_mask = mask_from_live(obs)
-        assert np.array_equal(sim_mask, live_mask), f"masks differ at seed {seed}"
-        from_sim = _greedy(net, _blind_hp(observe(env.match, 1)), sim_mask)
-        from_live = _greedy(net, _blind_hp(observation_from_live(obs, allies)),
-                            live_mask)
-        compared += 1
-        agreed += from_sim == from_live
-    assert compared, "no comparable boards"
-    assert agreed == compared, (
-        f"the live bridge chose a different action than the simulator on "
-        f"{compared - agreed} of {compared} identical boards, with hit points "
-        f"excluded - so this is a real orientation, binning or mask bug")
-
-
-def test_everything_except_hit_points_reproduces_exactly():
-    """Planes 2 and 3 are the only ones allowed to differ."""
-    env = played_out_match()
-    obs, allies = live_view_of(env.match)
-    from_sim = observe(env.match, 1)["planes"]
-    from_live = observation_from_live(obs, allies)["planes"]
-    for plane in (0, 1, 4, 5, 6, 7):
-        assert np.array_equal(from_sim[plane], from_live[plane]), (
-            f"plane {plane} differs, and only 2 and 3 are permitted to")
-
-
-def test_the_hit_point_gap_is_real_and_is_measured_not_assumed():
-    """How often full-HP vision changes the decision, as a number.
-
-    This is the cost of not measuring damage live. It is recorded here so a
-    change in it is visible, and so nobody has to guess whether the
-    approximation is harmless. It is not asserted to be zero - it is not.
-    """
-    pytest.importorskip("torch")
-    net = _network(_checkpoint())
-    changed = compared = 0
-    for seed in range(12):
-        env = played_out_match(seed=seed, steps=100 + 30 * seed)
-        if env.match.finished:
-            continue
-        obs, allies = live_view_of(env.match)
-        mask = legal_mask(env.match, env._cards, 1)
-        true_hp = _greedy(net, observe(env.match, 1), mask)
-        full_hp = _greedy(net, observation_from_live(obs, allies), mask)
-        compared += 1
-        changed += true_hp != full_hp
-    assert compared >= 6, "not enough boards to say anything"
-    share = changed / compared
-    assert share <= 0.5, (
-        f"treating every unit as undamaged changed the chosen action on "
-        f"{changed}/{compared} boards ({share:.0%}). Above half means the "
-        f"live policy is effectively playing a different game than the "
-        f"trained one, and vision needs to carry health")
 
 
 def test_every_live_decision_it_does_make_is_legal():

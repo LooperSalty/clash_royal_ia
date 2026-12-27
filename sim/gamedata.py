@@ -3245,3 +3245,30 @@ if __name__ == "__main__":
         else:
             print(f"{n}: not found")
     print(f"GAMEDATA_LOADER_DONE {len(cards)}")
+
+
+# The client names a card after the thing it summons, which does not always
+# match the name players (or our policy) use. Resolved here rather than in the
+# loader, so the loader stays a faithful reading of the data.
+CARD_ALIASES = {
+    "ice_golem": ("ice_golemite", "icegolem"),
+    "ice_spirit": ("ice_spirits", "icespirit"),
+    "the_log": ("log",),
+    "skeletons": ("skeleton_warriors",),
+}
+
+
+def resolve_deck(cards: dict, deck: list[str]) -> dict:
+    """Map our card names onto whatever the game data calls them."""
+    resolved = {}
+    for name in deck:
+        if name in cards:
+            resolved[name] = cards[name]
+            continue
+        for alias in CARD_ALIASES.get(name, ()):
+            if alias in cards:
+                # Re-key under our name so the policy sees what it expects.
+                spec = cards[alias]
+                resolved[name] = type(spec)(**{**spec.__dict__, "name": name})
+                break
+    return resolved

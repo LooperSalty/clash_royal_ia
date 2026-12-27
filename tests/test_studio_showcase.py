@@ -8,7 +8,6 @@ pytest.importorskip("PyQt6")
 from PyQt6.QtCore import QRect
 from PyQt6.QtWidgets import QApplication
 from scripts.studio.render import CANVAS, CAPTION_ZONE_H, Layout, Telemetry
-from scripts.studio.simfeed import SimFeed
 
 
 @pytest.fixture(scope="module")
@@ -38,22 +37,6 @@ def test_showcase_keeps_simulator_and_its_decoration_off_gameplay():
     assert abs(layout.sim.center().y()-layout.game.center().y()) <= 1
     for rect in (layout.game, layout.sim):
         assert abs(rect.height()/rect.width()-16/9) < .01
-
-
-def test_default_sim_runs_at_three_times_wall_clock(app, monkeypatch):
-    feed = SimFeed()
-    assert feed.ready, feed.error
-    try:
-        feed.watcher.timer.stop()
-        assert feed.speed == feed.watcher.args.speed == 3.0
-        feed.watcher.last = 100.0
-        feed.watcher.carry = 0
-        before = feed.watcher.match.elapsed_ms
-        monkeypatch.setattr("sim.watch.time.perf_counter", lambda: 100.1)
-        feed.watcher.tick()
-        assert 250 <= feed.watcher.match.elapsed_ms-before <= 300
-    finally:
-        feed.stop()
 
 
 def test_telemetry_has_source_dimensions_before_first_frame():

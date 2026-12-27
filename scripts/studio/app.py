@@ -935,11 +935,6 @@ class Studio(QWidget):
             return
         self.layout_name = name
         self.layout_spec = render.Layout.build(name, self.canvas_size)
-        if self.layout_spec.sim is not None and self.sim is None:
-            from .simfeed import SimFeed
-            self.sim = SimFeed(speed=self.args.sim_speed)
-            if not self.sim.ready:
-                print(f"simulator panel unavailable: {self.sim.error}", flush=True)
         print(f"layout {name}  feed {self.layout_spec.feed.height()}px", flush=True)
 
     def _toggle_presentation(self) -> None:

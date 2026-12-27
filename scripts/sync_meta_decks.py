@@ -82,17 +82,15 @@ def card_names() -> dict[str, str]:
     from sim.gamedata import to_snake_case
     from sim.deck_builder import playable_public_cards
     from sim.gamedata import load_gamedata
-    from sim.spells import load_spells
 
     cards = load_gamedata(11)
-    spells = load_spells(11)
-    playable = set(playable_public_cards(cards, spells))
+    playable = set(playable_public_cards())
     # The published catalogue is stale - it carries 120 cards and none of the
     # 2026 additions - so a name is also matched straight against the client
     # table. Ronin is in about a tenth of ladder decks and is absent from
     # RoyaleAPI's list entirely; resolving only through that list silently
     # drops it and eight others the simulator already implements.
-    known = set(cards) | set(spells)
+    known = set(cards) | playable
     rows = json.loads(CARDS.read_text(encoding="utf-8"))
     if isinstance(rows, dict):
         rows = rows.get("cards", [])

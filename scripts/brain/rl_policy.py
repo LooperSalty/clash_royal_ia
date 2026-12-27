@@ -41,7 +41,7 @@ if str(ROOT) not in sys.path:
 
 from sim.env import (ACTIONS, CARD_ACTIONS, DECK_26, GRID_H, GRID_W,
                      NUM_PLANES, NUM_SCALARS, NUM_SLOTS, SPELLS, TILES,
-                     _placeable)
+                     placeable)
 
 _CARDS: dict = {}
 # Detected unit names are not always the card key. A Skeletons card puts three
@@ -73,9 +73,8 @@ def _cards(deck=None):
     """
     key = tuple(deck or DECK_26)
     if key not in _CARDS:
-        from sim.gamedata import load_gamedata
+        from sim.gamedata import load_gamedata, resolve_deck
         from sim.meta_decks import deck_pool
-        from sim.runner import resolve_deck
         all_cards = load_gamedata(11)
         wanted = set(DECK_26) | set(key)
         try:
@@ -218,7 +217,7 @@ def mask_from_live(obs, deck=None) -> np.ndarray:
         # floats and 3999 against 4000 in integers must give the same answer.
         if round(float(obs.elixir) * 1000) < round(card_cost(card, deck) * 1000):
             continue
-        grid = _placeable(1, enemy_down, _lands_anywhere(card, deck))
+        grid = placeable(1, enemy_down, _lands_anywhere(card, deck))
         start = 1 + slot * TILES
         mask[start:start + TILES] = grid.reshape(-1)
     return mask

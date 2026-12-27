@@ -31,6 +31,8 @@ def test_opt_in_only(monkeypatch):
 def test_every_class_translates_to_a_known_name(monkeypatch):
     if not SUDHISH_WEIGHTS.exists() or not FRAME.exists():
         pytest.skip("sudhish weights or test frame not on disk")
+    if not pytest.importorskip("torch").cuda.is_available():
+        pytest.skip("the detector runs on the GPU")
     pytest.importorskip("ultralytics")
     from PIL import Image
     from ultralytics import YOLO

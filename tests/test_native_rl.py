@@ -23,70 +23,13 @@ for path in (str(ROOT), str(ROOT / "scripts"), str(ROOT / "vendor" / "ClashRoyal
         sys.path.insert(0, path)
 
 from brain.rl_policy import mask_from_live, observation_from_live  # noqa: E402
-from sim import arena as sim_arena                                 # noqa: E402
-from sim.env import TILES, ClashEnv, legal_mask, observe           # noqa: E402
+from sim.env import TILES                                         # noqa: E402
 
 STARTER = ["knight", "archer", "minions", "arrows", "fireball", "giant", "musketeer",
            "minipekka"]
 
 
-def played_out(seed: int = 5, steps: int = 240):
-    env = ClashEnv(seed=seed, opponent="meta", deck=STARTER)
-    env.reset(seed=seed)
-    rng = np.random.default_rng(seed)
-    for _ in range(steps):
-        legal = np.flatnonzero(legal_mask(env.match, env._cards, 1))
-        _obs, _r, term, trunc, _info = env.step(int(rng.choice(legal)))
-        if term or trunc:
-            break
-    return env
-
-
-def live_view_of(match):
-    allies, tracks = [], []
-    for entity in match.battle.entities.values():
-        if not entity.alive or entity.is_tower:
-            continue
-        x, y = sim_arena.to_tiles(entity.pos)
-        cell = SimpleNamespace(x=x, y=y)
-        if entity.side > 0:
-            allies.append((cell, entity.name))
-        else:
-            tracks.append(SimpleNamespace(cell=cell, name=entity.name))
-    player = match.players[1]
-    obs = SimpleNamespace(
-        allies=[cell for cell, _ in allies], tracks=tracks,
-        elixir=player.elixir / 1000.0, elapsed=match.elapsed_ms / 1000.0,
-        multiplier=2800.0 / max(1, match.regen_ms()),
-        ally_hp=match.tower_fractions(1), enemy_hp=match.tower_fractions(-1),
-        hand={card: slot for slot, card in enumerate(player.hand[:4])},
-        next_card=player.next_card)
-    return obs, allies
-
-
 # ------------------------------------------------ the bridge, any 8-card deck
-
-def test_starter_deck_observation_matches_the_simulator():
-    env = played_out()
-    obs, allies = live_view_of(env.match)
-    sim = observe(env.match, 1)
-    live = observation_from_live(obs, allies, deck=STARTER)
-    # Planes 2-3 are hit points: the simulator sees what is left, live vision
-    # only a card's full HP - the documented gap (tests/test_rl_policy.py).
-    for plane in (0, 1, 4, 5, 6, 7):
-        assert np.allclose(sim["planes"][plane], live["planes"][plane], atol=1e-3), plane
-    assert live["planes"][2].sum() > 0, "starter units must still get their HP"
-    assert np.allclose(sim["scalars"], live["scalars"], atol=1e-3)
-
-
-def test_starter_deck_mask_matches_the_simulator_spells_included():
-    for seed in (5, 11, 17):
-        env = played_out(seed=seed)
-        obs, _ = live_view_of(env.match)
-        sim = legal_mask(env.match, env._cards, 1)[:1 + 4 * TILES]
-        live = mask_from_live(obs, deck=STARTER)[:1 + 4 * TILES]
-        assert np.array_equal(sim, live), seed
-
 
 def test_arrows_reach_the_enemy_half_live():
     obs = SimpleNamespace(elixir=10, hand={"arrows": 0}, enemy_hp={"left": 1, "right": 1})
@@ -231,16 +174,6 @@ def test_an_action_becomes_a_hand_slot_and_a_buildabot_tile():
     action = 1 + 2 * TILES + 20 * 18 + 3                    # slot 2 (giant), grid (3, 20)
     plan = native_rl.plan_from_action(action, state, confidence=0.8)
     assert (plan.card, plan.slot, plan.tile) == ("giant", 2, (3, 11))
-
-
-def test_the_simulator_refills_the_hand_at_the_end():
-    """The convention the live hand order has to reproduce: in the simulator a
-    played card leaves its slot and the next card joins on the right."""
-    from sim.match import PlayerState
-    player = PlayerState(side=1, deck=STARTER, queue=list(STARTER))
-    player.draw()
-    player.play(player.hand[1])
-    assert player.hand == ["knight", "minions", "arrows", "fireball"]
 
 
 def test_the_hand_keeps_the_simulator_order_when_the_game_refills_in_place():
