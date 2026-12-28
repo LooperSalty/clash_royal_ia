@@ -47,6 +47,7 @@ de niveau 4 à 7, au tout début de son entraînement. Il en gagne environ la mo
 | **Décider** | Everlight (FirstLight), Apex (CR-Kata), des modèles entraînés ici, ou des règles écrites | `scripts/*_strategy.py` |
 | **Jouer** | Des touches envoyées à l'émulateur MuMu, chacune vérifiée avant | `scripts/mumu_buildabot_native.py` |
 | **S'entraîner** | Un PPO maison dans des combats du moteur RoyaleSim, beaucoup à la fois | `rust/sim`, `sim/` |
+| **Se spécialiser** | Une copie d'Everlight pour le Hog 2.6 apprend de parties humaines, puis en jouant contre elle-même | `arena/everlight26/` |
 | **Comparer** | De fortes IA entre elles, ou contre toi, sans émulateur | `arena/` |
 
 ## Mesures
@@ -54,10 +55,11 @@ de niveau 4 à 7, au tout début de son entraînement. Il en gagne environ la mo
 | | |
 |---|---|
 | Boucle de vision en direct | 46 ms par image, 22 images par seconde, un cœur de processeur (RTX 4070 SUPER ; sans la capture ni les touches) |
-| Unités trouvées et bien nommées sur nos images vérifiées | 81 à 91 % selon l'arène |
-| Unités bien nommées sous leur horloge de déploiement | 91 % sur les images de validation, 17 des 53 cas réels les plus durs |
+| Unités trouvées et bien nommées sur nos images vérifiées | 80 à 92 % selon l'arène |
+| Unités bien nommées sous leur horloge de déploiement | 89 % sur les images de validation, 20 des 53 cas réels les plus durs |
 | Combats d'entraînement | 18 300 décisions au hasard par seconde sur 8 fils, contre 565 pour un processus du premier simulateur, en Python |
-| Bilan réel avec Everlight et le deck Hog 2.6 | 3 victoires, 2 défaites : bien trop peu pour juger sa force |
+| Bilan réel avec Everlight et le deck Hog 2.6 | 4 victoires, 2 défaites en classé, et une nette défaite contre un bon humain à niveaux égaux : bien trop peu pour juger sa force |
+| Notre copie Hog 2.6 contre Everlight, en simulation | 55 % ± 3 avec le même deck (300 parties) ; 35 % contre 28 % pour Everlight face aux decks les plus joués (320 parties chacune) |
 
 ## Installation
 
@@ -91,6 +93,20 @@ Entraîner un modèle, puis le faire jouer :
 .\scripts\climb.ps1 -Strategy ia -Deck hog26 -Checkpoint tmp\rl\hog_1_best.pt -Matches 1
 ```
 
+Faire une copie d'Everlight pour le Hog 2.6 (il faut son modèle dans `vendor/`) :
+
+```powershell
+python tools\il_replay_download.py                             # 252 000 parties enregistrées, 825 Mo
+python -m arena.everlight26.find_games                         # les 14 305 qui jouent ce deck
+python -m arena.everlight26.imitate --name ev26                # apprendre leurs coups, environ 2 h
+python -m arena.everlight26.blend tmp\rl\ev26\best.pt         # en prendre 15 %, le reste demeure Everlight
+python -m arena.everlight26.selfplay --name sp26 --hours 9     # puis jouer contre elle-même ; s'arrête et reprend
+python -m arena.everlight26.duel everlight tmp\rl\ev26\blend_15.pt --decks top --games 320
+```
+
+Toujours juger avec la dernière ligne : l'imitation seule devinait mieux les humains (65 % de leurs
+cartes, contre 59 %) et ne gagnait que 6,5 % de ses duels.
+
 Filmer un modèle dans le simulateur, ou la vision sur une partie enregistrée avec `climb.ps1 -Record` :
 
 ```powershell
@@ -103,9 +119,12 @@ Les tests se lancent avec `python -m pytest`.
 ## Limites
 
 - Une unité peut être mal nommée jusqu'à une seconde après sa pose, tant que l'horloge la cache.
+- Une apparence que le détecteur n'a jamais vue (un héros, un skin) est mal nommée tant qu'on ne la
+  lui montre pas : `scripts/build_friendly_dataset.py` le fait à partir d'une partie enregistrée.
 - L'élixir adverse n'est qu'une estimation grossière.
 - Les capacités des champions et des héros ne sont utilisées ni en jeu ni à l'entraînement.
-- Aucun modèle entraîné ici n'a encore battu les IA publiées. C'est Everlight qui joue.
+- La copie Hog 2.6 bat Everlight de peu, et seulement en simulation : c'est encore Everlight qui joue
+  en vrai. L'étape où elle joue contre elle-même n'est pas encore allée au bout.
 
 ## Crédits et licence
 

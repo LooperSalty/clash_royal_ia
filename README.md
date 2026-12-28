@@ -46,6 +46,7 @@ level 4 to 7, in a training it had only started. It wins about half of these.
 | **Decides** | Everlight (FirstLight), Apex (CR-Kata), policies trained here, or written rules | `scripts/*_strategy.py` |
 | **Plays** | Taps sent to the MuMu emulator, each checked first | `scripts/mumu_buildabot_native.py` |
 | **Trains** | Self-made PPO in battles run by the RoyaleSim engine, many at once | `rust/sim`, `sim/` |
+| **Specialises** | A Hog 2.6 copy of Everlight learns from human games, then by playing itself | `arena/everlight26/` |
 | **Compares** | Strong AIs against each other, or against you, with no emulator | `arena/` |
 
 ## Measured
@@ -53,10 +54,11 @@ level 4 to 7, in a training it had only started. It wins about half of these.
 | | |
 |---|---|
 | Live vision loop | 46 ms a frame, 22 frames a second, one CPU core (RTX 4070 SUPER; capture and taps not included) |
-| Units found and named right on our checked frames | 81 to 91% depending on the arena |
-| Units named right under their deploy clock | 91% on validation images, 17 of the 53 hardest real cases |
+| Units found and named right on our checked frames | 80 to 92% depending on the arena |
+| Units named right under their deploy clock | 89% on validation images, 20 of the 53 hardest real cases |
 | Training battles | 18,300 random decisions a second on 8 threads, against 565 for one process of the first, Python simulator |
-| Live record with Everlight and Hog 2.6 | 3 wins, 2 losses: far too few to say how strong it is |
+| Live record with Everlight and Hog 2.6 | 4 wins, 2 losses on the ladder, and a clear loss to a good human at equal levels: far too few to say how strong it is |
+| Our Hog 2.6 copy against Everlight, simulated | 55% +/- 3 with the same deck (300 games); 35% against 28% for Everlight on the most played decks (320 games each) |
 
 ## Set up
 
@@ -90,6 +92,20 @@ Train a policy, then play it:
 .\scripts\climb.ps1 -Strategy ia -Deck hog26 -Checkpoint tmp\rl\hog_1_best.pt -Matches 1
 ```
 
+Make a Hog 2.6 copy of Everlight (needs its checkpoint in `vendor/`):
+
+```powershell
+python tools\il_replay_download.py                             # 252,000 recorded games, 825 MB
+python -m arena.everlight26.find_games                         # the 14,305 that play this deck
+python -m arena.everlight26.imitate --name ev26                # learn their moves, about 2 h
+python -m arena.everlight26.blend tmp\rl\ev26\best.pt         # 15% of it, the rest stays Everlight
+python -m arena.everlight26.selfplay --name sp26 --hours 9     # then play itself; stops and resumes
+python -m arena.everlight26.duel everlight tmp\rl\ev26\blend_15.pt --decks top --games 320
+```
+
+Always judge with the last line: imitation alone foresaw humans better (65% of their cards, against
+59%) and won 6.5% of its duels.
+
 Film a policy in the simulator, or the vision on a match recorded with `climb.ps1 -Record`:
 
 ```powershell
@@ -102,9 +118,12 @@ Run the tests with `python -m pytest`.
 ## Limits
 
 - A unit can be misnamed for up to a second after it lands, while its deploy clock hides it.
+- Looks the detector never saw (a hero, a skin) are misnamed until it is shown them:
+  `scripts/build_friendly_dataset.py` does it from one recorded match.
 - The enemy's elixir is only a rough guess.
 - Champions' and heroes' abilities are not used, neither live nor in training.
-- No policy trained here has beaten the published AIs yet. Everlight is the one that plays.
+- The Hog 2.6 copy beats Everlight by little, and only in simulation so far: Everlight still
+  plays live. The self-play stage has not run its full length yet.
 
 ## Credits
 
@@ -114,6 +133,8 @@ This project started from **[Hasty-CR](https://github.com/hastylmao/Hasty-CR)** 
 |---|---|---|
 | [RoyaleSim](https://github.com/RoyaleGym/RoyaleSim) | The Rust battle engine under the training | MIT |
 | [FirstLight_CR](https://github.com/Jaasssoooonnnnn/FirstLight_CR) | The Everlight and Hog 2.6 models that play live | Apache-2.0 |
+| [IL_Replay](https://huggingface.co/datasets/VanguardX101/IL_Replay) | The recorded human games | none stated |
+| [RoyaleImitate](https://github.com/RoyaleGym/RoyaleImitate) | The table of card names in `data/replay_cards.json` | MIT |
 | [CR-Kata-v2](https://github.com/chen-006/CR-Kata-v2) | The Apex-18M model and its engine | MIT |
 | [RoyaleFish](https://github.com/fabiospalla9-tech/RoyaleFish) | Another opponent and strategy | Apache-2.0 |
 | [ClashRoyaleBuildABot](https://github.com/Pbatch/ClashRoyaleBuildABot) | Reading the hand, elixir and towers | MIT |
