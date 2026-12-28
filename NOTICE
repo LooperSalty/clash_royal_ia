@@ -9,7 +9,8 @@ it stay under that license: LICENSES/Hasty-CR-MIT.txt.
 
 The projects it works with are credited in README.md. None of their code is
 copied here except as said above; each is installed from its own source, under
-its own license.
+its own license. data/replay_cards.json is a table of card names from RoyaleImitate
+(https://github.com/RoyaleGym/RoyaleImitate), MIT License.
 
 Clash Royale is a trademark of Supercell. This project is not affiliated with,
 endorsed or sponsored by Supercell. The few game pictures and videos in
