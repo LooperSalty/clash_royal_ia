@@ -21,10 +21,10 @@ from __future__ import annotations
 import math
 from typing import Optional
 
-from enemy_deploys import EnemyDeploys
+from enemy_deploys import GROUP_SECONDS, EnemyDeploys
 from enemy_elixir import EnemyElixir
 from hp_estimate import HpEstimator
-from unit_tracker import DEPLOY_ANYWHERE, Detection, UnitTracker
+from unit_tracker import DEPLOY_ANYWHERE, STRUCTURES, Detection, UnitTracker
 
 TOWER_TROOPS = frozenset({"dagger_duchess_tower"})
 # An enemy is shown to the strategies once its track has lasted this many
@@ -44,6 +44,13 @@ SURE_CONF = 0.5
 # enemies of our old arena, none of the 5 below it was right (2026-12-27: purple
 # splashes read archer).
 NO_PLATE_CONF = 0.5
+# A troop without a plate that stays on one spot this long is scenery (live
+# 2026-12-27: a snow pile was an Ice Spirit in 82% of the decisions, at 0.93).
+# shortcut: diamond plates of evolutions are not read, so one shooting from one
+# spot that long is hidden too; read them in brain/plates.py if it happens.
+SCENERY_SECONDS = 10.0
+SCENERY_TILES = 0.25
+SCENERY_GAP = 2.0                # seconds unseen after which the spot starts anew
 # A troop first seen deeper in our half than this was re-acquired after a
 # missed detection, not deployed - deploys land in their half or at the bridge.
 ENEMY_SPAWN_MIN_Y = 12.0
@@ -52,7 +59,8 @@ OWN_SPELL_SECONDS = 3.0          # a spell box this soon after we cast it is our
 # of those was brought by it, not deployed; near anything else it was played.
 # "elixir_golem" covers both the whole golem and its halves (one class).
 SPAWNERS = {
-    "skeleton": frozenset({"witch", "tombstone", "giant_skeleton", "skeleton_king"}),
+    # An evolved Skeleton makes one more each time it hits.
+    "skeleton": frozenset({"witch", "tombstone", "giant_skeleton", "skeleton_king", "skeleton"}),
     "bat": frozenset({"night_witch"}),
     "golemite": frozenset({"golem"}),
     "lava_pup": frozenset({"lava_hound"}),
@@ -112,6 +120,7 @@ class Perception:
         self.own_spells: dict[str, float] = {}
         self.enemy_spells: dict[str, float] = {}   # spawned unit -> when its spell landed
         self.enemy_plays: list[tuple] = []         # (name, tile) seen deployed in the last frame
+        self._still: list[list] = []               # [x, y, first seen, last seen] of plate-less enemies
         self.vision_failures = 0
         self._units: Optional[dict] = None
 
@@ -122,6 +131,7 @@ class Perception:
         self.deploys.reset()
         self.own_spells.clear()
         self.enemy_spells.clear()
+        self._still.clear()
 
     def played(self, card: str, now: float, tile: Optional[tuple] = None) -> None:
         self.tracker.played(card, now, tile)
@@ -143,6 +153,8 @@ class Perception:
                 continue
             if not ours and track.plated is False and track.best < NO_PLATE_CONF:
                 continue
+            if not ours and self._is_scenery(track, now):
+                continue
             detection = self._unit_detection(track, state,
                                              hp_left=track.life if track.life is not None
                                              else 1.0 if ours else self.hp.left(track))
@@ -162,6 +174,21 @@ class Perception:
                 self.enemy_plays.append((deploy.card, deploy.tile))
         self.enemy.value_at(now)
 
+    def _is_scenery(self, track, now: float) -> bool:
+        """`track`, an enemy, never moved nor showed a plate: a part of the arena."""
+        if track.plated is not False or track.name in STRUCTURES:
+            return False
+        spot = next((s for s in self._still
+                     if math.hypot(s[0] - track.x, s[1] - track.y) <= SCENERY_TILES), None)
+        if spot is None:
+            self._still.append([track.x, track.y, now, now])
+            return False
+        known = spot[3] - spot[2] >= SCENERY_SECONDS
+        if not known and now - spot[3] > SCENERY_GAP:
+            spot[2] = now
+        spot[3] = now
+        return known or now - spot[2] >= SCENERY_SECONDS
+
     def _deployable(self, track, tracks, now: float) -> bool:
         return (track.first_y >= ENEMY_SPAWN_MIN_Y and track.name not in TOWER_TROOPS
                 and not self._spawned_by_another(track, tracks, now))
@@ -174,7 +201,7 @@ class Perception:
             return False
         # Recently lost tracks count too: a Golem's golemites appear as it dies.
         return any(other.side == "enemy" and other.name in spawners and other is not track
-                   and other.first_seen < now
+                   and other.first_seen < (now if other.name != track.name else track.first_seen - GROUP_SECONDS)
                    and math.hypot(other.x - track.x, other.y - track.y) <= SPAWNER_RADIUS
                    for other in list(tracks) + list(self.tracker.lost))
 

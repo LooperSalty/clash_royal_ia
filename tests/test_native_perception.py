@@ -346,3 +346,48 @@ def test_a_unit_guessed_under_a_plate_has_to_last():
     from brain.vision import PLATE_CONF
     assert shown(plate=True, conf=PLATE_CONF, frames=1) == []
     assert shown(plate=True, conf=PLATE_CONF, frames=ENEMY_MIN_HITS) == ["valkyrie"]
+
+
+def test_an_enemy_that_never_moves_nor_wears_a_plate_is_scenery():
+    """A snow pile was an enemy Ice Spirit in 82% of a match's decisions (live 2026-12-27)."""
+    p, vision = perception()
+    state = battle_state()
+    pile = seen("ice_spirit", 9.6, 22.1, side=1, conf=0.93)
+    pile.plate = False
+    watch(p, vision, state, ([], [pile], []), 1.0, frames=10)
+    assert [d.unit.name for d in state.enemies] == ["ice_spirit"]       # it could still be one
+    watch(p, vision, state, ([], [pile], []), 4.0, frames=30)
+    assert state.enemies == []
+    # Read again under another name, the spot stays scenery...
+    pile.name = "minion"
+    watch(p, vision, state, ([], [pile], []), 60.0)
+    assert state.enemies == []
+    # ...but an enemy with its plate walking over it is one.
+    walker = seen("knight", 9.6, 22.1, side=1)
+    walker.plate = True
+    watch(p, vision, state, ([], [walker], []), 70.0)
+    assert [d.unit.name for d in state.enemies] == ["knight"]
+
+
+def test_a_still_enemy_with_a_plate_or_a_building_is_no_scenery():
+    p, vision = perception()
+    state = battle_state()
+    shooter, tower = seen("wizard", 4, 20, side=1), seen("cannon", 9, 20, side=1)
+    shooter.plate, tower.plate = True, False
+    watch(p, vision, state, ([], [shooter, tower], []), 1.0, frames=60)
+    assert {d.unit.name for d in state.enemies} == {"wizard", "cannon"}
+
+
+def test_evolved_skeletons_multiplying_are_not_new_cards():
+    """The evolution makes one more skeleton each time one hits: only the first three were paid."""
+    p, vision = perception()
+    state = battle_state()
+    pack = [seen("skeleton", x, 18, side=1) for x in (3.0, 4.0, 5.0)]
+    watch(p, vision, state, ([], pack, []), 1.0, frames=36)          # long enough to play the card again
+    more = pack + [seen("skeleton", 3.5, 19, side=1), seen("skeleton", 4.5, 19, side=1)]
+    vision.frames = [([], more, [])] * 4
+    billed = []
+    for i in range(4):
+        p.perceive(state, None, 11.8 + 0.3 * i)
+        billed += p.enemy_plays
+    assert billed == []

@@ -1,0 +1,12434 @@
+{
+"match": "match_20261227_162532",
+"test_from": "0133_81.jpg",
+"readings": [
+{
+"frame": "0000_73.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0003_23.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0003_23.jpg",
+"box": [
+517,
+362,
+614,
+400
+],
+"name": null,
+"enemy": false,
+"read": "bat",
+"conf": 0.13
+},
+{
+"frame": "0004_25.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0004_25.jpg",
+"box": [
+117,
+661,
+203,
+746
+],
+"name": "hog-rider",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0005_31.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0005_31.jpg",
+"box": [
+132,
+692,
+242,
+803
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.79
+},
+{
+"frame": "0005_31.jpg",
+"box": [
+164,
+693,
+239,
+801
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.17
+},
+{
+"frame": "0006_34.jpg",
+"box": [
+147,
+837,
+251,
+952
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.97
+},
+{
+"frame": "0006_34.jpg",
+"box": [
+450,
+966,
+563,
+1086
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0007_36.jpg",
+"box": [
+177,
+927,
+274,
+1025
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.98
+},
+{
+"frame": "0007_36.jpg",
+"box": [
+454,
+954,
+569,
+1087
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.91
+},
+{
+"frame": "0007_36.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0008_45.jpg",
+"box": [
+451,
+962,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0008_45.jpg",
+"box": [
+193,
+1022,
+277,
+1110
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.6
+},
+{
+"frame": "0008_45.jpg",
+"box": [
+156,
+1065,
+214,
+1144
+],
+"name": null,
+"enemy": false,
+"read": "archer",
+"conf": 0.17
+},
+{
+"frame": "0009_50.jpg",
+"box": [
+457,
+961,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0009_50.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0009_50.jpg",
+"box": [
+200,
+1009,
+280,
+1087
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.48
+},
+{
+"frame": "0009_50.jpg",
+"box": [
+157,
+1085,
+210,
+1143
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.25
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+458,
+961,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+174,
+1048,
+210,
+1091
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.55
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+209,
+1011,
+287,
+1102
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.53
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+155,
+1077,
+198,
+1126
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.52
+},
+{
+"frame": "0010_50.jpg",
+"box": [
+174,
+1049,
+229,
+1114
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.26
+},
+{
+"frame": "0011_55.jpg",
+"box": [
+457,
+962,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0011_55.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0011_55.jpg",
+"box": [
+210,
+1011,
+287,
+1091
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.71
+},
+{
+"frame": "0011_55.jpg",
+"box": [
+178,
+1039,
+223,
+1093
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.68
+},
+{
+"frame": "0011_55.jpg",
+"box": [
+160,
+1074,
+214,
+1142
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.15
+},
+{
+"frame": "0012_59.jpg",
+"box": [
+457,
+962,
+570,
+1084
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0012_59.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0012_59.jpg",
+"box": [
+184,
+1018,
+240,
+1077
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.79
+},
+{
+"frame": "0012_59.jpg",
+"box": [
+178,
+1074,
+217,
+1134
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.41
+},
+{
+"frame": "0013_59.jpg",
+"box": [
+455,
+963,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0013_59.jpg",
+"box": [
+199,
+941,
+252,
+999
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.9
+},
+{
+"frame": "0013_59.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0013_59.jpg",
+"box": [
+247,
+1010,
+307,
+1075
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0013_59.jpg",
+"box": [
+199,
+1009,
+255,
+1067
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.72
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+455,
+963,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+571,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+202,
+936,
+256,
+991
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.83
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+216,
+865,
+271,
+934
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.83
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+251,
+937,
+304,
+993
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.82
+},
+{
+"frame": "0014_59.jpg",
+"box": [
+248,
+984,
+276,
+1033
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.17
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+456,
+963,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+216,
+796,
+272,
+851
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.92
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+249,
+869,
+303,
+932
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+202,
+861,
+253,
+918
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.81
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+457,
+451,
+507,
+508
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.63
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+568,
+495,
+615,
+541
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.25
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+475,
+516,
+519,
+563
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.21
+},
+{
+"frame": "0015_59.jpg",
+"box": [
+518,
+454,
+561,
+503
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.18
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+456,
+963,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+435,
+476,
+473,
+522
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+201,
+787,
+253,
+841
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.87
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+542,
+483,
+585,
+530
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+248,
+792,
+303,
+853
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+215,
+720,
+274,
+784
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.78
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+460,
+508,
+498,
+561
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.56
+},
+{
+"frame": "0016_59.jpg",
+"box": [
+487,
+470,
+542,
+523
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.16
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+455,
+963,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+571,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+404,
+564,
+447,
+613
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.9
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+370,
+527,
+408,
+569
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+608,
+537,
+644,
+581
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+264,
+663,
+321,
+719
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.85
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+246,
+718,
+309,
+782
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.85
+},
+{
+"frame": "0017_59.jpg",
+"box": [
+205,
+713,
+263,
+768
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.83
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+455,
+963,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+359,
+623,
+407,
+673
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.93
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+303,
+581,
+353,
+626
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.92
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+673,
+590,
+710,
+636
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.91
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+571,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0018_61.jpg",
+"box": [
+308,
+675,
+349,
+728
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.82
+},
+{
+"frame": "0019_62.jpg",
+"box": [
+456,
+963,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0019_62.jpg",
+"box": [
+737,
+645,
+774,
+689
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.92
+},
+{
+"frame": "0019_62.jpg",
+"box": [
+285,
+648,
+339,
+697
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0019_62.jpg",
+"box": [
+570,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0019_62.jpg",
+"box": [
+891,
+800,
+969,
+906
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.2
+},
+{
+"frame": "0020_66.jpg",
+"box": [
+456,
+963,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0020_66.jpg",
+"box": [
+269,
+726,
+318,
+772
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.94
+},
+{
+"frame": "0020_66.jpg",
+"box": [
+748,
+716,
+802,
+764
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.91
+},
+{
+"frame": "0020_66.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0020_66.jpg",
+"box": [
+893,
+770,
+990,
+878
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.43
+},
+{
+"frame": "0021_73.jpg",
+"box": [
+456,
+963,
+570,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0021_73.jpg",
+"box": [
+791,
+780,
+837,
+828
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.93
+},
+{
+"frame": "0021_73.jpg",
+"box": [
+254,
+803,
+303,
+849
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.91
+},
+{
+"frame": "0021_73.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0021_73.jpg",
+"box": [
+866,
+699,
+973,
+832
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.83
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+453,
+953,
+570,
+1084
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+803,
+621,
+902,
+758
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.92
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+283,
+867,
+328,
+915
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.91
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+804,
+775,
+863,
+830
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.9
+},
+{
+"frame": "0022_75.jpg",
+"box": [
+315,
+269,
+383,
+352
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "royal-ghost",
+"conf": 0.14
+},
+{
+"frame": "0023_83.jpg",
+"box": [
+453,
+953,
+571,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0023_83.jpg",
+"box": [
+690,
+600,
+797,
+706
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.76
+},
+{
+"frame": "0023_83.jpg",
+"box": [
+506,
+498,
+623,
+596
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.56
+},
+{
+"frame": "0023_83.jpg",
+"box": [
+329,
+362,
+393,
+437
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "ice-spirit",
+"conf": 0.18
+},
+{
+"frame": "0024_83.jpg",
+"box": [
+453,
+953,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0024_83.jpg",
+"box": [
+507,
+501,
+612,
+625
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0024_83.jpg",
+"box": [
+282,
+451,
+344,
+514
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "ice-spirit",
+"conf": 0.32
+},
+{
+"frame": "0025_83.jpg",
+"box": [
+453,
+953,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0025_83.jpg",
+"box": [
+506,
+501,
+614,
+626
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0025_83.jpg",
+"box": [
+598,
+537,
+709,
+642
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "bowler",
+"conf": 0.15
+},
+{
+"frame": "0025_83.jpg",
+"box": [
+262,
+551,
+334,
+630
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "minion",
+"conf": 0.13
+},
+{
+"frame": "0026_89.jpg",
+"box": [
+453,
+953,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0026_89.jpg",
+"box": [
+506,
+504,
+617,
+626
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0026_89.jpg",
+"box": [
+259,
+652,
+345,
+737
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0027_89.jpg",
+"box": [
+453,
+953,
+570,
+1084
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0027_89.jpg",
+"box": [
+506,
+506,
+612,
+626
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0027_89.jpg",
+"box": [
+245,
+744,
+314,
+808
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "ice-spirit",
+"conf": 0.55
+},
+{
+"frame": "0027_89.jpg",
+"box": [
+600,
+534,
+708,
+640
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.33
+},
+{
+"frame": "0028_91.jpg",
+"box": [
+452,
+953,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0028_91.jpg",
+"box": [
+616,
+504,
+730,
+638
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.15
+},
+{
+"frame": "0028_91.jpg",
+"box": [
+281,
+833,
+366,
+918
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0029_91.jpg",
+"box": [
+456,
+953,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0029_91.jpg",
+"box": [
+570,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.57
+},
+{
+"frame": "0030_97.jpg",
+"box": [
+454,
+953,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0030_97.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.75
+},
+{
+"frame": "0031_97.jpg",
+"box": [
+453,
+953,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0031_97.jpg",
+"box": [
+508,
+1337,
+629,
+1451
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0031_97.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.84
+},
+{
+"frame": "0033_00.jpg",
+"box": [
+453,
+953,
+570,
+1085
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0033_00.jpg",
+"box": [
+527,
+1353,
+630,
+1453
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0033_00.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0034_06.jpg",
+"box": [
+453,
+953,
+570,
+1084
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0034_06.jpg",
+"box": [
+547,
+1312,
+673,
+1436
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0034_06.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0035_06.jpg",
+"box": [
+453,
+953,
+570,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0035_06.jpg",
+"box": [
+574,
+1283,
+701,
+1404
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0035_06.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0036_08.jpg",
+"box": [
+453,
+953,
+570,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0036_08.jpg",
+"box": [
+619,
+1262,
+723,
+1394
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0036_08.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0037_39.jpg",
+"box": [
+453,
+953,
+570,
+1085
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0037_39.jpg",
+"box": [
+655,
+1223,
+762,
+1314
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0037_39.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.14
+},
+{
+"frame": "0038_39.jpg",
+"box": [
+453,
+953,
+570,
+1085
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0038_39.jpg",
+"box": [
+669,
+1187,
+800,
+1297
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0038_39.jpg",
+"box": [
+571,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0038_39.jpg",
+"box": [
+309,
+231,
+396,
+316
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0039_42.jpg",
+"box": [
+679,
+1151,
+781,
+1291
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.9
+},
+{
+"frame": "0039_42.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0039_42.jpg",
+"box": [
+532,
+1376,
+603,
+1446
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.29
+},
+{
+"frame": "0039_42.jpg",
+"box": [
+117,
+661,
+202,
+746
+],
+"name": "hog-rider",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0040_83.jpg",
+"box": [
+451,
+966,
+562,
+1084
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.91
+},
+{
+"frame": "0040_83.jpg",
+"box": [
+657,
+1278,
+722,
+1331
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0040_83.jpg",
+"box": [
+131,
+692,
+242,
+803
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.72
+},
+{
+"frame": "0040_83.jpg",
+"box": [
+676,
+1100,
+775,
+1215
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.65
+},
+{
+"frame": "0040_83.jpg",
+"box": [
+299,
+346,
+387,
+431
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0041_84.jpg",
+"box": [
+157,
+824,
+256,
+937
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.98
+},
+{
+"frame": "0041_84.jpg",
+"box": [
+689,
+1060,
+794,
+1170
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0041_84.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0041_84.jpg",
+"box": [
+709,
+1192,
+776,
+1254
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "minion",
+"conf": 0.38
+},
+{
+"frame": "0041_84.jpg",
+"box": [
+284,
+385,
+355,
+501
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.13
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+701,
+1021,
+833,
+1134
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+697,
+1102,
+771,
+1164
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.79
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+458,
+956,
+569,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.65
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+361,
+1080,
+413,
+1144
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.61
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+270,
+887,
+363,
+975
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.48
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+698,
+1227,
+766,
+1272
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.13
+},
+{
+"frame": "0042_84.jpg",
+"box": [
+266,
+436,
+353,
+521
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+458,
+970,
+571,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+379,
+924,
+468,
+1053
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.95
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+709,
+979,
+839,
+1102
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+570,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+314,
+956,
+377,
+1031
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.38
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+342,
+1079,
+413,
+1141
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.35
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+698,
+1227,
+766,
+1272
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.15
+},
+{
+"frame": "0043_88.jpg",
+"box": [
+263,
+485,
+350,
+570
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+715,
+933,
+843,
+1037
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+456,
+969,
+571,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+349,
+1030,
+398,
+1086
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.93
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+316,
+1071,
+369,
+1130
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+366,
+1064,
+426,
+1129
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+379,
+922,
+465,
+1055
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.51
+},
+{
+"frame": "0044_94.jpg",
+"box": [
+269,
+544,
+337,
+660
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.13
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.93
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+719,
+889,
+846,
+1009
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+460,
+969,
+571,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+385,
+1037,
+443,
+1094
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+354,
+1006,
+399,
+1065
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.82
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+427,
+1017,
+479,
+1076
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.81
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+747,
+1060,
+805,
+1090
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.3
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+266,
+589,
+336,
+687
+],
+"name": "musketeer",
+"enemy": false,
+"read": "royal-recruit",
+"conf": 0.17
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+754,
+963,
+820,
+1013
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.16
+},
+{
+"frame": "0045_94.jpg",
+"box": [
+355,
+921,
+442,
+1006
+],
+"name": "hog-rider",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+719,
+837,
+846,
+958
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+458,
+968,
+571,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.89
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+341,
+1004,
+403,
+1065
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.81
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+434,
+1015,
+491,
+1075
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.8
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+393,
+1019,
+431,
+1082
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.76
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+255,
+642,
+337,
+753
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.28
+},
+{
+"frame": "0046_98.jpg",
+"box": [
+747,
+1060,
+806,
+1091
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.14
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+457,
+962,
+571,
+1082
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+720,
+790,
+848,
+891
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+730,
+868,
+829,
+952
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.89
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+317,
+975,
+370,
+1026
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+365,
+974,
+416,
+1030
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+280,
+945,
+330,
+1001
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.87
+},
+{
+"frame": "0047_98.jpg",
+"box": [
+252,
+653,
+339,
+738
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+456,
+962,
+571,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+737,
+742,
+863,
+854
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.9
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+570,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+255,
+896,
+317,
+960
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+308,
+908,
+358,
+968
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+740,
+925,
+817,
+951
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.71
+},
+{
+"frame": "0049_05.jpg",
+"box": [
+252,
+653,
+339,
+738
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0050_09.jpg",
+"box": [
+742,
+690,
+872,
+811
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0050_09.jpg",
+"box": [
+740,
+924,
+817,
+951
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.47
+},
+{
+"frame": "0050_09.jpg",
+"box": [
+580,
+426,
+665,
+511
+],
+"name": "ice-golem",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0050_09.jpg",
+"box": [
+252,
+653,
+339,
+738
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0051_50.jpg",
+"box": [
+740,
+631,
+868,
+732
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0051_50.jpg",
+"box": [
+489,
+1063,
+543,
+1164
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0051_50.jpg",
+"box": [
+604,
+458,
+704,
+580
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.85
+},
+{
+"frame": "0051_50.jpg",
+"box": [
+774,
+713,
+830,
+767
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.48
+},
+{
+"frame": "0051_50.jpg",
+"box": [
+243,
+722,
+321,
+820
+],
+"name": "musketeer",
+"enemy": false,
+"read": "prince",
+"conf": 0.14
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+637,
+483,
+740,
+592
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+742,
+583,
+873,
+700
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+488,
+1065,
+543,
+1170
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.82
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+829,
+496,
+872,
+541
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.67
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+832,
+497,
+895,
+548
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.21
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+237,
+774,
+307,
+879
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.18
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+778,
+652,
+838,
+705
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.14
+},
+{
+"frame": "0052_52.jpg",
+"box": [
+761,
+497,
+846,
+582
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0053_52.jpg",
+"box": [
+484,
+1077,
+540,
+1162
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0053_52.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.85
+},
+{
+"frame": "0053_52.jpg",
+"box": [
+672,
+511,
+766,
+606
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.43
+},
+{
+"frame": "0053_52.jpg",
+"box": [
+764,
+549,
+878,
+655
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "knight",
+"conf": 0.17
+},
+{
+"frame": "0053_52.jpg",
+"box": [
+205,
+789,
+293,
+874
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+761,
+501,
+875,
+613
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+431,
+1052,
+499,
+1143
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+667,
+508,
+778,
+616
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+570,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+720,
+508,
+779,
+586
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "minion",
+"conf": 0.15
+},
+{
+"frame": "0054_61.jpg",
+"box": [
+205,
+789,
+293,
+874
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0055_61.jpg",
+"box": [
+687,
+535,
+816,
+636
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0055_61.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0055_61.jpg",
+"box": [
+426,
+1054,
+505,
+1145
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.79
+},
+{
+"frame": "0055_61.jpg",
+"box": [
+745,
+460,
+875,
+575
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "goblin-giant",
+"conf": 0.32
+},
+{
+"frame": "0055_61.jpg",
+"box": [
+205,
+789,
+294,
+874
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0056_66.jpg",
+"box": [
+753,
+444,
+870,
+537
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0056_66.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0056_66.jpg",
+"box": [
+709,
+574,
+835,
+670
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.87
+},
+{
+"frame": "0056_66.jpg",
+"box": [
+395,
+1030,
+481,
+1119
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.84
+},
+{
+"frame": "0057_70.jpg",
+"box": [
+347,
+1011,
+432,
+1096
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.96
+},
+{
+"frame": "0057_70.jpg",
+"box": [
+754,
+442,
+868,
+538
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0057_70.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0057_70.jpg",
+"box": [
+728,
+616,
+859,
+738
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.77
+},
+{
+"frame": "0057_70.jpg",
+"box": [
+736,
+643,
+822,
+739
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.13
+},
+{
+"frame": "0058_75.jpg",
+"box": [
+750,
+438,
+872,
+540
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0058_75.jpg",
+"box": [
+301,
+964,
+387,
+1051
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0058_75.jpg",
+"box": [
+736,
+651,
+866,
+748
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.88
+},
+{
+"frame": "0058_75.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0059_77.jpg",
+"box": [
+287,
+909,
+353,
+1016
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0059_77.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0059_77.jpg",
+"box": [
+742,
+693,
+871,
+774
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.78
+},
+{
+"frame": "0059_77.jpg",
+"box": [
+373,
+277,
+439,
+352
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.59
+},
+{
+"frame": "0060_81.jpg",
+"box": [
+249,
+786,
+375,
+888
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.89
+},
+{
+"frame": "0060_81.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0060_81.jpg",
+"box": [
+745,
+738,
+874,
+833
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.77
+},
+{
+"frame": "0060_81.jpg",
+"box": [
+277,
+893,
+332,
+970
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.26
+},
+{
+"frame": "0060_81.jpg",
+"box": [
+300,
+351,
+385,
+436
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0061_88.jpg",
+"box": [
+744,
+780,
+874,
+874
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0061_88.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0061_88.jpg",
+"box": [
+217,
+815,
+286,
+896
+],
+"name": null,
+"enemy": false,
+"read": "archer",
+"conf": 0.49
+},
+{
+"frame": "0061_88.jpg",
+"box": [
+275,
+811,
+340,
+890
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.14
+},
+{
+"frame": "0061_88.jpg",
+"box": [
+276,
+456,
+346,
+527
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": "ice-spirit",
+"conf": 0.14
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+750,
+813,
+876,
+896
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.98
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+267,
+785,
+321,
+882
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.83
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+214,
+813,
+286,
+892
+],
+"name": "musketeer",
+"enemy": false,
+"read": "mini-pekka",
+"conf": 0.6
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+220,
+719,
+352,
+818
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.44
+},
+{
+"frame": "0062_88.jpg",
+"box": [
+260,
+549,
+345,
+634
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+749,
+854,
+876,
+939
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.98
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+400,
+843,
+513,
+962
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.88
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+196,
+699,
+351,
+848
+],
+"name": "drop",
+"enemy": false,
+"read": "electro-giant",
+"conf": 0.19
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+207,
+810,
+313,
+889
+],
+"name": "drop",
+"enemy": false,
+"read": "mini-pekka",
+"conf": 0.16
+},
+{
+"frame": "0063_95.jpg",
+"box": [
+374,
+398,
+462,
+483
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+402,
+826,
+518,
+963
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+226,
+689,
+349,
+775
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+248,
+766,
+303,
+849
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.89
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+748,
+891,
+877,
+986
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.5
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+188,
+722,
+256,
+782
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "minion",
+"conf": 0.39
+},
+{
+"frame": "0064_98.jpg",
+"box": [
+374,
+398,
+462,
+483
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+747,
+929,
+876,
+1031
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+403,
+827,
+515,
+960
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+211,
+650,
+344,
+737
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.87
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+239,
+719,
+291,
+798
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.8
+},
+{
+"frame": "0065_98.jpg",
+"box": [
+374,
+398,
+462,
+483
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0067_03.jpg",
+"box": [
+747,
+970,
+877,
+1072
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0067_03.jpg",
+"box": [
+405,
+827,
+520,
+957
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0067_03.jpg",
+"box": [
+234,
+695,
+289,
+775
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.9
+},
+{
+"frame": "0067_03.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0067_03.jpg",
+"box": [
+374,
+398,
+462,
+483
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+744,
+1019,
+873,
+1096
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+253,
+709,
+306,
+799
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.92
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+570,
+496,
+615,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+405,
+828,
+520,
+957
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+787,
+1043,
+837,
+1105
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "minion",
+"conf": 0.16
+},
+{
+"frame": "0068_05.jpg",
+"box": [
+357,
+411,
+445,
+496
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0069_09.jpg",
+"box": [
+403,
+827,
+521,
+958
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.91
+},
+{
+"frame": "0069_09.jpg",
+"box": [
+571,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0069_09.jpg",
+"box": [
+737,
+1021,
+875,
+1100
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.49
+},
+{
+"frame": "0069_09.jpg",
+"box": [
+320,
+417,
+407,
+502
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0070_16.jpg",
+"box": [
+406,
+827,
+520,
+957
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0070_16.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0070_16.jpg",
+"box": [
+329,
+460,
+391,
+526
+],
+"name": "musketeer",
+"enemy": false,
+"read": "bomber",
+"conf": 0.24
+},
+{
+"frame": "0070_16.jpg",
+"box": [
+297,
+461,
+394,
+582
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.13
+},
+{
+"frame": "0071_20.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0071_20.jpg",
+"box": [
+405,
+827,
+520,
+957
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.91
+},
+{
+"frame": "0071_20.jpg",
+"box": [
+884,
+564,
+956,
+684
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "royal-recruit",
+"conf": 0.18
+},
+{
+"frame": "0071_20.jpg",
+"box": [
+245,
+497,
+332,
+582
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0071_20.jpg",
+"box": [
+888,
+661,
+975,
+746
+],
+"name": "hog-rider",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0072_27.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0072_27.jpg",
+"box": [
+404,
+828,
+520,
+957
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0072_27.jpg",
+"box": [
+853,
+660,
+951,
+757
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.66
+},
+{
+"frame": "0072_27.jpg",
+"box": [
+256,
+547,
+339,
+655
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.13
+},
+{
+"frame": "0073_64.jpg",
+"box": [
+404,
+827,
+521,
+971
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0073_64.jpg",
+"box": [
+925,
+912,
+970,
+974
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.12
+},
+{
+"frame": "0073_64.jpg",
+"box": [
+233,
+547,
+321,
+632
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0074_64.jpg",
+"box": [
+570,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0074_64.jpg",
+"box": [
+402,
+828,
+520,
+958
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0074_64.jpg",
+"box": [
+824,
+921,
+906,
+1034
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.89
+},
+{
+"frame": "0074_64.jpg",
+"box": [
+233,
+547,
+321,
+632
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0075_67.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0075_67.jpg",
+"box": [
+253,
+566,
+348,
+683
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.54
+},
+{
+"frame": "0075_67.jpg",
+"box": [
+818,
+866,
+898,
+947
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.44
+},
+{
+"frame": "0075_67.jpg",
+"box": [
+859,
+910,
+907,
+971
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.25
+},
+{
+"frame": "0075_67.jpg",
+"box": [
+892,
+880,
+935,
+936
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.24
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+847,
+940,
+883,
+997
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.92
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+870,
+977,
+907,
+1038
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.86
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+820,
+1053,
+934,
+1148
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.43
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+814,
+1014,
+892,
+1092
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.2
+},
+{
+"frame": "0076_75.jpg",
+"box": [
+231,
+621,
+318,
+706
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+913,
+1001,
+955,
+1064
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.75
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+870,
+1049,
+922,
+1106
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.6
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+800,
+1015,
+849,
+1070
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.4
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+253,
+667,
+324,
+782
+],
+"name": "musketeer",
+"enemy": true,
+"read": "prince",
+"conf": 0.25
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+813,
+867,
+933,
+959
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.23
+},
+{
+"frame": "0077_83.jpg",
+"box": [
+804,
+970,
+844,
+1021
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.18
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+829,
+887,
+913,
+957
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.94
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+489,
+1066,
+542,
+1162
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+812,
+1015,
+896,
+1091
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.75
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+750,
+1014,
+798,
+1073
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.72
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+884,
+1057,
+930,
+1125
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.32
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+784,
+989,
+821,
+1045
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.31
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+906,
+986,
+951,
+1045
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.19
+},
+{
+"frame": "0079_05.jpg",
+"box": [
+239,
+725,
+312,
+837
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.12
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+490,
+970,
+540,
+1097
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.95
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+796,
+1024,
+846,
+1089
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.91
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+845,
+989,
+885,
+1051
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+887,
+968,
+926,
+1031
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.86
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+905,
+1022,
+948,
+1082
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.84
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+760,
+960,
+799,
+1016
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.81
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+833,
+858,
+909,
+948
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.78
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+726,
+1003,
+779,
+1064
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.77
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+245,
+783,
+311,
+907
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.73
+},
+{
+"frame": "0080_14.jpg",
+"box": [
+861,
+1033,
+905,
+1095
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.59
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+819,
+823,
+908,
+905
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.95
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+490,
+1059,
+546,
+1148
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+875,
+875,
+919,
+938
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.88
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+780,
+883,
+819,
+944
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.87
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+842,
+919,
+892,
+978
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.86
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+776,
+944,
+822,
+1012
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.84
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+738,
+920,
+783,
+984
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.84
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+850,
+1001,
+897,
+1064
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.78
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+835,
+957,
+883,
+1014
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.75
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+882,
+952,
+926,
+1018
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.74
+},
+{
+"frame": "0081_14.jpg",
+"box": [
+244,
+799,
+296,
+901
+],
+"name": "musketeer",
+"enemy": true,
+"read": "valkyrie",
+"conf": 0.18
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+431,
+1052,
+499,
+1143
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+784,
+813,
+825,
+876
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.92
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+810,
+752,
+869,
+830
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.91
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+764,
+870,
+807,
+929
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+856,
+911,
+899,
+967
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+866,
+810,
+909,
+875
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+820,
+946,
+862,
+1003
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+737,
+829,
+784,
+895
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.77
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+843,
+837,
+889,
+902
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.73
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+813,
+880,
+862,
+938
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.73
+},
+{
+"frame": "0082_16.jpg",
+"box": [
+237,
+784,
+307,
+882
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.19
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+405,
+1032,
+495,
+1127
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.95
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+845,
+825,
+885,
+885
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+813,
+792,
+859,
+854
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+820,
+862,
+863,
+928
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.87
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+837,
+766,
+887,
+823
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+768,
+795,
+811,
+862
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+795,
+697,
+872,
+778
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.78
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+863,
+725,
+910,
+792
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.77
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+778,
+745,
+820,
+810
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.74
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+740,
+763,
+783,
+826
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.59
+},
+{
+"frame": "0083_22.jpg",
+"box": [
+224,
+1065,
+305,
+1127
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.45
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+360,
+1002,
+446,
+1089
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.95
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+216,
+1032,
+285,
+1087
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.94
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+835,
+753,
+878,
+809
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.92
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+853,
+693,
+900,
+755
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.86
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+817,
+793,
+866,
+855
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.81
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+782,
+742,
+827,
+803
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.79
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+797,
+707,
+842,
+767
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.79
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+770,
+690,
+810,
+749
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.68
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+600,
+564,
+643,
+643
+],
+"name": "drop",
+"enemy": true,
+"read": "fire-spirit",
+"conf": 0.63
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+801,
+626,
+874,
+713
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.58
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+737,
+713,
+788,
+781
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.53
+},
+{
+"frame": "0084_23.jpg",
+"box": [
+860,
+654,
+912,
+716
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.48
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+315,
+978,
+399,
+1064
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.96
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+766,
+727,
+809,
+790
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.9
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+798,
+598,
+839,
+662
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.81
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+715,
+704,
+760,
+765
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.79
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+773,
+680,
+817,
+740
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.77
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+800,
+653,
+850,
+719
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.73
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+213,
+933,
+283,
+997
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.7
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+571,
+496,
+613,
+541
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.66
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+552,
+553,
+683,
+673
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.51
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+720,
+664,
+769,
+724
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.5
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+672,
+651,
+729,
+722
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.5
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+703,
+618,
+748,
+682
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.38
+},
+{
+"frame": "0085_23.jpg",
+"box": [
+750,
+628,
+798,
+707
+],
+"name": null,
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.19
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+270,
+951,
+355,
+1035
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+646,
+687,
+692,
+745
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.89
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+754,
+678,
+799,
+737
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.87
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.85
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+693,
+666,
+742,
+732
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.84
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+708,
+600,
+764,
+668
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.82
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+752,
+581,
+791,
+632
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.78
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+747,
+626,
+788,
+685
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.73
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+580,
+580,
+685,
+685
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.66
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+214,
+835,
+280,
+903
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.64
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+641,
+652,
+693,
+703
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.57
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+601,
+647,
+645,
+713
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.4
+},
+{
+"frame": "0086_23.jpg",
+"box": [
+640,
+618,
+680,
+673
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.4
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+277,
+884,
+330,
+982
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.95
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+709,
+593,
+764,
+662
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.84
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+649,
+674,
+697,
+737
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.82
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+764,
+597,
+809,
+658
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.74
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+211,
+726,
+283,
+778
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.72
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+596,
+690,
+647,
+750
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.43
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+203,
+836,
+255,
+912
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.31
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+695,
+662,
+749,
+728
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.3
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+732,
+629,
+785,
+690
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.3
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+672,
+569,
+712,
+635
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.24
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+673,
+603,
+710,
+640
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.13
+},
+{
+"frame": "0087_23.jpg",
+"box": [
+580,
+612,
+666,
+697
+],
+"name": "ice-golem",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0088_23.jpg",
+"box": [
+272,
+828,
+325,
+934
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0088_23.jpg",
+"box": [
+212,
+634,
+275,
+686
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0088_23.jpg",
+"box": [
+570,
+496,
+615,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.83
+},
+{
+"frame": "0088_23.jpg",
+"box": [
+201,
+837,
+255,
+911
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.56
+},
+{
+"frame": "0089_28.jpg",
+"box": [
+269,
+771,
+325,
+885
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0089_28.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.82
+},
+{
+"frame": "0090_33.jpg",
+"box": [
+252,
+731,
+307,
+834
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0090_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0091_33.jpg",
+"box": [
+248,
+689,
+302,
+784
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.95
+},
+{
+"frame": "0091_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0092_33.jpg",
+"box": [
+248,
+662,
+317,
+753
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.96
+},
+{
+"frame": "0092_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0092_33.jpg",
+"box": [
+375,
+447,
+451,
+518
+],
+"name": "drop",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.46
+},
+{
+"frame": "0093_33.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0093_33.jpg",
+"box": [
+375,
+439,
+445,
+521
+],
+"name": null,
+"enemy": false,
+"read": "archer",
+"conf": 0.47
+},
+{
+"frame": "0093_33.jpg",
+"box": [
+261,
+665,
+319,
+729
+],
+"name": null,
+"enemy": false,
+"read": "archer",
+"conf": 0.18
+},
+{
+"frame": "0094_33.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0094_33.jpg",
+"box": [
+374,
+490,
+433,
+516
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.48
+},
+{
+"frame": "0094_33.jpg",
+"box": [
+200,
+655,
+245,
+723
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.34
+},
+{
+"frame": "0094_33.jpg",
+"box": [
+263,
+672,
+340,
+727
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.18
+},
+{
+"frame": "0094_33.jpg",
+"box": [
+228,
+675,
+282,
+730
+],
+"name": "drop",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.15
+},
+{
+"frame": "0095_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0095_33.jpg",
+"box": [
+194,
+647,
+246,
+710
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "minion",
+"conf": 0.19
+},
+{
+"frame": "0096_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0096_33.jpg",
+"box": [
+260,
+805,
+304,
+867
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.6
+},
+{
+"frame": "0096_33.jpg",
+"box": [
+221,
+760,
+270,
+829
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.29
+},
+{
+"frame": "0096_33.jpg",
+"box": [
+213,
+712,
+260,
+775
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "minion",
+"conf": 0.2
+},
+{
+"frame": "0096_33.jpg",
+"box": [
+268,
+752,
+314,
+807
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "minion",
+"conf": 0.15
+},
+{
+"frame": "0097_39.jpg",
+"box": [
+570,
+496,
+613,
+539
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0097_39.jpg",
+"box": [
+254,
+882,
+305,
+950
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.73
+},
+{
+"frame": "0097_39.jpg",
+"box": [
+213,
+851,
+259,
+910
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.61
+},
+{
+"frame": "0097_39.jpg",
+"box": [
+245,
+791,
+297,
+845
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.19
+},
+{
+"frame": "0098_44.jpg",
+"box": [
+571,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0098_44.jpg",
+"box": [
+242,
+917,
+292,
+980
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.7
+},
+{
+"frame": "0098_44.jpg",
+"box": [
+200,
+877,
+255,
+948
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "minion",
+"conf": 0.39
+},
+{
+"frame": "0099_48.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0099_48.jpg",
+"box": [
+208,
+957,
+254,
+1026
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.72
+},
+{
+"frame": "0099_48.jpg",
+"box": [
+242,
+951,
+287,
+1007
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.46
+},
+{
+"frame": "0100_55.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0101_56.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0103_78.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0103_78.jpg",
+"box": [
+123,
+667,
+214,
+787
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.13
+},
+{
+"frame": "0104_80.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0104_80.jpg",
+"box": [
+251,
+791,
+348,
+892
+],
+"name": "drop",
+"enemy": false,
+"read": "mini-pekka",
+"conf": 0.48
+},
+{
+"frame": "0105_80.jpg",
+"box": [
+249,
+785,
+375,
+887
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.9
+},
+{
+"frame": "0105_80.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0105_80.jpg",
+"box": [
+180,
+675,
+285,
+781
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.88
+},
+{
+"frame": "0106_80.jpg",
+"box": [
+241,
+769,
+368,
+882
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0106_80.jpg",
+"box": [
+405,
+506,
+517,
+637
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0106_80.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0106_80.jpg",
+"box": [
+225,
+592,
+352,
+710
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.68
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+407,
+509,
+519,
+628
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+314,
+619,
+397,
+699
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.83
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+330,
+530,
+424,
+630
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.76
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+541,
+495,
+613,
+562
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.75
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+223,
+750,
+340,
+848
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.6
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+410,
+563,
+456,
+625
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.19
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+272,
+808,
+449,
+945
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.13
+},
+{
+"frame": "0107_80.jpg",
+"box": [
+530,
+440,
+618,
+525
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0108_84.jpg",
+"box": [
+393,
+507,
+522,
+630
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0108_84.jpg",
+"box": [
+222,
+689,
+354,
+811
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0108_84.jpg",
+"box": [
+288,
+783,
+444,
+897
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.91
+},
+{
+"frame": "0108_84.jpg",
+"box": [
+325,
+540,
+436,
+642
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.88
+},
+{
+"frame": "0108_84.jpg",
+"box": [
+529,
+439,
+618,
+524
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0109_89.jpg",
+"box": [
+398,
+510,
+519,
+629
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0109_89.jpg",
+"box": [
+299,
+679,
+420,
+774
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.92
+},
+{
+"frame": "0109_89.jpg",
+"box": [
+252,
+662,
+354,
+752
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.86
+},
+{
+"frame": "0109_89.jpg",
+"box": [
+514,
+463,
+616,
+562
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.61
+},
+{
+"frame": "0109_89.jpg",
+"box": [
+321,
+542,
+423,
+636
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.2
+},
+{
+"frame": "0110_89.jpg",
+"box": [
+398,
+510,
+519,
+628
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0110_89.jpg",
+"box": [
+324,
+594,
+406,
+679
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.92
+},
+{
+"frame": "0110_89.jpg",
+"box": [
+296,
+636,
+403,
+751
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.65
+},
+{
+"frame": "0110_89.jpg",
+"box": [
+517,
+463,
+616,
+562
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.53
+},
+{
+"frame": "0111_92.jpg",
+"box": [
+403,
+506,
+518,
+629
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0111_92.jpg",
+"box": [
+328,
+609,
+435,
+736
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.83
+},
+{
+"frame": "0111_92.jpg",
+"box": [
+542,
+462,
+615,
+564
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.8
+},
+{
+"frame": "0111_92.jpg",
+"box": [
+347,
+571,
+432,
+645
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.69
+},
+{
+"frame": "0112_98.jpg",
+"box": [
+329,
+579,
+436,
+694
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0112_98.jpg",
+"box": [
+508,
+464,
+615,
+566
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.22
+},
+{
+"frame": "0113_98.jpg",
+"box": [
+295,
+554,
+403,
+667
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.43
+},
+{
+"frame": "0113_98.jpg",
+"box": [
+507,
+464,
+615,
+566
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.33
+},
+{
+"frame": "0115_05.jpg",
+"box": [
+253,
+518,
+380,
+628
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0115_05.jpg",
+"box": [
+510,
+464,
+617,
+565
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.71
+},
+{
+"frame": "0116_09.jpg",
+"box": [
+241,
+479,
+368,
+584
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0116_09.jpg",
+"box": [
+895,
+792,
+994,
+853
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.31
+},
+{
+"frame": "0116_09.jpg",
+"box": [
+529,
+439,
+618,
+524
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0117_12.jpg",
+"box": [
+895,
+792,
+994,
+853
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.34
+},
+{
+"frame": "0117_12.jpg",
+"box": [
+549,
+453,
+636,
+538
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0118_17.jpg",
+"box": [
+571,
+495,
+612,
+543
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.36
+},
+{
+"frame": "0118_17.jpg",
+"box": [
+593,
+489,
+682,
+574
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0118_17.jpg",
+"box": [
+838,
+673,
+922,
+758
+],
+"name": "ice-golem",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0119_23.jpg",
+"box": [
+799,
+689,
+918,
+771
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.89
+},
+{
+"frame": "0119_23.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+501,
+1011,
+617,
+1135
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+734,
+681,
+803,
+763
+],
+"name": "drop",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.26
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+833,
+657,
+914,
+748
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "elite-barbarian",
+"conf": 0.22
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+800,
+727,
+903,
+820
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "mini-pekka",
+"conf": 0.12
+},
+{
+"frame": "0120_30.jpg",
+"box": [
+684,
+562,
+772,
+647
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+504,
+997,
+621,
+1129
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+762,
+775,
+896,
+863
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.56
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+801,
+716,
+886,
+794
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.51
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+724,
+602,
+811,
+687
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0121_34.jpg",
+"box": [
+751,
+711,
+836,
+796
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0122_36.jpg",
+"box": [
+506,
+992,
+622,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0122_36.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0122_36.jpg",
+"box": [
+772,
+835,
+867,
+943
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.34
+},
+{
+"frame": "0122_36.jpg",
+"box": [
+748,
+650,
+828,
+744
+],
+"name": "musketeer",
+"enemy": false,
+"read": "royal-recruit",
+"conf": 0.29
+},
+{
+"frame": "0122_36.jpg",
+"box": [
+769,
+798,
+855,
+883
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+610,
+864,
+712,
+990
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.99
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+507,
+994,
+622,
+1124
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+733,
+866,
+835,
+981
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.68
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+758,
+679,
+845,
+764
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0123_38.jpg",
+"box": [
+741,
+833,
+826,
+918
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+499,
+991,
+627,
+1122
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+670,
+1161,
+721,
+1222
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.68
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+697,
+898,
+796,
+1008
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.68
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+644,
+1132,
+695,
+1185
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.59
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+762,
+706,
+841,
+814
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.55
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+620,
+1167,
+668,
+1225
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.49
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+602,
+909,
+653,
+980
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.36
+},
+{
+"frame": "0124_47.jpg",
+"box": [
+647,
+895,
+733,
+980
+],
+"name": "ice-spirit",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+657,
+931,
+761,
+1038
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+672,
+1162,
+721,
+1221
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.84
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+645,
+1132,
+694,
+1184
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.83
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+620,
+1168,
+670,
+1220
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.64
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+501,
+991,
+633,
+1128
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.37
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+527,
+906,
+562,
+952
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.14
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+546,
+910,
+660,
+1042
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.14
+},
+{
+"frame": "0125_50.jpg",
+"box": [
+769,
+755,
+858,
+840
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0126_59.jpg",
+"box": [
+562,
+917,
+653,
+1016
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "knight",
+"conf": 0.7
+},
+{
+"frame": "0126_59.jpg",
+"box": [
+640,
+960,
+742,
+1066
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "mega-minion",
+"conf": 0.42
+},
+{
+"frame": "0126_59.jpg",
+"box": [
+668,
+1154,
+729,
+1207
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.23
+},
+{
+"frame": "0126_59.jpg",
+"box": [
+639,
+1124,
+704,
+1194
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.18
+},
+{
+"frame": "0126_59.jpg",
+"box": [
+772,
+761,
+860,
+846
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+721,
+992,
+818,
+1088
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+515,
+768,
+621,
+879
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+571,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+704,
+1100,
+757,
+1158
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.89
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+611,
+1093,
+661,
+1158
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.87
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+652,
+1079,
+711,
+1132
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.79
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+641,
+988,
+734,
+1069
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "knight",
+"conf": 0.31
+},
+{
+"frame": "0127_62.jpg",
+"box": [
+772,
+778,
+860,
+863
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0128_67.jpg",
+"box": [
+502,
+907,
+632,
+1006
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0128_67.jpg",
+"box": [
+570,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0128_67.jpg",
+"box": [
+621,
+1082,
+664,
+1140
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.63
+},
+{
+"frame": "0128_67.jpg",
+"box": [
+674,
+903,
+757,
+990
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.46
+},
+{
+"frame": "0128_67.jpg",
+"box": [
+772,
+778,
+860,
+863
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+546,
+886,
+651,
+999
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+630,
+1088,
+675,
+1147
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.77
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+711,
+1019,
+847,
+1105
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "mega-minion",
+"conf": 0.64
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+665,
+1086,
+769,
+1170
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.21
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+711,
+1020,
+769,
+1095
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "minion",
+"conf": 0.19
+},
+{
+"frame": "0129_72.jpg",
+"box": [
+772,
+778,
+860,
+863
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0130_73.jpg",
+"box": [
+655,
+929,
+783,
+1025
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.96
+},
+{
+"frame": "0130_73.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0130_73.jpg",
+"box": [
+571,
+859,
+682,
+974
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0130_73.jpg",
+"box": [
+669,
+1052,
+725,
+1115
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.54
+},
+{
+"frame": "0130_73.jpg",
+"box": [
+772,
+778,
+860,
+863
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0131_75.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.92
+},
+{
+"frame": "0131_75.jpg",
+"box": [
+676,
+922,
+758,
+986
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.9
+},
+{
+"frame": "0131_75.jpg",
+"box": [
+731,
+997,
+789,
+1065
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.72
+},
+{
+"frame": "0131_75.jpg",
+"box": [
+621,
+828,
+722,
+913
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.2
+},
+{
+"frame": "0131_75.jpg",
+"box": [
+799,
+792,
+879,
+884
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.16
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+762,
+930,
+817,
+992
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.91
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+505,
+492,
+559,
+544
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+570,
+496,
+615,
+540
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.81
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+735,
+873,
+789,
+951
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.63
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+682,
+1043,
+754,
+1131
+],
+"name": "drop",
+"enemy": false,
+"read": "wizard",
+"conf": 0.41
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+801,
+795,
+879,
+883
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.24
+},
+{
+"frame": "0132_77.jpg",
+"box": [
+665,
+811,
+739,
+926
+],
+"name": "drop",
+"enemy": false,
+"read": "knight",
+"conf": 0.2
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+439,
+441,
+576,
+606
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.74
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+643,
+548,
+679,
+584
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.7
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+614,
+582,
+662,
+624
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.44
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+808,
+787,
+876,
+887
+],
+"name": "drop",
+"enemy": false,
+"read": "knight-evolution",
+"conf": 0.31
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+604,
+579,
+662,
+652
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.14
+},
+{
+"frame": "0133_81.jpg",
+"box": [
+742,
+779,
+830,
+864
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+679,
+637,
+729,
+687
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.87
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+420,
+486,
+469,
+530
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.85
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+449,
+438,
+577,
+590
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.82
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+565,
+495,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.82
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+802,
+896,
+852,
+951
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.82
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+710,
+597,
+748,
+637
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.75
+},
+{
+"frame": "0134_88.jpg",
+"box": [
+722,
+872,
+800,
+951
+],
+"name": "barbarian",
+"enemy": false,
+"read": "elite-barbarian",
+"conf": 0.22
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+354,
+541,
+391,
+585
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.92
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+756,
+892,
+829,
+959
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.86
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+738,
+705,
+781,
+745
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+752,
+667,
+794,
+709
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.84
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+448,
+440,
+576,
+599
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.77
+},
+{
+"frame": "0135_94.jpg",
+"box": [
+563,
+494,
+614,
+541
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.59
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+739,
+840,
+831,
+913
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.95
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+294,
+602,
+340,
+647
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+759,
+740,
+815,
+782
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+774,
+780,
+823,
+824
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.81
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+450,
+440,
+576,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.76
+},
+{
+"frame": "0136_98.jpg",
+"box": [
+564,
+495,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.68
+},
+{
+"frame": "0138_03.jpg",
+"box": [
+282,
+673,
+332,
+726
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.93
+},
+{
+"frame": "0138_03.jpg",
+"box": [
+744,
+829,
+831,
+906
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.88
+},
+{
+"frame": "0138_03.jpg",
+"box": [
+816,
+806,
+861,
+850
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.88
+},
+{
+"frame": "0138_03.jpg",
+"box": [
+564,
+494,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.73
+},
+{
+"frame": "0138_03.jpg",
+"box": [
+449,
+440,
+576,
+599
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.72
+},
+{
+"frame": "0139_03.jpg",
+"box": [
+742,
+830,
+824,
+900
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.94
+},
+{
+"frame": "0139_03.jpg",
+"box": [
+263,
+749,
+309,
+793
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.85
+},
+{
+"frame": "0139_03.jpg",
+"box": [
+564,
+495,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.72
+},
+{
+"frame": "0139_03.jpg",
+"box": [
+451,
+440,
+575,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.7
+},
+{
+"frame": "0140_03.jpg",
+"box": [
+755,
+789,
+833,
+850
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.94
+},
+{
+"frame": "0140_03.jpg",
+"box": [
+251,
+825,
+301,
+870
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.84
+},
+{
+"frame": "0140_03.jpg",
+"box": [
+445,
+443,
+575,
+605
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.7
+},
+{
+"frame": "0140_03.jpg",
+"box": [
+563,
+497,
+612,
+542
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.58
+},
+{
+"frame": "0140_03.jpg",
+"box": [
+484,
+938,
+545,
+1016
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.32
+},
+{
+"frame": "0141_05.jpg",
+"box": [
+767,
+737,
+849,
+802
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.92
+},
+{
+"frame": "0141_05.jpg",
+"box": [
+450,
+440,
+576,
+601
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.82
+},
+{
+"frame": "0141_05.jpg",
+"box": [
+564,
+495,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.67
+},
+{
+"frame": "0141_05.jpg",
+"box": [
+469,
+1018,
+538,
+1089
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.64
+},
+{
+"frame": "0141_05.jpg",
+"box": [
+535,
+805,
+595,
+881
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.59
+},
+{
+"frame": "0142_12.jpg",
+"box": [
+769,
+683,
+854,
+754
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.94
+},
+{
+"frame": "0142_12.jpg",
+"box": [
+372,
+945,
+440,
+1004
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.93
+},
+{
+"frame": "0142_12.jpg",
+"box": [
+539,
+777,
+595,
+877
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0142_12.jpg",
+"box": [
+449,
+439,
+575,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.78
+},
+{
+"frame": "0142_12.jpg",
+"box": [
+937,
+847,
+996,
+945
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.21
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+295,
+880,
+344,
+940
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.95
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+768,
+634,
+846,
+696
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.91
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+560,
+787,
+662,
+869
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.83
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+566,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.77
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+450,
+439,
+575,
+598
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.71
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+398,
+161,
+474,
+231
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.7
+},
+{
+"frame": "0143_16.jpg",
+"box": [
+561,
+787,
+608,
+863
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.63
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+366,
+183,
+466,
+287
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+447,
+449,
+581,
+601
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+620,
+778,
+721,
+866
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+450,
+1007,
+567,
+1128
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.89
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+248,
+769,
+319,
+819
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.84
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+775,
+586,
+838,
+650
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.65
+},
+{
+"frame": "0144_16.jpg",
+"box": [
+671,
+201,
+759,
+286
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+814,
+642,
+928,
+773
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.97
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+344,
+213,
+449,
+316
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+243,
+669,
+299,
+719
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.93
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+454,
+994,
+570,
+1127
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.93
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+688,
+785,
+764,
+877
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.82
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+446,
+444,
+580,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.82
+},
+{
+"frame": "0145_19.jpg",
+"box": [
+701,
+242,
+790,
+327
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+324,
+611,
+375,
+671
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.93
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+453,
+993,
+570,
+1127
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+312,
+234,
+411,
+335
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+733,
+755,
+789,
+847
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.91
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+477,
+435,
+612,
+540
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.85
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+443,
+457,
+576,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.85
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+799,
+587,
+904,
+729
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.54
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+642,
+438,
+691,
+517
+],
+"name": "drop",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.15
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+705,
+286,
+793,
+371
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0146_19.jpg",
+"box": [
+632,
+519,
+716,
+604
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+446,
+446,
+576,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+303,
+274,
+396,
+370
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.89
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+795,
+517,
+898,
+625
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.48
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+569,
+495,
+615,
+541
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.45
+},
+{
+"frame": "0147_19.jpg",
+"box": [
+695,
+300,
+781,
+385
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+450,
+994,
+566,
+1131
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+765,
+769,
+821,
+854
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+299,
+313,
+389,
+395
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+783,
+439,
+892,
+547
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.87
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+440,
+447,
+573,
+605
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.86
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+567,
+496,
+612,
+543
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.66
+},
+{
+"frame": "0148_20.jpg",
+"box": [
+692,
+301,
+777,
+386
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0149_25.jpg",
+"box": [
+456,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0149_25.jpg",
+"box": [
+277,
+347,
+399,
+443
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0149_25.jpg",
+"box": [
+775,
+729,
+831,
+821
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.9
+},
+{
+"frame": "0149_25.jpg",
+"box": [
+449,
+438,
+588,
+598
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.35
+},
+{
+"frame": "0149_25.jpg",
+"box": [
+798,
+437,
+898,
+548
+],
+"name": "hog-rider",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.16
+},
+{
+"frame": "0150_25.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0150_25.jpg",
+"box": [
+780,
+683,
+836,
+769
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0150_25.jpg",
+"box": [
+264,
+386,
+393,
+465
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.82
+},
+{
+"frame": "0150_25.jpg",
+"box": [
+448,
+437,
+590,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.59
+},
+{
+"frame": "0151_25.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0151_25.jpg",
+"box": [
+782,
+651,
+835,
+737
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.94
+},
+{
+"frame": "0151_25.jpg",
+"box": [
+247,
+422,
+375,
+522
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.72
+},
+{
+"frame": "0151_25.jpg",
+"box": [
+448,
+445,
+578,
+601
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.53
+},
+{
+"frame": "0151_25.jpg",
+"box": [
+702,
+339,
+790,
+424
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0152_27.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0152_27.jpg",
+"box": [
+242,
+457,
+370,
+544
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0152_27.jpg",
+"box": [
+573,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.81
+},
+{
+"frame": "0152_27.jpg",
+"box": [
+448,
+446,
+575,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.26
+},
+{
+"frame": "0153_27.jpg",
+"box": [
+454,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0153_27.jpg",
+"box": [
+239,
+493,
+367,
+584
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.89
+},
+{
+"frame": "0153_27.jpg",
+"box": [
+573,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.73
+},
+{
+"frame": "0153_27.jpg",
+"box": [
+448,
+446,
+575,
+601
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.29
+},
+{
+"frame": "0153_27.jpg",
+"box": [
+738,
+430,
+825,
+515
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+237,
+532,
+365,
+625
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.85
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+896,
+591,
+941,
+660
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.79
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+800,
+690,
+854,
+740
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.46
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+572,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.42
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+739,
+482,
+828,
+585
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.23
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+448,
+446,
+575,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.21
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+837,
+666,
+922,
+751
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+887,
+691,
+972,
+776
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0154_27.jpg",
+"box": [
+838,
+705,
+922,
+790
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+238,
+575,
+365,
+664
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+455,
+993,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+880,
+701,
+926,
+745
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+838,
+701,
+880,
+746
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.75
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+770,
+757,
+831,
+817
+],
+"name": "drop",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.22
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+448,
+446,
+576,
+603
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.14
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+745,
+532,
+834,
+617
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0155_34.jpg",
+"box": [
+770,
+716,
+859,
+801
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+455,
+992,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+657,
+791,
+758,
+922
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.95
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+235,
+615,
+363,
+709
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+755,
+791,
+802,
+832
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.86
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+798,
+773,
+949,
+901
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.76
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+573,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.75
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+448,
+446,
+576,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.42
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+796,
+788,
+843,
+836
+],
+"name": "skeleton",
+"enemy": true,
+"read": "skeleton",
+"conf": 0.22
+},
+{
+"frame": "0156_36.jpg",
+"box": [
+754,
+584,
+827,
+692
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.15
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+810,
+696,
+932,
+796
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.98
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+454,
+991,
+569,
+1119
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.93
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+232,
+653,
+362,
+744
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.91
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+615,
+992,
+669,
+1052
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.85
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+446,
+445,
+576,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.72
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+571,
+493,
+612,
+537
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.67
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+563,
+1000,
+618,
+1053
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.64
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+591,
+965,
+646,
+1019
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.23
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+748,
+627,
+828,
+735
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.15
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+115,
+519,
+202,
+604
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0157_39.jpg",
+"box": [
+556,
+861,
+643,
+946
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+830,
+616,
+913,
+693
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.93
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+220,
+689,
+351,
+794
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+455,
+993,
+572,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.92
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+595,
+964,
+647,
+1018
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.92
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+623,
+998,
+671,
+1052
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.69
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+566,
+1001,
+612,
+1057
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.63
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+758,
+680,
+847,
+770
+],
+"name": "musketeer",
+"enemy": true,
+"read": "knight",
+"conf": 0.15
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+128,
+543,
+211,
+640
+],
+"name": "musketeer",
+"enemy": false,
+"read": "royal-recruit",
+"conf": 0.12
+},
+{
+"frame": "0158_58.jpg",
+"box": [
+488,
+918,
+575,
+1003
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+452,
+993,
+570,
+1122
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.93
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+607,
+971,
+658,
+1024
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.84
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+214,
+735,
+345,
+837
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.84
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+802,
+641,
+874,
+722
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.78
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+568,
+997,
+608,
+1058
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.66
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+573,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.65
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+586,
+951,
+633,
+1002
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.63
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+448,
+448,
+575,
+601
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.16
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+162,
+583,
+250,
+668
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+729,
+658,
+813,
+743
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0159_58.jpg",
+"box": [
+485,
+918,
+571,
+1003
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+236,
+778,
+367,
+878
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.98
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+455,
+994,
+570,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+952,
+986,
+996,
+1078
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+579,
+982,
+634,
+1046
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.87
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+610,
+950,
+663,
+1007
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.84
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+595,
+917,
+652,
+968
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.77
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+509,
+851,
+586,
+908
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.62
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+188,
+640,
+251,
+752
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.51
+},
+{
+"frame": "0160_73.jpg",
+"box": [
+729,
+658,
+814,
+743
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+455,
+1004,
+571,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+573,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.76
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+673,
+855,
+729,
+907
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.75
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+644,
+928,
+694,
+980
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.71
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+659,
+893,
+714,
+942
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.62
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+254,
+822,
+410,
+948
+],
+"name": null,
+"enemy": true,
+"read": "giant-snowball",
+"conf": 0.5
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+954,
+879,
+996,
+995
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.49
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+193,
+657,
+268,
+765
+],
+"name": "musketeer",
+"enemy": true,
+"read": "prince",
+"conf": 0.34
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+448,
+448,
+575,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.3
+},
+{
+"frame": "0161_75.jpg",
+"box": [
+729,
+658,
+814,
+743
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+455,
+1009,
+571,
+1124
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.96
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+953,
+979,
+996,
+1067
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.92
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+711,
+870,
+770,
+935
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.75
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+510,
+805,
+661,
+902
+],
+"name": "drop",
+"enemy": false,
+"read": "mega-minion",
+"conf": 0.56
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+728,
+837,
+784,
+891
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.55
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+276,
+811,
+388,
+907
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "mega-minion",
+"conf": 0.35
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+447,
+446,
+576,
+602
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.16
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+728,
+658,
+814,
+743
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0162_83.jpg",
+"box": [
+201,
+705,
+288,
+790
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+455,
+1003,
+571,
+1123
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.95
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+908,
+926,
+966,
+1041
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.92
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+573,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.48
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+311,
+832,
+415,
+940
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.44
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+515,
+675,
+628,
+789
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "mega-minion",
+"conf": 0.43
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+745,
+805,
+800,
+872
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.38
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+448,
+447,
+575,
+600
+],
+"name": "cannon",
+"enemy": true,
+"read": "cannon",
+"conf": 0.23
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+746,
+663,
+830,
+766
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.15
+},
+{
+"frame": "0163_89.jpg",
+"box": [
+203,
+751,
+291,
+836
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0164_89.jpg",
+"box": [
+899,
+961,
+970,
+1046
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.75
+},
+{
+"frame": "0164_89.jpg",
+"box": [
+734,
+681,
+845,
+770
+],
+"name": "musketeer",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.53
+},
+{
+"frame": "0164_89.jpg",
+"box": [
+570,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.18
+},
+{
+"frame": "0164_89.jpg",
+"box": [
+203,
+751,
+291,
+836
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0165_92.jpg",
+"box": [
+897,
+961,
+972,
+1043
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.87
+},
+{
+"frame": "0165_92.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.84
+},
+{
+"frame": "0165_92.jpg",
+"box": [
+211,
+819,
+296,
+919
+],
+"name": "barbarian",
+"enemy": false,
+"read": "elite-barbarian",
+"conf": 0.22
+},
+{
+"frame": "0165_92.jpg",
+"box": [
+729,
+658,
+814,
+743
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0165_92.jpg",
+"box": [
+174,
+751,
+261,
+836
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0166_98.jpg",
+"box": [
+197,
+1016,
+317,
+1097
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.98
+},
+{
+"frame": "0166_98.jpg",
+"box": [
+625,
+786,
+722,
+904
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.96
+},
+{
+"frame": "0166_98.jpg",
+"box": [
+873,
+924,
+945,
+1007
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.89
+},
+{
+"frame": "0166_98.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.84
+},
+{
+"frame": "0166_98.jpg",
+"box": [
+206,
+783,
+284,
+883
+],
+"name": "musketeer",
+"enemy": true,
+"read": "wizard",
+"conf": 0.42
+},
+{
+"frame": "0168_00.jpg",
+"box": [
+199,
+857,
+317,
+944
+],
+"name": "barbarian-barrel",
+"enemy": false,
+"read": "barbarian-barrel",
+"conf": 0.96
+},
+{
+"frame": "0168_00.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0168_00.jpg",
+"box": [
+684,
+780,
+769,
+896
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.9
+},
+{
+"frame": "0168_00.jpg",
+"box": [
+823,
+915,
+909,
+1016
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.39
+},
+{
+"frame": "0168_00.jpg",
+"box": [
+206,
+785,
+275,
+866
+],
+"name": "musketeer",
+"enemy": true,
+"read": "royal-recruit",
+"conf": 0.25
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+728,
+763,
+815,
+881
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+236,
+822,
+317,
+899
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.94
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+571,
+497,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.89
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+811,
+872,
+859,
+946
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.78
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+844,
+848,
+897,
+926
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.73
+},
+{
+"frame": "0169_06.jpg",
+"box": [
+888,
+957,
+937,
+1028
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.22
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+233,
+761,
+311,
+843
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.96
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+729,
+725,
+837,
+839
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+837,
+898,
+878,
+961
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.86
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+869,
+938,
+909,
+987
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.74
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+806,
+935,
+850,
+998
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.74
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+836,
+795,
+891,
+884
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.59
+},
+{
+"frame": "0170_12.jpg",
+"box": [
+222,
+932,
+284,
+1014
+],
+"name": "drop",
+"enemy": false,
+"read": "mini-pekka",
+"conf": 0.19
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+736,
+691,
+853,
+793
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+818,
+753,
+873,
+830
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.93
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+236,
+705,
+301,
+798
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.88
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+852,
+859,
+890,
+921
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.87
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+835,
+819,
+878,
+877
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.82
+},
+{
+"frame": "0171_12.jpg",
+"box": [
+787,
+855,
+830,
+925
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.82
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+234,
+660,
+313,
+744
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.91
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+742,
+649,
+861,
+752
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.88
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+799,
+770,
+841,
+831
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.85
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+756,
+788,
+804,
+853
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.81
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+836,
+800,
+881,
+866
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.8
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+778,
+710,
+865,
+779
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.78
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+222,
+933,
+292,
+1003
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.48
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+820,
+704,
+868,
+775
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.46
+},
+{
+"frame": "0172_17.jpg",
+"box": [
+529,
+509,
+615,
+594
+],
+"name": "ice-golem",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+742,
+611,
+872,
+709
+],
+"name": "ice-golem",
+"enemy": false,
+"read": "ice-golem",
+"conf": 0.95
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+216,
+844,
+277,
+898
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+781,
+704,
+870,
+788
+],
+"name": "musketeer",
+"enemy": false,
+"read": "musketeer",
+"conf": 0.89
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+727,
+745,
+774,
+811
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.85
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+791,
+753,
+839,
+819
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.68
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+747,
+695,
+785,
+757
+],
+"name": "skeleton-evolution",
+"enemy": false,
+"read": "skeleton-evolution",
+"conf": 0.67
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+543,
+523,
+635,
+602
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.51
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+224,
+987,
+292,
+1012
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.45
+},
+{
+"frame": "0173_19.jpg",
+"box": [
+282,
+651,
+361,
+720
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.39
+},
+{
+"frame": "0174_27.jpg",
+"box": [
+569,
+552,
+677,
+669
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.97
+},
+{
+"frame": "0174_27.jpg",
+"box": [
+518,
+1063,
+598,
+1218
+],
+"name": "drop",
+"enemy": false,
+"read": "wizard",
+"conf": 0.94
+},
+{
+"frame": "0174_27.jpg",
+"box": [
+218,
+721,
+277,
+770
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.86
+},
+{
+"frame": "0174_27.jpg",
+"box": [
+570,
+493,
+617,
+534
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.44
+},
+{
+"frame": "0175_33.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0175_33.jpg",
+"box": [
+211,
+618,
+274,
+670
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.83
+},
+{
+"frame": "0175_33.jpg",
+"box": [
+419,
+657,
+472,
+726
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.82
+},
+{
+"frame": "0175_33.jpg",
+"box": [
+607,
+576,
+730,
+709
+],
+"name": "drop",
+"enemy": true,
+"read": "inferno-tower",
+"conf": 0.19
+},
+{
+"frame": "0176_33.jpg",
+"box": [
+604,
+623,
+712,
+732
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0176_33.jpg",
+"box": [
+472,
+656,
+545,
+746
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.89
+},
+{
+"frame": "0176_33.jpg",
+"box": [
+212,
+520,
+282,
+570
+],
+"name": "ice-spirit",
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.54
+},
+{
+"frame": "0177_39.jpg",
+"box": [
+656,
+657,
+745,
+769
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0177_39.jpg",
+"box": [
+537,
+657,
+617,
+732
+],
+"name": "barbarian",
+"enemy": false,
+"read": "barbarian",
+"conf": 0.83
+},
+{
+"frame": "0177_39.jpg",
+"box": [
+571,
+497,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.77
+},
+{
+"frame": "0178_42.jpg",
+"box": [
+677,
+675,
+789,
+779
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.93
+},
+{
+"frame": "0178_42.jpg",
+"box": [
+571,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.87
+},
+{
+"frame": "0179_47.jpg",
+"box": [
+715,
+700,
+826,
+806
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.92
+},
+{
+"frame": "0179_47.jpg",
+"box": [
+571,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.88
+},
+{
+"frame": "0179_47.jpg",
+"box": [
+106,
+642,
+189,
+732
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "elite-barbarian",
+"conf": 0.52
+},
+{
+"frame": "0179_47.jpg",
+"box": [
+117,
+704,
+203,
+789
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0180_69.jpg",
+"box": [
+730,
+747,
+858,
+832
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.94
+},
+{
+"frame": "0180_69.jpg",
+"box": [
+502,
+969,
+612,
+1083
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.91
+},
+{
+"frame": "0180_69.jpg",
+"box": [
+183,
+745,
+282,
+855
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.9
+},
+{
+"frame": "0180_69.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.19
+},
+{
+"frame": "0181_78.jpg",
+"box": [
+171,
+854,
+281,
+976
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.93
+},
+{
+"frame": "0181_78.jpg",
+"box": [
+506,
+952,
+621,
+1086
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.93
+},
+{
+"frame": "0181_78.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.9
+},
+{
+"frame": "0181_78.jpg",
+"box": [
+735,
+788,
+864,
+874
+],
+"name": "ice-golem",
+"enemy": true,
+"read": "ice-golem",
+"conf": 0.85
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+503,
+965,
+622,
+1081
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.9
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+180,
+981,
+293,
+1099
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.68
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+337,
+802,
+443,
+849
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.3
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+217,
+902,
+271,
+937
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.3
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+778,
+451,
+864,
+573
+],
+"name": "musketeer",
+"enemy": false,
+"read": "hog-rider",
+"conf": 0.27
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+786,
+645,
+874,
+730
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0182_98.jpg",
+"box": [
+206,
+966,
+291,
+1051
+],
+"name": "hog-rider",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+508,
+964,
+622,
+1080
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.97
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+570,
+496,
+614,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.91
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+845,
+675,
+899,
+739
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.8
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+756,
+667,
+802,
+730
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.35
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+210,
+1014,
+295,
+1087
+],
+"name": "drop",
+"enemy": true,
+"read": "barbarian",
+"conf": 0.3
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+218,
+901,
+272,
+935
+],
+"name": null,
+"enemy": false,
+"read": "bat-evolution",
+"conf": 0.26
+},
+{
+"frame": "0184_00.jpg",
+"box": [
+786,
+638,
+875,
+723
+],
+"name": "drop",
+"enemy": true,
+"read": null,
+"conf": 0
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+508,
+967,
+619,
+1079
+],
+"name": "cannon",
+"enemy": false,
+"read": "cannon",
+"conf": 0.94
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+771,
+731,
+811,
+787
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.83
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+671,
+1037,
+721,
+1096
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.66
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+617,
+1043,
+665,
+1097
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.62
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+172,
+1018,
+279,
+1125
+],
+"name": "hog-rider",
+"enemy": true,
+"read": "hog-rider",
+"conf": 0.49
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+774,
+815,
+822,
+885
+],
+"name": "skeleton-evolution",
+"enemy": true,
+"read": "skeleton-evolution",
+"conf": 0.2
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+644,
+1010,
+695,
+1063
+],
+"name": "skeleton",
+"enemy": false,
+"read": "skeleton",
+"conf": 0.2
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+813,
+737,
+876,
+794
+],
+"name": null,
+"enemy": false,
+"read": "skeleton",
+"conf": 0.18
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+570,
+496,
+613,
+540
+],
+"name": null,
+"enemy": false,
+"read": "ice-spirit",
+"conf": 0.15
+},
+{
+"frame": "0185_16.jpg",
+"box": [
+793,
+698,
+881,
+783
+],
+"name": "musketeer",
+"enemy": true,
+"read": null,
+"conf": 0
+}
+]
+}
