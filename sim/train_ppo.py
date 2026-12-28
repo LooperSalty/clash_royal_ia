@@ -231,6 +231,9 @@ def main() -> int:
                              "frozen so nothing it could damage is learning, "
                              "and at the fine-tuning rate of 5e-5 the critic "
                              "barely moves before the warmup budget is spent")
+    parser.add_argument("--quiet-for", default="",
+                        help="comma-separated programs, e.g. VALORANT-Win64-Shipping.exe: while "
+                             "one runs, train on the spare processor cores and leave it the GPU")
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--init", type=Path,
                         help="start from these weights without their optimiser "
@@ -269,7 +272,9 @@ def main() -> int:
 
     hyper = Hyper(envs=args.envs, rollout=args.rollout, lr=args.lr,
                   entropy_coef=args.entropy)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    from sim.quiet import Quiet, move_optimiser
+    quiet = Quiet(args.quiet_for.split(","), log)
+    device = quiet.device()
     OUT.mkdir(parents=True, exist_ok=True)
 
     network = build_network(NUM_PLANES, NUM_SCALARS, ACTIONS).to(device)
@@ -358,6 +363,14 @@ def main() -> int:
     batch = hyper.envs * hyper.rollout
     try:
         while step < args.steps:
+            if (wanted := quiet.device()) != device:
+                device = wanted
+                network.to(device)
+                if anchor_net is not None:
+                    anchor_net.to(device)
+                move_optimiser(optimiser, device)
+                if device == "cpu":
+                    torch.cuda.empty_cache()
             buf_planes = np.zeros((hyper.rollout, hyper.envs, NUM_PLANES, 32, 18), np.float32)
             buf_scalars = np.zeros((hyper.rollout, hyper.envs, NUM_SCALARS), np.float32)
             buf_masks = np.zeros((hyper.rollout, hyper.envs, ACTIONS), bool)
